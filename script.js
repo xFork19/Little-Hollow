@@ -1,5 +1,5 @@
 let press = false;
-let brick;
+let leftG,rightG,upG,downG;
 let screen =1;
 
 //upload images
@@ -12,85 +12,71 @@ function preload() {
 }
 
 function setup() {
-  createCanvas(400, 400);
+  createCanvas(1000, 600);
   background(220);
-  // Create a simple sprite
-  brick = new Group();
-  brick.w = 20;
-  brick.h = 10;
-  brick.tile = '=';
-
-  leftGroup = new Tiles(
-    [
-      '=',
-      '=',
-      '=',
-      '=',
-      '=',
-      '=',
-      '.',
-      '.',
-      '=',
-      '='
-    ],
-    40, 40,
-    brick.w + 4, brick.h + 20
-  );
-
-  rightGroup = new Tiles(
-    [
-      '=',
-      '=',
-      '=',
-      '=',
-      '=',
-      '=',
-      '.',
-      '.',
-      '=',
-      '='
-    ],
-    80, 40,
-    brick.w + 4, brick.h + 20
-  );
-  upGroup = new Tiles(
-    [
-      '=',
-      '=',
-      '=',
-      '=',
-      '=',
-      '=',
-      '.',
-      '.',
-      '=',
-      '='
-    ],
-    120, 40,
-    brick.w + 4, brick.h + 20
-  );
-  downGroup = new Tiles(
-    [
-      '=',
-      '=',
-      '=',
-      '=',
-      '=',
-      '=',
-      '.',
-      '.',
-      '=',
-      '='
-    ],
-    160, 40,
-    brick.w + 4, brick.h + 20
-  );
+  
 }
 
 function draw() {
-  brick.color = "yellow";
-  brick.vel.y = 5
-  background(220);
+  if (screen==2){
+    
+    // Keys
+    leftG = new Group();
+    leftG.w = 20;
+    leftG.h = 10;
+    leftG.tile = '<';
+
+    rightG = new Group();
+    rightG.w = 20;
+    rightG.h = 10;
+    rightG.tile = '>';
+
+    upG = new Group();
+    upG.w = 20;
+    upG.h = 10;
+    upG.tile = '^';
+
+    downG = new Group();
+    downG.w = 20;
+    downG.h = 10;
+    downG.tile = 'v';
+
+    keys = new Tiles(
+      [
+        '.^..',
+        '...>',
+        '.^..',
+        '...>',
+
+        '....',
+        '...>',
+        '.^..',
+        '<...',
+        '..v.',
+        '...>',
+        '..v.',
+        '...>',
+        '..v.',
+        '...>',
+        '..v.',
+        '...>',
+        '..v.',
+        '...>',
+        '..v.',
+        '...>'
+      ],
+      width*(1/5), -2000,
+      width*(1/5), leftG.h + 100
+    );
+    leftG.color = "yellow";
+    leftG.vel.y = 6.73
+    rightG.color = "red";
+    rightG.vel.y = 6.73
+    upG.color = "blue";
+    upG.vel.y = 6.73
+    downG.color = "green";
+    downG.vel.y = 6.73
+  }
 
   // Sprites draw automatically!
 }
