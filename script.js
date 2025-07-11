@@ -42,10 +42,11 @@ function setup() {
 }
 function draw() {
   if (screen==1){
-      for (let i; i<5;i++){
+      for (let i=0; i<screen2Talk.length;i++){
         background(0);
-        setTimeout((2000))
-        text(screen2Talk[i],width/2,height/2)
+        setTimeout((){
+          text(screen2Talk[i],width/2,height/2)}
+          2000)
       }
   }
   if (screen==100){
