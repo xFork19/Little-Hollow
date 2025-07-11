@@ -34,7 +34,7 @@ function setup() {
       '='
     ],
     40, 40,
-    brick.w + 4, brick.h + 4
+    brick.w + 4, brick.h + 20
   );
 
   rightGroup = new Tiles(
@@ -51,7 +51,7 @@ function setup() {
       '='
     ],
     80, 40,
-    brick.w + 4, brick.h + 4
+    brick.w + 4, brick.h + 20
   );
   upGroup = new Tiles(
     [
@@ -67,7 +67,7 @@ function setup() {
       '='
     ],
     120, 40,
-    brick.w + 4, brick.h + 4
+    brick.w + 4, brick.h + 20
   );
   downGroup = new Tiles(
     [
@@ -83,12 +83,13 @@ function setup() {
       '='
     ],
     160, 40,
-    brick.w + 4, brick.h + 4
+    brick.w + 4, brick.h + 20
   );
 }
 
 function draw() {
   brick.color = "yellow";
+  brick.vel.y = 5
   background(220);
 
   // Sprites draw automatically!
