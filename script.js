@@ -46,9 +46,28 @@ function setup() {
 }
 function draw() {
   if (screen==1){
-      for (let i=0; i<screen2Talk.length;i++){
-        text(screen2Talk[i],width/2,height/2);
-    }
+    setTimeout(() => {
+      background(0);
+      text(screen2Talk[0],width/2,height/2);
+    }, 5000);
+    setTimeout(() => {
+      background(0);
+      text(screen2Talk[1],width/2,height/2);
+      }, 5000);
+    setTimeout(() => {
+      background(0);
+      text(screen2Talk[2],width/2,height/2);
+      }, 5000);
+    setTimeout(() => {
+      background(0);
+      text(screen2Talk[3],width/2,height/2);
+      }, 5000);
+    setTimeout(() => {
+      background(0);
+      text(screen2Talk[4],width/2,height/2);
+      }, 5000);
+  }
+  
   if (screen==100){
     
     // Keys
