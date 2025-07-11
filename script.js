@@ -29,7 +29,7 @@ function setup() {
   textFont('Roboto');
   textSize(24);
   fill("yellow");
-  text("Hi?,100,100");
+  text("Hi?",100,100);
 }
 
 function draw() {
