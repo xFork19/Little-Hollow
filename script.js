@@ -10,9 +10,9 @@ let screen2Talk = [
   "What is your name?"];
 let plants = ["Red Rose", "Corpse Flower", "Cactus"];
 
-function sleep(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
+let targetWidth = 1000;
+let targetHeight = 500;
+let aspectRatio = targetWidth / targetHeight;
 
 //upload images
 function preload() {
@@ -25,9 +25,6 @@ function preload() {
 
 function setup() {
   textAlign(CENTER,CENTER);
-  let targetWidth = 1000;
-  let targetHeight = 500;
-  let aspectRatio = targetWidth / targetHeight;
 
   let canvasWidth = windowWidth;
   let canvasHeight = windowWidth / aspectRatio;
@@ -39,10 +36,6 @@ function setup() {
     }
   createCanvas(canvasWidth, canvasHeight-10);
   background(0);
-  textFont('Bitcount Grid Double');
-  textSize(aspectRatio*12);
-  fill(255);
-  text("You wake from a disaster,your ears\n ringing, and seeing a weird \ninterface right in front of you.",width/2,height/2-(height/5));
   
 }
 
@@ -50,16 +43,21 @@ let pos1 = 0;
 
 function draw() {
     if (screen==1){
-    if (kb.pressing('down')) {
-      pos1+=1;
-    }else if (kb.pressing('up')) {
-      pos1-=1;
-    }
-  if (pos1 >screen1Options.length) {
-    pos1=screen1Options.length}
-  else if (pos1<0) {pos1=0}
-  if (pos1==0) {fill("white")} else if (pos1 !=0) {fill("white")}
+      textFont('Bitcount Grid Double');
+      textSize(aspectRatio*12);
+      fill(255);
+      text("You wake from a disaster,your ears\n ringing, and seeing a weird \ninterface right in front of you.",width/2,height/2-(height/5));
+      if (kb.pressing('down')) {
+        pos1+=1;
+      }else if (kb.pressing('up')) {
+        pos1-=1;
+      }
+    if (pos1 >=screen1Options.length-1) {
+      pos1=screen1Options.length}
+    else if (pos1<0) {pos1=0}
+    if (pos1==0) {fill("yellow")} else {fill("white")}
   text(screen1Options[0],width/8,height/2+50);
+    if (pos1==1) {fill("yellow")} else {fill("white")}
   text(screen1Options[1],width/8,height/2+100);
   }
   
