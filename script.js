@@ -4,6 +4,7 @@ let screen =1;
 
 //upload images
 function preload() {
+  font = loadFont('Bitcount Grid Double');
   //leftArrow=loadImage("room.jpeg");
   //rightArrow =loadImage("backpack.jpeg");
   //upArrow = loadImage("LeftOrRight.jpeg")
