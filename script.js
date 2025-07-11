@@ -42,9 +42,10 @@ function setup() {
 }
 function draw() {
   if (screen==1){
-    for (let i; i<5;i++){
-      
-    }
+      for (let i; i<5;i++){
+        
+        text(screen2Talk[i],width/2,height/2)
+      }
   }
   if (screen==100){
     
