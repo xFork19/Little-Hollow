@@ -7,8 +7,8 @@ let screen2Talk = [
   "Your voice burns",
   "You try to talk,",
   "but nothing comes out.",
-  "What is your name?"]
-let plants = ["Red Rose", "Corpse Flower", "Cactus"]
+  "What is your name?"];
+let plants = ["Red Rose", "Corpse Flower", "Cactus"];
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -46,19 +46,19 @@ function setup() {
   
 }
 
+let pos1 = 0;
+
 function draw() {
     if (screen==1){
-    let pos = 0;
-    screen1Options[pos].color = "yellow";
     if (kb.pressing('down')) {
-      pos+=1;
+      pos1+=1;
     }else if (kb.pressing('up')) {
-      pos-=1;
+      pos1-=1;
     }
-  if (pos >screen1Options.length) {
-    pos=screen1Options.length}
-  else if (pos<0) {pos=0}
-  if (pos==0) {fill(yellow)} else if pos !=0
+  if (pos1 >screen1Options.length) {
+    pos1=screen1Options.length}
+  else if (pos1<0) {pos1=0}
+  if (pos1==0) {fill("white")} else if (pos1 !=0) {fill("white")}
   text(screen1Options[0],width/8,height/2+50);
   text(screen1Options[1],width/8,height/2+100);
   }
