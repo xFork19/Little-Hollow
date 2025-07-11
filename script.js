@@ -47,12 +47,7 @@ function setup() {
 function draw() {
   if (screen==1){
       for (let i=0; i<screen2Talk.length;i++){
-        background(0);
-        sleep(10000);
-        text(screen2Talk[i],width/2,height/2)
-        sleep(10000);
-        text("hey",100,100);
-      }
+        text(screen2Talk[i],width/2,height/2);
     }
   if (screen==100){
     
