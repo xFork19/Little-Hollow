@@ -10,6 +10,10 @@ let screen2Talk = [
   "What is your name?"]
 let plants = ["Red Rose", "Corpse Flower", "Cactus"]
 
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 //upload images
 function preload() {
   //leftArrow=loadImage("room.jpeg");
@@ -44,11 +48,12 @@ function draw() {
   if (screen==1){
       for (let i=0; i<screen2Talk.length;i++){
         background(0);
-        setTimeout((){
-          text(screen2Talk[i],width/2,height/2)}
-          2000)
+        sleep(10000);
+        text(screen2Talk[i],width/2,height/2)
+        sleep(10000);
+        text("hey",100,100);
       }
-  }
+    }
   if (screen==100){
     
     // Keys
