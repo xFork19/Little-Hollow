@@ -4,7 +4,6 @@ let screen =1;
 
 //upload images
 function preload() {
-  font = loadFont('Bitcount Grid Double');
   //leftArrow=loadImage("room.jpeg");
   //rightArrow =loadImage("backpack.jpeg");
   //upArrow = loadImage("LeftOrRight.jpeg")
@@ -31,7 +30,7 @@ function setup() {
   textFont('Bitcount Grid Double');
   textSize(aspectRatio*12);
   fill(255);
-  text("You wake from a disaster, your ears ringing, and \nseeing a weird interface right in front of you.",width/2,height/2-(height/5));
+  text("You wake from a disaster,your ears\n ringing, and seeing a weird \ninterface right in front of you.",width/2,height/2-(height/5));
 }
 function draw() {
   if (screen==2){
