@@ -1,6 +1,14 @@
 let press = false;
 let leftG,rightG,upG,downG;
 let screen =1;
+let screen1Options = ["PLAY","KEYBINDS"]
+let screen2Talk = [
+  "As the world starts to clear,",
+  "Your voice burns",
+  "You try to talk,",
+  "but nothing comes out.",
+  "What is your name?"]
+let plants = ["Red Rose", "Corpse Flower", "Cactus"]
 
 //upload images
 function preload() {
@@ -33,7 +41,12 @@ function setup() {
   text("You wake from a disaster,your ears\n ringing, and seeing a weird \ninterface right in front of you.",width/2,height/2-(height/5));
 }
 function draw() {
-  if (screen==2){
+  if (screen==1){
+    for (let i; i<5;i++){
+      
+    }
+  }
+  if (screen==100){
     
     // Keys
     leftG = new Group();
