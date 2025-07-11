@@ -43,7 +43,8 @@ function setup() {
 function draw() {
   if (screen==1){
       for (let i; i<5;i++){
-        
+        background(0);
+        setTimeout((2000))
         text(screen2Talk[i],width/2,height/2)
       }
   }
