@@ -29,10 +29,9 @@ function setup() {
   background(0);
   textFont('');
   textSize(aspectRatio*12);
-  fill("255");
+  fill(255);
   text("You wake from a disaster, your ears ringing, and \nseeing a weird interface right in front of you.",width/2,height/2-(height/5));
 }
-
 function draw() {
   if (screen==2){
     
