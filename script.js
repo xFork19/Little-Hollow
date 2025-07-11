@@ -43,29 +43,28 @@ function setup() {
   textSize(aspectRatio*12);
   fill(255);
   text("You wake from a disaster,your ears\n ringing, and seeing a weird \ninterface right in front of you.",width/2,height/2-(height/5));
-}
-
-if (screen==1){
-  setTimeout(() => {
-    background(0);
-    text(screen2Talk[0],width/2,height/2);
-  }, 5000);
-  setTimeout(() => {
-    background(0);
-    text(screen2Talk[1],width/2,height/2);
+  if (screen==1){
+    setTimeout(() => {
+      background(0);
+      text(screen2Talk[0],width/2,height/2);
     }, 5000);
-  setTimeout(() => {
-    background(0);
-    text(screen2Talk[2],width/2,height/2);
-    }, 5000);
-  setTimeout(() => {
-    background(0);
-    text(screen2Talk[3],width/2,height/2);
-    }, 5000);
-  setTimeout(() => {
-    background(0);
-    text(screen2Talk[4],width/2,height/2);
-    }, 5000);
+    setTimeout(() => {
+      background(0);
+      text(screen2Talk[1],width/2,height/2);
+      }, 5000);
+    setTimeout(() => {
+      background(0);
+      text(screen2Talk[2],width/2,height/2);
+      }, 5000);
+    setTimeout(() => {
+      background(0);
+      text(screen2Talk[3],width/2,height/2);
+      }, 5000);
+    setTimeout(() => {
+      background(0);
+      text(screen2Talk[4],width/2,height/2);
+      }, 5000);
+  }
 }
 
 function draw() {
