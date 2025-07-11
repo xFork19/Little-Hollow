@@ -26,8 +26,10 @@ function setup() {
     }
   createCanvas(canvasWidth, canvasHeight-10);
   background(0)
-  
-  
+  textFont('Roboto');
+  textSize(24);
+  fill("yellow");
+  text("Hi?,100,100");
 }
 
 function draw() {
