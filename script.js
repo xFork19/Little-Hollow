@@ -1,18 +1,20 @@
 let press = false;
 let leftG,rightG,upG,downG;
 let screen =1;
-let screen1Options = ["PLAY","KEYBINDS"]
+let screen1Options = ["PLAY","KEYBINDS"];
 let screen2Talk = [
   "As the world starts to clear,",
   "Your voice burns",
   "You try to talk,",
   "but nothing comes out.",
-  "What is your name?"];
+  "What is your name?"
+];
 let plants = ["Red Rose", "Corpse Flower", "Cactus"];
 
 let targetWidth = 1000;
 let targetHeight = 500;
 let aspectRatio = targetWidth / targetHeight;
+let pos1 = 0;
 
 //upload images
 function preload() {
@@ -39,14 +41,13 @@ function setup() {
   
 }
 
-let pos1 = 0;
-
 function draw() {
     if (screen==1){
+      background(0);
       textFont('Bitcount Grid Double');
       textSize(aspectRatio*12);
       fill(255);
-      text("You wake from a disaster,your ears\n ringing, and seeing a weird \ninterface right in front of you.",width/2,height/2-(height/5));
+      text("You wake from a disaster,your ears\n ringing, and seeing a weird \ninterface right in front of you.",width/2,(height/2)-(height/5));
       if (kb.pressing('down')) {
         pos1+=1;
       }else if (kb.pressing('up')) {
