@@ -1,5 +1,16 @@
 let press = false;
-let bricks;
+let brick;
+let screen =1;
+
+//upload images
+function preload() {
+  //leftArrow=loadImage("room.jpeg");
+  //rightArrow =loadImage("backpack.jpeg");
+  //upArrow = loadImage("LeftOrRight.jpeg")
+  //downArrow = loadImage("window.jpeg")
+  //background = loadImage("bathroom.jpeg")
+}
+
 function setup() {
   createCanvas(400, 400);
   background(220);
@@ -10,23 +21,6 @@ function setup() {
   brick.tile = '=';
 
   leftGroup = new Tiles(
-    [
-      '=...',
-      '=...',
-      '=...',
-      '=...',
-      '=...',
-      '=...',
-      '....',
-      '....',
-      '=...',
-      '=...'
-    ],
-    36, 40,
-    brick.w + 4, brick.h + 4
-  );
-  
-  rightGroup = new Tiles(
     [
       '=',
       '=',
@@ -40,7 +34,24 @@ function setup() {
       '='
     ],
     40, 40,
-    bricks.w + 4, bricks.h + 4
+    brick.w + 4, brick.h + 4
+  );
+
+  rightGroup = new Tiles(
+    [
+      '=',
+      '=',
+      '=',
+      '=',
+      '=',
+      '=',
+      '.',
+      '.',
+      '=',
+      '='
+    ],
+    80, 40,
+    brick.w + 4, brick.h + 4
   );
   upGroup = new Tiles(
     [
@@ -55,8 +66,8 @@ function setup() {
       '=',
       '='
     ],
-    44, 40,
-    bricks.w + 4, bricks.h + 4
+    120, 40,
+    brick.w + 4, brick.h + 4
   );
   downGroup = new Tiles(
     [
@@ -71,14 +82,13 @@ function setup() {
       '=',
       '='
     ],
-    48, 40,
-    bricks.w + 4, bricks.h + 4
+    160, 40,
+    brick.w + 4, brick.h + 4
   );
-  
 }
 
 function draw() {
-  bricks.color = "yellow";
+  brick.color = "yellow";
   background(220);
 
   // Sprites draw automatically!
