@@ -12,8 +12,6 @@ function preload() {
 }
 
 function setup() {
-  createCanvas(1000, 600);
-  background(220);
   let targetWidth = 1000;
   let targetHeight = 500;
   let aspectRatio = targetWidth / targetHeight;
@@ -25,13 +23,11 @@ function setup() {
   if (canvasHeight > windowHeight) {
     canvasHeight = windowHeight;
     canvasWidth = windowHeight * aspectRatio;
-  }
-
+    }
   createCanvas(canvasWidth, canvasHeight-10);
-  background(220);
-  function windowResized() {
-    
-  }
+  background(0)
+  
+  
 }
 
 function draw() {
