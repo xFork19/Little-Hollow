@@ -27,7 +27,7 @@ function setup() {
     }
   createCanvas(canvasWidth, canvasHeight-10);
   background(0);
-  textFont('');
+  textFont('Bitcount Grid Double');
   textSize(aspectRatio*12);
   fill(255);
   text("You wake from a disaster, your ears ringing, and \nseeing a weird interface right in front of you.",width/2,height/2-(height/5));
