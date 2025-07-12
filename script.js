@@ -244,9 +244,11 @@ function draw() {
       player.addImage(MCfrontImage);
       player.vel.y=4;
         
-    } else if (kb.pressing('d')){
+      if (kb.pressing('d')){
       player.changeAnimation('right');
       player.vel.x=4;
+    } else if (kb.keyPressed("d")){
+      player.addImage(MCrightImage);
     }
     //MAIN ROOM
     if (screen==5){
