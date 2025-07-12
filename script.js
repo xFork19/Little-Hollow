@@ -19,6 +19,37 @@ let pos1 = 0;
 let pos2 = 0;
 let pos3 = 0;
 
+// Keys
+Wkey = new Group();
+Wkey.w = 20;
+Wkey.h = 10;
+Wkey.tile = 'w';
+
+Ekey = new Group();
+Ekey.w = 20;
+Ekey.h = 10;
+Ekey.tile = 'e';
+
+Rkey = new Group();
+Rkey.w = 20;
+Rkey.h = 10;
+Rkey.tile = 'r';
+
+Ukey = new Group();
+Ukey.w = 20;
+Ukey.h = 10;
+Ukey.tile = 'u';
+
+Ikey = new Group();
+Ikey.w = 20;
+Ikey.h = 10;
+Ikey.tile = 'i';
+
+Okey = new Group();
+Okey.w = 20;
+Okey.h = 10;
+Okey.tile = 'o';
+
 //upload images
 function preload() {
   //leftArrow=loadImage("room.jpeg");
@@ -29,6 +60,7 @@ function preload() {
 }
 
 function setup() {
+  noCursor();
   textAlign(CENTER,CENTER);
   createCanvas(960, 680);
   background(0);
@@ -86,7 +118,11 @@ function draw() {
   }
   //NAH???
   if (screen==4){
-  
+    background(0);
+    text("No? No??? You can't just say no to dea-",width/2,height/2);
+    if (kb.presses("enter")){
+      
+    }
   }
   if (screen==97){
     
@@ -102,43 +138,12 @@ function draw() {
   if (screen==99){
     background(0);
     fill(255);
-    text("String 1: w\n Sring 2: e\nString 3: r\n String 4: u\n String 5: i\n String 6: o\n Choose options: Arrow keys\n Exit: x\n Enter / Next: Enter\n \n\nThere are no mouse inputs!",width/2,height/2);
+    text("String 1: [w]\n Sring 2: [e]\nString 3: [r]\n String 4: [u]\n String 5: [i]\n String 6: [o]\n Choose options: Arrow keys\n Exit: [x]\n Enter / Next: [enter]\n settings: [q]",width/2,height/2);
     if (kb.presses("x")) {screen=1}
   }
   if (screen==100){
-    
-    // Keys
-    Wkey = new Group();
-    Wkey.w = 20;
-    Wkey.h = 10;
-    Wkey.tile = 'w';
 
-    Ekey = new Group();
-    Ekey.w = 20;
-    Ekey.h = 10;
-    Ekey.tile = 'e';
-
-    Rkey = new Group();
-    Rkey.w = 20;
-    Rkey.h = 10;
-    Rkey.tile = 'r';
-
-    Ukey = new Group();
-    Ukey.w = 20;
-    Ukey.h = 10;
-    Ukey.tile = 'u';
-
-    Ikey = new Group();
-    Ikey.w = 20;
-    Ikey.h = 10;
-    Ikey.tile = 'i';
-
-    Okey = new Group();
-    Okey.w = 20;
-    Okey.h = 10;
-    Okey.tile = 'o';
-
-    keys = new Tiles(
+    song1 = new Tiles(
       [
         '......',
         '......',
