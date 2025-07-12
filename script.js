@@ -81,14 +81,14 @@ function draw() {
     if (pos3==1) {fill("yellow")} else {fill("white")}
     text("Nah.",width*(3/4),height/2+50);
 
-    if (kb.presses("Enter")&&pos=0){screen=97}
-    if (kb.presses("Enter")&&pos=1){screen=4}
+    if (kb.presses("enter")&&pos=0){screen=97}
+    if (kb.presses("enter")&&pos=1){screen=4}
   }
   //NAH???
-  if (screen=4){
+  if (screen==4){
   
   }
-  if (screen=97){
+  if (screen==97){
     
   }
   //CREDITS
