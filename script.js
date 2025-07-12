@@ -3,10 +3,13 @@ let Wkey,Ekey,Rkey,Ukey,Ikey,Okey;
 let wall,wallD,door;
 let screen =1;
 let player;
+let dissapear5 =0;
+let dissapear6 =0;
 let flag100=false;
 let flag101=false;
 let flag102=false;
 let flag5=false;
+let flag6=false;
 let screen1Options = ["PLAY","KEYBINDS","CREDITS"];
 let screen2Talk = [
   "",
@@ -27,9 +30,12 @@ let pos3 = 0;
 
 //upload images
 function preload() {
-  //leftArrow=loadImage("room.jpeg");
-  //rightArrow =loadImage("backpack.jpeg");
+  //SOUNDS
+  fallenDownSound=loadSound("FallenDown.mp3");
+  spiderDanceSound =loadSound("SpiderDance.mp3");
   //upArrow = loadImage("LeftOrRight.jpeg")
+
+  //IMAGES
   //downArrow = loadImage("window.jpeg")
   //background = loadImage("bathroom.jpeg")
 }
@@ -46,7 +52,21 @@ function setup() {
   player.vel.x=0;
   player.vel.y=0;
   player.visible = false;
-  
+
+  electric = new Sprite(200,300,50,50);
+  electric.collider = "s";
+  electric.color = "orange";
+  electric.visible = false;
+
+  bass = new Sprite(200,300,50,50);
+  bass.collider = "s";
+  bass.color = "orange";
+  bass.visible = false;
+
+  guitar = new Sprite(200,300,50,50);
+  guitar.collider = "s";
+  guitar.color = "orange";
+  guitar.visible = false;
   
   wall = new Group();
   wall.w = 50;
@@ -106,6 +126,7 @@ function setup() {
 }
 function draw() {
   //TITLE SCREEN
+  if (screen==1||screen==-1||screen==-2){
     if (screen==1){
       background(0);
       textFont('Bitcount Grid Double');
@@ -128,8 +149,20 @@ function draw() {
     if (pos1==2) {fill("yellow")} else {fill("white")}
   text(screen1Options[2],width/8,height/2+150);
       if (kb.presses('enter') && pos1==0){screen=2}
-      else if (kb.presses('enter') && pos1==1){screen=99}
-      else if (kb.presses('enter') && pos1==2){screen=98}
+      else if (kb.presses('enter') && pos1==1){screen=-1}
+      else if (kb.presses('enter') && pos1==2){screen=-2}
+      if (screen==-1){
+        background(0);
+        fill(255);
+        text("String 1: [w]\n Sring 2: [e]\nString 3: [r]\n String 4: [u]\n String 5: [i]\n String 6: [o]\n Choose options: Arrow keys\n Exit: [x]\n Enter / Next: [enter]\n settings: [q]",width/2,height/2);
+        if (kb.presses("x")) {screen=1}
+      }
+      if (screen==-2){
+        background(0);
+        fill(255);
+        text("Credits:\nToby Fox is the creator of all \nmusic, covered by guitarists.\n\n ",width/2,height/2);
+        if (kb.presses("x")) {screen=1}
+      }
   }
   //YAP YAP YAP
   if (screen==2){
@@ -184,21 +217,49 @@ function draw() {
     else if (kb.pressing('a')){player.vel.x=-4;}
     else if (kb.pressing('s')){player.vel.y=4;}
     else if (kb.pressing('d')){player.vel.x=4;}
+    //MAIN ROOM
     if (screen==5){
+      dissapear5-=1
+      if (dissapear5<=0){dissapear5=0}
       rectMode(TOP,LEFT);
       fill(240);
       noStroke();
       rect(0,0,950,50);
       rect(0,50,50,600);
-      rect(50,600,850,50);
-      rect(900,50,50,600);
-      
-      if (player.x>=875){player.x=875}
-      else if (player.x<=75){player.x=75}
-      if (player.y>=575){player.y=575}
-      else if (player.y<=75){player.y=75}
+      rect(50,600,900-dissapear5*3,50);
+      rect(900,50,50,600-dissapear5*3);
+      if (flag5==true){
+        if(dissapear5>25){
+          if (player.x>925||player.y>625){
+            screen=6;
+            flag6=true;
+          }
+        } else {
+        if (player.x>=875){player.x=875}
+        else if (player.x<=75){player.x=75}
+        if (player.y>=575){player.y=575}
+        else if (player.y<=75){player.y=75}
+        }
+      }
+      if ((player.x+player.y)/2>700){
+        dissapear5+=2;
+        if (dissapear5>=50){dissapear5=50}
+        fill("white");
+        text("...is that a secret wall?",width/2,height*(3/4));
+      }
     }
-    if (screen==6){}
+    if (screen==6){
+      if (flag6=true){
+        player.x=100;
+        player.y=100;
+        flag6=false;
+      }
+      background(0);
+      rect(0,0,950,50);
+      rect(0,50,50,600);
+      rect(50,600,900,50);
+      rect(900,50,50,550);
+    }
     if (screen==7){}
     if (screen==8){
       background(0);
@@ -221,21 +282,6 @@ function draw() {
         25,25,50,50
         );
     }
-  }
-  if (screen==97){}
-  //CREDITS
-  if (screen==98){
-    background(0);
-    fill(255);
-    text("Credits:\nToby Fox is the creator of all \nmusic, covered by guitarists.\n\n ",width/2,height/2);
-    if (kb.presses("x")) {screen=1}
-  }
-  //KEYBINDS
-  if (screen==99){
-    background(0);
-    fill(255);
-    text("String 1: [w]\n Sring 2: [e]\nString 3: [r]\n String 4: [u]\n String 5: [i]\n String 6: [o]\n Choose options: Arrow keys\n Exit: [x]\n Enter / Next: [enter]\n settings: [q]",width/2,height/2);
-    if (kb.presses("x")) {screen=1}
   }
   if (screen==100){
     background(0);
@@ -281,4 +327,5 @@ function draw() {
   }
 
   // Sprites draw automatically!
+}
 }
