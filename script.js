@@ -1,7 +1,7 @@
 let press = false;
 let Wkey,Ekey,Rkey,Ukey,Ikey,Okey;
 let wall,wallD,door;
-let screen =1;
+let screen =0;
 let player;
 let dissapear5 =0;
 let dissapear6 =0;
@@ -46,7 +46,6 @@ function setup() {
   noCursor();
   textAlign(CENTER,CENTER);
   createCanvas(950, 650);
-  background(0);
   
   player = new Sprite(200,300,50,50);
   player.collider = "k";
@@ -128,6 +127,12 @@ function setup() {
 }
 function draw() {
   //TITLE SCREEN
+  if (screen==0){
+    text("PRESS ENTER TO START",width/2,height/2)
+    if(kb.presses('enter')){
+      screen=1;
+    }
+  }
   if (screen==1||screen==-1||screen==-2){
     if (flag1==true){
       fallenDownSound.play();
