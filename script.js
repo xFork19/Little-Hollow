@@ -128,6 +128,7 @@ function setup() {
 function draw() {
   //TITLE SCREEN
   if (screen==0){
+    background(0);
     text("PRESS ENTER TO START",width/2,height/2)
     if(kb.presses('enter')){
       screen=1;
