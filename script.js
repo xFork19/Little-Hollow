@@ -3,6 +3,8 @@ let Wkey,Ekey,Rkey,Ukey,Ikey,Okey;
 let wall,wallD,door;
 let screen =1;
 let player;
+let lastPressedKey
+
 let dissapear5 =0;
 let dissapear6 =0;
 let flag100=false;
@@ -71,7 +73,9 @@ function setup() {
 
   //ANIMATIONS
   player.addAnimation("right",MCrightwalk);
-  player.animations.right.frameDelay = 60;
+  player.animations.right.frameDelay = 30;
+  
+  
   electric = new Sprite(200,300,50,50);
   electric.collider = "s";
   electric.color = "orange";
@@ -236,18 +240,24 @@ function draw() {
       player.vel.y=0;
       if (kb.pressing('w')){
       player.addImage(MCbackImage);
+      lastPressedKey="w";
       player.vel.y=-4;
-    } else if (kb.pressing('a')){
+    } 
+      if (kb.pressing('a')){
       player.addImage(MCleftImage);
-      player.vel.x=-4;
-    } else if (kb.pressing('s')){
+      lastPressedKey="a";
+      player.vel.x=-4; 
+    } 
+      if (kb.pressing('s')){
       player.addImage(MCfrontImage);
+      lastPressedKey="s";
       player.vel.y=4;
-        
+    }
       if (kb.pressing('d')){
       player.changeAnimation('right');
+      lastPressedKey="d";
       player.vel.x=4;
-    } else if (kb.keyPressed("d")){
+    } else if (lastPressedKey=="d"){
       player.addImage(MCrightImage);
     }
     //MAIN ROOM
@@ -385,3 +395,4 @@ if (kb.pressing('w')&&kb.pressing('a')){
   player.vel.x=2.8;
   player.vel.y=2.8;
   player.addImage(MCrightImage);
+  */
