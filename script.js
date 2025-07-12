@@ -12,7 +12,7 @@ let screen2Talk = [
   "Ah, that's right. You can't talk. \nYou probably don't even remember \nanything do you?",
   "\Lets start from the beginning. Hero, your \nname was SHAY. You weren't the best \nperson. Selfish, crude, pessimistic. ",
   "To cut the story short, you were in an\n accident. Speeding actually. Died in an \naccident as uneventful as your life.",
-  "So, as a final barrier to death, grant \n me your life. Return to the planet \nto be reborn"
+  "So, as a final barrier to death, grant \n me your life. Return to the planet \nto be reborn."
 ];
 
 let pos1 = 0;
@@ -81,8 +81,8 @@ function draw() {
     if (pos3==1) {fill("yellow")} else {fill("white")}
     text("Nah.",width*(3/4),height/2+50);
 
-    if (kb.presses("enter")&&pos=0){screen=97}
-    if (kb.presses("enter")&&pos=1){screen=4}
+    if (kb.presses("enter")&&pos3==0){screen=97}
+    if (kb.presses("enter")&&pos3==1){screen=4}
   }
   //NAH???
   if (screen==4){
