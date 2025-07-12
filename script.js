@@ -144,6 +144,7 @@ function draw() {
     if (kb.presses("enter") && pos3==0){screen=97}
     if (kb.presses("enter") && pos3==1){screen=4}
   }
+if (screen==4){
   if (screen==5||screen==6||screen==7||screen==8){
     if (kb.pressing('w')&&kb.pressing('a')){
       player.vel.x=-1.4;
@@ -157,13 +158,12 @@ function draw() {
     } else if (kb.pressing('s')&&kb.pressing('d')){
       player.vel.x=1.4;
       player.vel.y=1.4;
-    } else if (kb.pressing('w'){player.vel.y=-2;}
-    else if (kb.pressing('a'){player.vel.x=-2;}
-    else if (kb.pressing('s'){player.vel.y=2;}
-    else if (kb.pressing('d'){player.vel.x=2;}
+    } else if (kb.pressing('w')){player.vel.y=-2;}
+    else if (kb.pressing('a')){player.vel.x=-2;}
+    else if (kb.pressing('s')){player.vel.y=2;}
+    else if (kb.pressing('d')){player.vel.x=2;}
   }
 }
-  if (screen==4)
   //NAH???
   if (screen==4){
     background(0);
@@ -210,7 +210,6 @@ function draw() {
     if (kb.presses("x")) {screen=1}
   }
   if (screen==100){
-    background(0);
   let song1 = new Tiles(
       [
         '......',
