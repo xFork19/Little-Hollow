@@ -1,8 +1,9 @@
 let press = false;
 let Wkey,Ekey,Rkey,Ukey,Ikey,Okey;
+let wall,wallD,door;
 let screen =1;
 let screen1Options = ["PLAY","KEYBINDS","CREDITS"];
-let lastEnter =0;
+let lastEnterTime =0;
 let enterDelay =200;
 let screen2Talk = [
   "",
@@ -125,8 +126,8 @@ function draw() {
     background(0);
     text(screen2Talk[pos2],width/2,height/2);
     if (pos2>=screen2Talk.length){screen=3}
-    if (kb.presses('enter'&& millis()-lastEnter>enterDelay)) {
-      lastEnter = millis();
+    if (kb.presses('enter'&& millis()-lastEnterTime>enterDelay)) {
+      lastEnterTime = millis();
       pos2+=1}
   }
   //SELL YOUR SOUL
@@ -144,7 +145,8 @@ function draw() {
     text("Nah.",width*(3/4),height/2+50);
 
     if (kb.presses("enter")&&pos3==0){screen=97}
-    if (kb.presses("enter")&&pos3==1){screen=4}
+    if (kb.presses("enter")&&pos3==1&& millis()-lastEnterTime>enterDelay)) {
+        lastEnterTime = millis();){screen=4}
   }
   //NAH???
   if (screen==4){
