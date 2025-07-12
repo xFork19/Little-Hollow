@@ -173,12 +173,12 @@ function draw() {
     background(0);
     fill(255);
     text("No? No??? You can't just say no to dea-",width/2,height/2);
-    if (kb.presses("enter")){screen=5}
+    if (kb.presses("enter")){screen=5;flag5=true}
   }
   if (screen==5){
-    flag100=true;
-    screen=100}/*
     background(0);
+    if (flag5==true){
+      flag5=false;
     let walls = new Tiles(
       [
         'xxxxxxxxyyyxxxxxxxx',
@@ -196,8 +196,9 @@ function draw() {
         'xxxxxxxxyyyxxxxxxzz',
       ],
       25,25,50,50
-    );
-  */
+      );
+    }
+  }
   if (screen==6){}
   if (screen==7){}
   if (screen==97){}
@@ -216,6 +217,7 @@ function draw() {
     if (kb.presses("x")) {screen=1}
   }
   if (screen==100){
+    background(0),
     if (flag100==true){
       flag100=false;
       let song1 = new Tiles(
