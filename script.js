@@ -1,7 +1,7 @@
 let press = false;
 let Wkey,Ekey,Rkey,Ukey,Ikey,Okey;
 let wall,wallD,door;
-let screen =0;
+let screen =1;
 let player;
 let dissapear5 =0;
 let dissapear6 =0;
@@ -33,9 +33,11 @@ let pos3 = 0;
 function preload() {
   //SOUNDS
   fallenDownSound=loadSound("FallenDown.mp3");
-  fallenDownSound.setVolume = 0.3;
+  fallenDownSound.setVolume = 0.4;
   spiderDanceSound =loadSound("SpiderDance.mp3");
-  //upArrow = loadImage("LeftOrRight.jpeg")
+  spiderDanceSound.setVolume = 0.4;
+  switchSound =loadSound("switch.mp3");
+  switchSound.setVolume = 0.05;
 
   //IMAGES
   //downArrow = loadImage("window.jpeg")
@@ -46,6 +48,7 @@ function setup() {
   noCursor();
   textAlign(CENTER,CENTER);
   createCanvas(950, 650);
+  background(0);
   
   player = new Sprite(200,300,50,50);
   player.collider = "k";
@@ -127,18 +130,7 @@ function setup() {
 }
 function draw() {
   //TITLE SCREEN
-  if (screen==0){
-    background(0);
-    text("PRESS ENTER TO START",width/2,height/2)
-    if(kb.presses('enter')){
-      screen=1;
-    }
-  }
   if (screen==1||screen==-1||screen==-2){
-    if (flag1==true){
-      fallenDownSound.play();
-      flag1=false;
-    }
     if (screen==1){
       background(0);
       textFont('Bitcount Grid Double');
@@ -148,8 +140,10 @@ function draw() {
       //MENU OPTIONS
       if (kb.presses('down')) {
         pos1+=1;
+        switchSound.play();
       }else if (kb.presses('up')) {
         pos1-=1;
+        switchSound.play();
       }
     if (pos1 >=screen1Options.length-1) {
       pos1=screen1Options.length-1}
@@ -165,6 +159,10 @@ function draw() {
       else if (kb.presses('enter') && pos1==2){screen=-2}
     }
     if (screen==-1){
+      if (flag1==true){
+        fallenDownSound.play();
+        flag1=false;
+      }
       background(0);
       fill(255);
       text("String 1: [w]\n Sring 2: [e]\nString 3: [r]\n String 4: [u]\n String 5: [i]\n String 6: [o]\n Choose options: Arrow keys\n Exit: [x]\n Enter / Next: [enter]\n settings: [q]",width/2,height/2);
@@ -172,6 +170,10 @@ function draw() {
     }
     //CREDITS
     if (screen==-2){
+      if (flag1==true){
+        fallenDownSound.play();
+        flag1=false;
+      }
       background(0);
       fill(255);
       text("Credits:\nToby Fox is the creator of all \nmusic, covered by guitarists.\n\n ",width/2,height/2);
