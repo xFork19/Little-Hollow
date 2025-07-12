@@ -1,22 +1,23 @@
 let press = false;
 let leftG,rightG,upG,downG;
 let screen =1;
-let screen1Options = ["PLAY","KEYBINDS"];
+let screen1Options = ["PLAY","KEYBINDS","CREDITS"];
 let screen2Talk = [
   "",
-  "As the world starts to clear,
-  "Your voice burns.",
-  "You try to talk,",
-  "but nothing comes out.",
-  "What is your name?"
+  "As you awake in the world, you try to\nget up but your head spins. You try to\nmake sense of what you see, \nbut everything is dark.",
+  "All you hear is a ringing in your ear \nthat is somehow being deciphered \ninto text in your dazen state.",
+  "You try to speak, but nothing comes \nout. You feel heavy, and yet you get up \nanyways. You stumble, but recover.",
+  "Hero, What is your name?",
+  "You: ...................",
+  "Ah, that's right. You can't talk. \nYou probably don't even remember \nanything do you?",
+  "\Lets start from the beginning. Hero, your \nname was SHAY. You weren't the best \nperson. Selfish, crude, pessimistic. ",
+  "To cut the story short, you were in an accident.\nSpeeding actually. Died in an accident as\n as uneventful as your life.",
+  "So, as a final barrier to death, grant me your life.\n Return to the planet to be reborn"
 ];
-let plants = ["Red Rose", "Corpse Flower", "Cactus"];
 
-let targetWidth = 1000;
-let targetHeight = 500;
-let aspectRatio = targetWidth / targetHeight;
 let pos1 = 0;
 let pos2 = 0;
+let pos3 = 0;
 
 //upload images
 function preload() {
@@ -29,28 +30,18 @@ function preload() {
 
 function setup() {
   textAlign(CENTER,CENTER);
-
-  let canvasWidth = windowWidth;
-  let canvasHeight = windowWidth / aspectRatio;
-
-  // If height is too tall, scale based on height instead
-  if (canvasHeight > windowHeight) {
-    canvasHeight = windowHeight;
-    canvasWidth = windowHeight * aspectRatio;
-    }
-  createCanvas(canvasWidth, canvasHeight-10);
+  createCanvas(960, 680);
   background(0);
-  
 }
-
 function draw() {
   //TITLE SCREEN
     if (screen==1){
       background(0);
       textFont('Bitcount Grid Double');
-      textSize(aspectRatio*12);
+      textSize(36);
       fill(255);
       text("You wake from a disaster,your ears\n ringing, and seeing a weird \ninterface right in front of you.",width/2,(height/2)-(height/5));
+      //MENU OPTIONS
       if (kb.presses('down')) {
         pos1+=1;
       }else if (kb.presses('up')) {
@@ -63,20 +54,37 @@ function draw() {
   text(screen1Options[0],width/8,height/2+50);
     if (pos1==1) {fill("yellow")} else {fill("white")}
   text(screen1Options[1],width/8,height/2+100);
+    if (pos1==2) {fill("yellow")} else {fill("white")}
+  text(screen1Options[2],width/8,height/2+150);
       if (kb.presses('enter')&&pos1==0){screen=2}
       else if (kb.presses('enter')&&pos1==1){screen=99}
+      else if (kb.presses('enter')&&pos1==2){screen=98}
   }
+  //YAP YAP YAP
   if (screen==2){
     background(0);
-    text(screen2Talk[pos2])
-    /*
-    background(0);
     text(screen2Talk[pos2],width/2,height/2);
-    if (pos2>=screen2Talk){screen=3}
+    if (pos2>=screen2Talk.){screen=3}
     if (kb.pressed('enter')) {pos2+=1}
-    */
   }
-  
+  //SELL YOUR SOUL
+  if (screen==3){
+    if (kb.presses('right')) {
+      pos3+=1;
+    }else if (kb.presses('left')) {
+      pos3-=1;
+    }
+    if (pos3 >=1) {pos3=1}
+    else if (pos3<0) {pos3=0}
+    if (pos3==0) {fill("yellow")} else {fill("white")}
+    text("Okay.",width/4,height/2+50);
+      if (pos3==1) {fill("yellow")} else {fill("white")}
+    text("Nah.",width/8,height/2+100);
+  }
+  if (screen==98){
+    fill(255);
+    text("Credits:\nToby Fox is the creator of all \nmusic, covered by guitarists.\n\n ",width/2,height/2);
+  }
   if (screen==99){
     background(0);
     fill(255);
@@ -86,61 +94,74 @@ function draw() {
   if (screen==100){
     
     // Keys
-    leftG = new Group();
-    leftG.w = 20;
-    leftG.h = 10;
-    leftG.tile = '<';
+    Wkey = new Group();
+    Wkey.w = 20;
+    Wkey.h = 10;
+    Wkey.tile = 'w';
 
-    rightG = new Group();
-    rightG.w = 20;
-    rightG.h = 10;
-    rightG.tile = '>';
+    Ekey = new Group();
+    Ekey.w = 20;
+    Ekey.h = 10;
+    Ekey.tile = 'e';
 
-    upG = new Group();
-    upG.w = 20;
-    upG.h = 10;
-    upG.tile = '^';
+    Rkey = new Group();
+    Rkey.w = 20;
+    Rkey.h = 10;
+    Rkey.tile = 'r';
 
-    downG = new Group();
-    downG.w = 20;
-    downG.h = 10;
-    downG.tile = 'v';
+    Ukey = new Group();
+    Ukey.w = 20;
+    Ukey.h = 10;
+    Ukey.tile = 'u';
+
+    Ikey = new Group();
+    Ikey.w = 20;
+    Ikey.h = 10;
+    Ikey.tile = 'i';
+
+    Okey = new Group();
+    Okey.w = 20;
+    Okey.h = 10;
+    Okey.tile = 'o';
 
     keys = new Tiles(
       [
-        '.^..',
-        '...>',
-        '.^..',
-        '...>',
-
-        '....',
-        '...>',
-        '.^..',
-        '<...',
-        '..v.',
-        '...>',
-        '..v.',
-        '...>',
-        '..v.',
-        '...>',
-        '..v.',
-        '...>',
-        '..v.',
-        '...>',
-        '..v.',
-        '...>'
+        '......',
+        '......',
+        '......',
+        '......',
+        '......',
+        '......',
+        '......',
+        '......',
+        '......',
+        '......',
+        '......',
+        '......',
+        '......',
+        '......',
+        '......',
+        '......',
+        '......',
+        '......',
+        '......',
+        '......'
       ],
       width*(1/5), -2000,
       width*(1/5), leftG.h + 100
     );
-    leftG.color = "yellow";
-    leftG.vel.y = 6.73
-    rightG.color = "red";
-    rightG.vel.y = 6.73
-    upG.color = "blue";
-    upG.vel.y = 6.73
-    downG.color = "green";
-    downG.vel.y = 6.73
+    Wkey.color = "red";
+    Wkey.vel.y = 6.73
+    Ekey.color = "orange";
+    Ekey.vel.y = 6.73
+    Rkey.color = "yellow";
+    Rkey.vel.y = 6.73
+    Ukey.color = "green";
+    Ukey.vel.y = 6.73
+    Ikey.color = "blue";
+    Ikey.vel.y = 6.73
+    Okey.color = "purple";
+    Okey.vel.y = 6.73
   }
 
   // Sprites draw automatically!
