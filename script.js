@@ -12,6 +12,7 @@ let flag1=true;
 let flag5=false;
 let flag6=false;
 let screen1Options = ["PLAY","KEYBINDS","CREDITS"];
+let gameTimer = 0;
 let screen2Talk = [
   "",
   "As you awake in the world, you try to\nget up but your head spins. You try to\nmake sense of what you see, \nbut everything is dark.",
@@ -41,16 +42,17 @@ function preload() {
 
   //IMAGES
   MCfrontImage = loadImage("MCfront.png");
-  MCfrontImage.resize(128,64);
   MCbackImage = loadImage("MCback.png");
-  MCbackImage.resize(128,64);
   MCleftImage = loadImage("MCleft.png");
-  MCleftImage.resize(128,64);
   MCrightImage = loadImage("MCright.png");
-  MCrightImage.resize(128,64);
 }
 
 function setup() {
+  MCfrontImage.resize(128,128);
+  MCbackImage.resize(128,128);
+  MCleftImage.resize(128,128);
+  MCrightImage.resize(128,128);
+  
   noCursor();
   textAlign(CENTER,CENTER);
   createCanvas(950, 650);
@@ -229,19 +231,32 @@ function draw() {
     if (kb.pressing('w')&&kb.pressing('a')){
       player.vel.x=-2.8;
       player.vel.y=-2.8;
+      player.addImage(MCleftImage);
     } else if (kb.pressing('w')&&kb.pressing('d')){
       player.vel.x=2.8;
       player.vel.y=-2.8;
+      player.addImage(MCrightImage);
     } else if (kb.pressing('s')&&kb.pressing('a')){
       player.vel.x=-2.8;
       player.vel.y=2.8;
+      player.addImage(MCleftImage);
     } else if (kb.pressing('s')&&kb.pressing('d')){
       player.vel.x=2.8;
       player.vel.y=2.8;
-    } else if (kb.pressing('w')){player.vel.y=-4;}
-    else if (kb.pressing('a')){player.vel.x=-4;}
-    else if (kb.pressing('s')){player.vel.y=4;}
-    else if (kb.pressing('d')){player.vel.x=4;}
+      player.addImage(MCrightImage);
+    } else if (kb.pressing('w')){
+      player.addImage(MCbackImage);
+      player.vel.y=-4;
+    } else if (kb.pressing('a')){
+      player.addImage(MCleftImage);
+      player.vel.x=-4;
+    } else if (kb.pressing('s')){
+      player.addImage(MCfrontImage);
+      player.vel.y=4;
+    } else if (kb.pressing('d')){
+      player.addImage(MCrightImage);
+      player.vel.x=4;
+    }
     //MAIN ROOM
     if (screen==5){
       dissapear5-=1
@@ -262,11 +277,11 @@ function draw() {
         } else {
         if (player.x>=875){player.x=875}
         else if (player.x<=75){player.x=75}
-        if (player.y>=575){player.y=575}
-        else if (player.y<=75){player.y=75}
+        if (player.y>=525){player.y=525}
+        else if (player.y<=0){player.y=0}
         }
       }
-      if ((player.x+player.y)/2>700){
+      if ((player.x+player.y)/2>675){
         dissapear5+=2;
         if (dissapear5>=50){dissapear5=50}
         fill("white");
