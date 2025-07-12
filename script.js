@@ -52,10 +52,15 @@ function preload() {
 }
 
 function setup() {
+
+  //CHARACTER RESIZE
   MCfrontImage.resize(128,128);
   MCbackImage.resize(128,128);
   MCleftImage.resize(128,128);
   MCrightImage.resize(128,128);
+
+  //ANIMATIONS
+  player.addAni('walkFront', MCfrontWalkSheet, {frames: 6, frameSize: [1024, 1024], delay: 1});
   
   noCursor();
   textAlign(CENTER,CENTER);
@@ -235,7 +240,7 @@ function draw() {
     if (kb.pressing('w')&&kb.pressing('a')){
       player.vel.x=-2.8;
       player.vel.y=-2.8;
-      player.addAni('walkFront', MCleftWalkImage, {frames: 6, frameSize: [1024, 1024], delay: 1});
+      player.addImage(MCleftImage);
     } else if (kb.pressing('w')&&kb.pressing('d')){
       player.vel.x=2.8;
       player.vel.y=-2.8;
