@@ -115,9 +115,9 @@ function draw() {
   text(screen1Options[1],width/8,height/2+100);
     if (pos1==2) {fill("yellow")} else {fill("white")}
   text(screen1Options[2],width/8,height/2+150);
-      if (kb.presses('enter')&&pos1==0){screen=2}
-      else if (kb.presses('enter')&&pos1==1){screen=99}
-      else if (kb.presses('enter')&&pos1==2){screen=98}
+      if (kb.presses('enter') && pos1==0){screen=2}
+      else if (kb.presses('enter') && pos1==1){screen=99}
+      else if (kb.presses('enter') && pos1==2){screen=98}
   }
   //YAP YAP YAP
   if (screen==2){
@@ -140,8 +140,8 @@ function draw() {
     if (pos3==1) {fill("yellow")} else {fill("white")}
     text("Nah.",width*(3/4),height/2+50);
 
-    if (kb.presses("enter")&&pos3==0){screen=97}
-    if (kb.presses("enter")&&pos3==1){screen=4}
+    if (kb.presses("enter") && pos3==0){screen=97}
+    if (kb.presses("enter") && pos3==1){screen=4}
   }
   //NAH???
   if (screen==4){
