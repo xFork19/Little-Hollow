@@ -47,7 +47,6 @@ function setup() {
   wall.collider = "s";
   wall.color = "white";
 
-
   door = new Group();
   door.w = 50;
   door.h = 50;
@@ -148,8 +147,20 @@ function draw() {
     if (kb.presses("enter") && pos3==0){screen=97}
     if (kb.presses("enter") && pos3==1){screen=4}
   }
-  /*
+  //NAH???
+  if (screen==4){
+    background(0);
+    fill(255);
+    text("No? No??? You can't just say no to dea-",width/2,height/2);
+    if (kb.presses("enter")){screen=5;flag5=true}
+  }
+  //PLAYER MOVEMENT IN THESE ROOMS
   if (screen==5||screen==6||screen==7||screen==8){
+      background(0);
+      player = new Sprite(200,300,50,50);
+      player.collider = "k";
+      player.color = "red";
+    
     if (kb.pressing('w')&&kb.pressing('a')){
       player.vel.x=-1.4;
       player.vel.y=-1.4;
@@ -166,47 +177,39 @@ function draw() {
     else if (kb.pressing('a')){player.vel.x=-2;}
     else if (kb.pressing('s')){player.vel.y=2;}
     else if (kb.pressing('d')){player.vel.x=2;}
-  }
-  */
-  //NAH???
-  if (screen==4){
-    background(0);
-    fill(255);
-    text("No? No??? You can't just say no to dea-",width/2,height/2);
-    if (kb.presses("enter")){screen=5;flag5=true}
-  }
-  if (screen==5){
-    background(0);
-    rectMode(TOP,LEFT);
-    fill(240);
-    noStroke();
-    rect(0,0,950,50);
-    rect(0,50,50,600);
-    rect(50,600,850,50);
-    rect(900,50,50,600);
-  }
-  if (screen==6){}
-  if (screen==7){}
-  if (screen==8){
-    background(0);
-    let walls = new Tiles(
-      [
-        'xxxxxxxxyyyxxxxxxxx',
-        'x.................x',
-        'x.................x',
-        'x.................x',
-        'x.................x',
-        'x.................x',
-        'y.................x',
-        'y.................x',
-        'x.................x',
-        'x.................x',
-        'x.................x',
-        'x.................x',
-        'xxxxxxxxyyyxxxxxxxx',
-      ],
-      25,25,50,50
-      );
+    else{player.vel.x=0;player.vel.y=0}
+    if (screen==5){
+      rectMode(TOP,LEFT);
+      fill(240);
+      noStroke();
+      rect(0,0,950,50);
+      rect(0,50,50,600);
+      rect(50,600,850,50);
+      rect(900,50,50,600);
+    }
+    if (screen==6){}
+    if (screen==7){}
+    if (screen==8){
+      background(0);
+      let walls = new Tiles(
+        [
+          'xxxxxxxxyyyxxxxxxxx',
+          'x.................x',
+          'x.................x',
+          'x.................x',
+          'x.................x',
+          'x.................x',
+          'y.................x',
+          'y.................x',
+          'x.................x',
+          'x.................x',
+          'x.................x',
+          'x.................x',
+          'xxxxxxxxyyyxxxxxxxx',
+        ],
+        25,25,50,50
+        );
+    }
   }
   if (screen==97){}
   //CREDITS
