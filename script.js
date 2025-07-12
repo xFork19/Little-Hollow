@@ -45,6 +45,10 @@ function preload() {
   MCbackImage = loadImage("MCback.png");
   MCleftImage = loadImage("MCleft.png");
   MCrightImage = loadImage("MCright.png");
+  MCfrontWalkImage = loadImage("MCfrontWalk_strip.png");
+  MCbackWalkImage = loadImage("MCbackWalk_strip.png");
+  MCleftWalkImage = loadImage("MCleftWalk_strip.png");
+  MCrightWalkImage = loadImage("MCrightWalk_strip.png");
 }
 
 function setup() {
