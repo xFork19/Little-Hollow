@@ -8,11 +8,11 @@ let screen2Talk = [
   "All you hear is a ringing in your ear \nthat is somehow being deciphered \ninto text in your dazen state.",
   "You try to speak, but nothing comes \nout. You feel heavy, and yet you get up \nanyways. You stumble, but recover.",
   "Hero, What is your name?",
-  "You: ...................",
+  "\n\nYou: ...................",
   "Ah, that's right. You can't talk. \nYou probably don't even remember \nanything do you?",
   "\Lets start from the beginning. Hero, your \nname was SHAY. You weren't the best \nperson. Selfish, crude, pessimistic. ",
-  "To cut the story short, you were in an accident.\nSpeeding actually. Died in an accident as\n as uneventful as your life.",
-  "So, as a final barrier to death, grant me your life.\n Return to the planet to be reborn"
+  "To cut the story short, you were in an\n accident. Speeding actually. Died in an \naccident as uneventful as your life.",
+  "So, as a final barrier to death, grant \n me your life. Return to the planet \nto be reborn"
 ];
 
 let pos1 = 0;
@@ -64,8 +64,8 @@ function draw() {
   if (screen==2){
     background(0);
     text(screen2Talk[pos2],width/2,height/2);
-    if (pos2>=screen2Talk.){screen=3}
-    if (kb.pressed('enter')) {pos2+=1}
+    if (pos2>=screen2Talk.length){screen=3}
+    if (kb.presses('enter')) {pos2+=1}
   }
   //SELL YOUR SOUL
   if (screen==3){
@@ -78,17 +78,31 @@ function draw() {
     else if (pos3<0) {pos3=0}
     if (pos3==0) {fill("yellow")} else {fill("white")}
     text("Okay.",width/4,height/2+50);
-      if (pos3==1) {fill("yellow")} else {fill("white")}
-    text("Nah.",width/8,height/2+100);
+    if (pos3==1) {fill("yellow")} else {fill("white")}
+    text("Nah.",width*(3/4),height/2+50);
+
+    if (kb.presses("Enter")&&pos=0){screen=97}
+    if (kb.presses("Enter")&&pos=1){screen=4}
   }
+  //NAH???
+  if (screen=4){
+  
+  }
+  if (screen=97){
+    
+  }
+  //CREDITS
   if (screen==98){
+    background(0);
     fill(255);
     text("Credits:\nToby Fox is the creator of all \nmusic, covered by guitarists.\n\n ",width/2,height/2);
+    if (kb.presses("x")) {screen=1}
   }
+  //KEYBINDS
   if (screen==99){
     background(0);
     fill(255);
-    text("Strum left: left arrow\n Strum right: right arrow\n Strum up: up arrow\n Strum down: down arrow\n Exit: x\n Enter / Next: Enter\n \n\nThere are no mouse inputs!",width/2,height/2);
+    text("String 1: w\n Sring 2: e\nString 3: r\n String 4: u\n String 5: i\n String 6: o\n Choose options: Arrow keys\n Exit: x\n Enter / Next: Enter\n \n\nThere are no mouse inputs!",width/2,height/2);
     if (kb.presses("x")) {screen=1}
   }
   if (screen==100){
