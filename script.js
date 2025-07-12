@@ -45,10 +45,7 @@ function preload() {
   MCbackImage = loadImage("MCback.png");
   MCleftImage = loadImage("MCleft.png");
   MCrightImage = loadImage("MCright.png");
-  MCfrontWalkImage = loadSpriteSheet("MCfrontWalk_strip.png",1024,1024,6);
-  MCbackWalkImage = loadSpriteSheet("MCbackWalk_strip.png",1024,1024,6);
-  MCleftWalkImage = loadSpriteSheet("MCleftWalk_strip.png",1024,1024,6);
-  MCrightWalkImage = loadSpriteSheet("MCrightWalk_strip.png",1024,1024,6);
+  MCrightwalk = loadAnimation("MCrightwalk1.png","MCrightwalk2.png","MCrightwalk3.png","MCrightwalk4.png","MCrightwalk5.png","MCrightwalk6.png");
 }
 
 function setup() {
@@ -58,7 +55,6 @@ function setup() {
   MCbackImage.resize(128,128);
   MCleftImage.resize(128,128);
   MCrightImage.resize(128,128);
-  //player.addAni('walkFront', walkFront);
   
   noCursor();
   textAlign(CENTER,CENTER);
@@ -74,15 +70,7 @@ function setup() {
   player.visible = false;
 
   //ANIMATIONS
-  player.addAni("MCwalkFront",MCfrontWalkImage);
-  player.addAni("MCwalkRight",MCrightWalkImage);
-  player.addAni("MCwalkLeft",MCleftWalkImage);
-  player.addAni("MCwalkBack",MCbackWalkImage);
-
-  player.animations.MCwalkFront.frameDelay = 1;
-  player.animations.MCwalkRight.frameDelay = 1;
-  player.animations.MCwalkBack.frameDelay = 1;
-  player.animations.MCwalkLeft.frameDelay = 1;
+  player.addAnimation("right",MCrightwalk);
 
   electric = new Sprite(200,300,50,50);
   electric.collider = "s";
@@ -272,7 +260,7 @@ function draw() {
       player.addImage(MCfrontImage);
       player.vel.y=4;
     } else if (kb.pressing('d')){
-      player.addImage(MCrightImage);
+      player.changeAnimation('right');
       player.vel.x=4;
     }
     //MAIN ROOM
