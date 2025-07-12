@@ -8,6 +8,7 @@ let dissapear6 =0;
 let flag100=false;
 let flag101=false;
 let flag102=false;
+let flag1=true;
 let flag5=false;
 let flag6=false;
 let screen1Options = ["PLAY","KEYBINDS","CREDITS"];
@@ -32,6 +33,7 @@ let pos3 = 0;
 function preload() {
   //SOUNDS
   fallenDownSound=loadSound("FallenDown.mp3");
+  fallenDownSound.setVolume = 0.3;
   spiderDanceSound =loadSound("SpiderDance.mp3");
   //upArrow = loadImage("LeftOrRight.jpeg")
 
@@ -127,6 +129,10 @@ function setup() {
 function draw() {
   //TITLE SCREEN
   if (screen==1||screen==-1||screen==-2){
+    if (flag1==true){
+      fallenDownSound.play();
+      flag1=false;
+    }
     if (screen==1){
       background(0);
       textFont('Bitcount Grid Double');
@@ -151,18 +157,20 @@ function draw() {
       if (kb.presses('enter') && pos1==0){screen=2}
       else if (kb.presses('enter') && pos1==1){screen=-1}
       else if (kb.presses('enter') && pos1==2){screen=-2}
-      if (screen==-1){
-        background(0);
-        fill(255);
-        text("String 1: [w]\n Sring 2: [e]\nString 3: [r]\n String 4: [u]\n String 5: [i]\n String 6: [o]\n Choose options: Arrow keys\n Exit: [x]\n Enter / Next: [enter]\n settings: [q]",width/2,height/2);
-        if (kb.presses("x")) {screen=1}
-      }
-      if (screen==-2){
-        background(0);
-        fill(255);
-        text("Credits:\nToby Fox is the creator of all \nmusic, covered by guitarists.\n\n ",width/2,height/2);
-        if (kb.presses("x")) {screen=1}
-      }
+    }
+    if (screen==-1){
+      background(0);
+      fill(255);
+      text("String 1: [w]\n Sring 2: [e]\nString 3: [r]\n String 4: [u]\n String 5: [i]\n String 6: [o]\n Choose options: Arrow keys\n Exit: [x]\n Enter / Next: [enter]\n settings: [q]",width/2,height/2);
+      if (kb.presses("x")) {screen=1}
+    }
+    //CREDITS
+    if (screen==-2){
+      background(0);
+      fill(255);
+      text("Credits:\nToby Fox is the creator of all \nmusic, covered by guitarists.\n\n ",width/2,height/2);
+      if (kb.presses("x")) {screen=1}
+    }
   }
   //YAP YAP YAP
   if (screen==2){
@@ -249,7 +257,7 @@ function draw() {
       }
     }
     if (screen==6){
-      if (flag6=true){
+      if (flag6==true){
         player.x=100;
         player.y=100;
         flag6=false;
@@ -282,6 +290,9 @@ function draw() {
         25,25,50,50
         );
     }
+  }
+  if (screen==97){}
+  //KEYBINDS
   if (screen==100){
     background(0);
     if (flag100==true){
