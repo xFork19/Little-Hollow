@@ -268,7 +268,7 @@ function draw() {
       rect(0,50,50,600);
       rect(50,600,900-dissapear5*3,50);
       rect(900,50,50,600-dissapear5*3);
-      if (flag5==true){
+      if (true){
         if(dissapear5>25){
           if (player.x>925||player.y>625){
             screen=6;
