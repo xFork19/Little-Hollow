@@ -1,5 +1,5 @@
 let press = false;
-let leftG,rightG,upG,downG;
+let ;
 let screen =1;
 let screen1Options = ["PLAY","KEYBINDS","CREDITS"];
 let screen2Talk = [
@@ -10,7 +10,7 @@ let screen2Talk = [
   "Hero, What is your name?",
   "\n\nYou: ...................",
   "Ah, that's right. You can't talk. \nYou probably don't even remember \nanything do you?",
-  "\Lets start from the beginning. Hero, your \nname was SHAY. You weren't the best \nperson. Selfish, crude, pessimistic. ",
+  "Lets start from the beginning. Hero, your \nname was SHAY. You weren't the best \nperson. Selfish, crude, pessimistic. ",
   "To cut the story short, you were in an\n accident. Speeding actually. Died in an \naccident as uneventful as your life.",
   "So, as a final barrier to death, grant \n me your life. Return to the planet \nto be reborn."
 ];
@@ -170,17 +170,17 @@ function draw() {
       width*(1/5), leftG.h + 100
     );
     Wkey.color = "red";
-    Wkey.vel.y = 6.73
+    Wkey.vel.y = 6.73;
     Ekey.color = "orange";
-    Ekey.vel.y = 6.73
+    Ekey.vel.y = 6.73;
     Rkey.color = "yellow";
-    Rkey.vel.y = 6.73
+    Rkey.vel.y = 6.73;
     Ukey.color = "green";
-    Ukey.vel.y = 6.73
+    Ukey.vel.y = 6.73;
     Ikey.color = "blue";
-    Ikey.vel.y = 6.73
+    Ikey.vel.y = 6.73;
     Okey.color = "purple";
-    Okey.vel.y = 6.73
+    Okey.vel.y = 6.73;
   }
 
   // Sprites draw automatically!
