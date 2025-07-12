@@ -40,6 +40,14 @@ function setup() {
   createCanvas(950, 650);
   background(0);
   
+  player = new Sprite(200,300,50,50);
+  player.collider = "k";
+  player.color = "red";
+  player.vel.x=0;
+  player.vel.y=0;
+  player.visible = false;
+  
+  
   wall = new Group();
   wall.w = 50;
   wall.h = 50;
@@ -157,27 +165,25 @@ function draw() {
   //PLAYER MOVEMENT IN THESE ROOMS
   if (screen==5||screen==6||screen==7||screen==8){
       background(0);
-      player = new Sprite(200,300,50,50);
-      player.collider = "k";
-      player.color = "red";
-    
+      player.visible = true;
+      player.vel.x=0;
+      player.vel.y=0;
     if (kb.pressing('w')&&kb.pressing('a')){
-      player.vel.x=-1.4;
-      player.vel.y=-1.4;
+      player.vel.x=-2.8;
+      player.vel.y=-2.8;
     } else if (kb.pressing('w')&&kb.pressing('d')){
-      player.vel.x=1.4;
-      player.vel.y=-1.4;
+      player.vel.x=2.8;
+      player.vel.y=-2.8;
     } else if (kb.pressing('s')&&kb.pressing('a')){
-      player.vel.x=-1.4;
-      player.vel.y=1.4;
+      player.vel.x=-2.8;
+      player.vel.y=2.8;
     } else if (kb.pressing('s')&&kb.pressing('d')){
-      player.vel.x=1.4;
-      player.vel.y=1.4;
-    } else if (kb.pressing('w')){player.vel.y=-2;}
-    else if (kb.pressing('a')){player.vel.x=-2;}
-    else if (kb.pressing('s')){player.vel.y=2;}
-    else if (kb.pressing('d')){player.vel.x=2;}
-    else{player.vel.x=0;player.vel.y=0}
+      player.vel.x=2.8;
+      player.vel.y=2.8;
+    } else if (kb.pressing('w')){player.vel.y=-4;}
+    else if (kb.pressing('a')){player.vel.x=-4;}
+    else if (kb.pressing('s')){player.vel.y=4;}
+    else if (kb.pressing('d')){player.vel.x=4;}
     if (screen==5){
       rectMode(TOP,LEFT);
       fill(240);
@@ -186,6 +192,11 @@ function draw() {
       rect(0,50,50,600);
       rect(50,600,850,50);
       rect(900,50,50,600);
+      
+      if (player.x>=875){player.x=875}
+      else if (player.x<=75){player.x=75}
+      if (player.y>=575){player.y=575}
+      else if (player.y<=75){player.y=75}
     }
     if (screen==6){}
     if (screen==7){}
