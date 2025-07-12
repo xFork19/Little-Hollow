@@ -215,47 +215,47 @@ function draw() {
     text("String 1: [w]\n Sring 2: [e]\nString 3: [r]\n String 4: [u]\n String 5: [i]\n String 6: [o]\n Choose options: Arrow keys\n Exit: [x]\n Enter / Next: [enter]\n settings: [q]",width/2,height/2);
     if (kb.presses("x")) {screen=1}
   }
+  if (screen==100){
+    if (flag100==true){
+      flag100=false;
+      let song1 = new Tiles(
+      [
+          '......',
+          '......',
+          '......',
+          '......',
+          '......',
+          '......',
+          '......',
+          '......',
+          '......',
+          '......',
+          '......',
+          '......',
+          '......',
+          '......',
+          '......',
+          '......',
+          '......',
+          '..r...',
+          '.e....',
+          'w......'
+        ],
+      width*(1/5), -2000, 50, 50);
+      Wkey.color = "red";
+      Wkey.vel.y = 6.73;
+      Ekey.color = "orange";
+      Ekey.vel.y = 6.73;
+      Rkey.color = "yellow";
+      Rkey.vel.y = 6.73;
+      Ukey.color = "green";
+      Ukey.vel.y = 6.73;
+      Ikey.color = "blue";
+      Ikey.vel.y = 6.73;
+      Okey.color = "purple";
+      Okey.vel.y = 6.73;
+    }
+  }
 
   // Sprites draw automatically!
-}
-if (screen==100){
-  if (flag100==true){
-    flag100=false;
-    let song1 = new Tiles(
-    [
-        '......',
-        '......',
-        '......',
-        '......',
-        '......',
-        '......',
-        '......',
-        '......',
-        '......',
-        '......',
-        '......',
-        '......',
-        '......',
-        '......',
-        '......',
-        '......',
-        '......',
-        '..r...',
-        '.e....',
-        'w......'
-      ],
-    width*(1/5), -2000, 50, 50);
-    Wkey.color = "red";
-    Wkey.vel.y = 6.73;
-    Ekey.color = "orange";
-    Ekey.vel.y = 6.73;
-    Rkey.color = "yellow";
-    Rkey.vel.y = 6.73;
-    Ukey.color = "green";
-    Ukey.vel.y = 6.73;
-    Ikey.color = "blue";
-    Ikey.vel.y = 6.73;
-    Okey.color = "purple";
-    Okey.vel.y = 6.73;
-  }
 }
