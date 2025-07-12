@@ -71,7 +71,7 @@ function setup() {
 
   //ANIMATIONS
   player.addAnimation("right",MCrightwalk);
-
+  player.animations.right.frameDelay = 60;
   electric = new Sprite(200,300,50,50);
   electric.collider = "s";
   electric.color = "orange";
@@ -234,23 +234,7 @@ function draw() {
       player.visible = true;
       player.vel.x=0;
       player.vel.y=0;
-    if (kb.pressing('w')&&kb.pressing('a')){
-      player.vel.x=-2.8;
-      player.vel.y=-2.8;
-      player.addImage(MCleftImage);
-    } else if (kb.pressing('w')&&kb.pressing('d')){
-      player.vel.x=2.8;
-      player.vel.y=-2.8;
-      player.addImage(MCrightImage);
-    } else if (kb.pressing('s')&&kb.pressing('a')){
-      player.vel.x=-2.8;
-      player.vel.y=2.8;
-      player.addImage(MCleftImage);
-    } else if (kb.pressing('s')&&kb.pressing('d')){
-      player.vel.x=2.8;
-      player.vel.y=2.8;
-      player.addImage(MCrightImage);
-    } else if (kb.pressing('w')){
+      if (kb.pressing('w')){
       player.addImage(MCbackImage);
       player.vel.y=-4;
     } else if (kb.pressing('a')){
@@ -259,6 +243,7 @@ function draw() {
     } else if (kb.pressing('s')){
       player.addImage(MCfrontImage);
       player.vel.y=4;
+        
     } else if (kb.pressing('d')){
       player.changeAnimation('right');
       player.vel.x=4;
@@ -376,3 +361,25 @@ function draw() {
 
   // Sprites draw automatically!
 }
+
+
+/* Maybe Later
+
+MOVEMENT DIAGONAL
+
+if (kb.pressing('w')&&kb.pressing('a')){
+  player.vel.x=-2.8;
+  player.vel.y=-2.8;
+  player.addImage(MCleftImage);
+} else if (kb.pressing('w')&&kb.pressing('d')){
+  player.vel.x=2.8;
+  player.vel.y=-2.8;
+  player.addImage(MCrightImage);
+} else if (kb.pressing('s')&&kb.pressing('a')){
+  player.vel.x=-2.8;
+  player.vel.y=2.8;
+  player.addImage(MCleftImage);
+} else if (kb.pressing('s')&&kb.pressing('d')){
+  player.vel.x=2.8;
+  player.vel.y=2.8;
+  player.addImage(MCrightImage);
