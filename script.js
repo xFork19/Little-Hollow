@@ -33,15 +33,21 @@ let pos3 = 0;
 function preload() {
   //SOUNDS
   fallenDownSound=loadSound("FallenDown.mp3");
-  fallenDownSound.setVolume = 0.4;
+  fallenDownSound.setVolume(0.4);
   spiderDanceSound =loadSound("SpiderDance.mp3");
-  spiderDanceSound.setVolume = 0.4;
+  spiderDanceSound.setVolume(0.4);
   switchSound =loadSound("switch.mp3");
-  switchSound.setVolume = 0.05;
+  switchSound.setVolume(0.05);
 
   //IMAGES
-  //downArrow = loadImage("window.jpeg")
-  //background = loadImage("bathroom.jpeg")
+  MCfrontImage = loadImage("MCfront.png");
+  MCfrontImage.resize(128,64);
+  MCbackImage = loadImage("MCback.png");
+  MCbackImage.resize(128,64);
+  MCleftImage = loadImage("MCleft.png");
+  MCleftImage.resize(128,64);
+  MCrightImage = loadImage("MCright.png");
+  MCrightImage.resize(128,64);
 }
 
 function setup() {
@@ -50,7 +56,8 @@ function setup() {
   createCanvas(950, 650);
   background(0);
   
-  player = new Sprite(200,300,50,50);
+  player = new Sprite(width/2,height/2,50,50);
+  player.addImage(MCfrontImage);
   player.collider = "k";
   player.color = "red";
   player.vel.x=0;
@@ -141,6 +148,10 @@ function draw() {
       if (kb.presses('down')) {
         pos1+=1;
         switchSound.play();
+        if (flag1==true){
+          fallenDownSound.play();
+          flag1=false;
+        }
       }else if (kb.presses('up')) {
         pos1-=1;
         switchSound.play();
@@ -158,22 +169,18 @@ function draw() {
       else if (kb.presses('enter') && pos1==1){screen=-1}
       else if (kb.presses('enter') && pos1==2){screen=-2}
     }
+    //KEYBINDS
     if (screen==-1){
-      if (flag1==true){
-        fallenDownSound.play();
-        flag1=false;
-      }
       background(0);
       fill(255);
-      text("String 1: [w]\n Sring 2: [e]\nString 3: [r]\n String 4: [u]\n String 5: [i]\n String 6: [o]\n Choose options: Arrow keys\n Exit: [x]\n Enter / Next: [enter]\n settings: [q]",width/2,height/2);
+      text("String 1: [w]\n Sring 2: [e]\nString 3: [r]\n String 4: [u]\n String 5: [i]\n String 6: [o]\n",width/4,height/3);
+      text("Left: [a]\nRight: [d]\nUp: [w]\nDown: [s]",width/4*3,height/3);
+      text("Choose options: Arrow keys\n Exit: [x]\n Enter / Next: [enter]\n settings: [q]",width/2,height/3*2);
+      
       if (kb.presses("x")) {screen=1}
     }
     //CREDITS
     if (screen==-2){
-      if (flag1==true){
-        fallenDownSound.play();
-        flag1=false;
-      }
       background(0);
       fill(255);
       text("Credits:\nToby Fox is the creator of all \nmusic, covered by guitarists.\n\n ",width/2,height/2);
@@ -191,8 +198,10 @@ function draw() {
   if (screen==3){
     if (kb.presses('right')) {
       pos3+=1;
+      switchSound.play();
     }else if (kb.presses('left')) {
       pos3-=1;
+      switchSound.play();
     }
     if (pos3 >=1) {pos3=1}
     else if (pos3<0) {pos3=0}
@@ -271,6 +280,7 @@ function draw() {
         flag6=false;
       }
       background(0);
+      fill(240);
       rect(0,0,950,50);
       rect(0,50,50,600);
       rect(50,600,900,50);
@@ -300,7 +310,6 @@ function draw() {
     }
   }
   if (screen==97){}
-  //KEYBINDS
   if (screen==100){
     background(0);
     if (flag100==true){
