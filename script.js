@@ -58,17 +58,6 @@ function setup() {
   MCbackImage.resize(128,128);
   MCleftImage.resize(128,128);
   MCrightImage.resize(128,128);
-
-  //ANIMATIONS
-  let MCwalkFront = loadAnimation(MCfrontWalkImage);
-  MCwalkFront.frameDelay = 1;
-  let MCwalkRight = loadAnimation(MCrightWalkImage);
-  MCwalkFront.frameDelay = 1;
-  let MCwalkLeft = loadAnimation(MCleftWalkImage);
-  MCwalkFront.frameDelay = 1;
-  let MCbackFront = loadAnimation(MCbackWalkImage);
-  MCwalkFront.frameDelay = 1;
-
   //player.addAni('walkFront', walkFront);
   
   noCursor();
@@ -83,6 +72,17 @@ function setup() {
   player.vel.x=0;
   player.vel.y=0;
   player.visible = false;
+
+  //ANIMATIONS
+  player.addAni("MCwalkFront",MCfrontWalkImage);
+  player.addAni("MCwalkRight",MCrightWalkImage);
+  player.addAni("MCwalkLeft",MCleftWalkImage);
+  player.addAni("MCwalkBack",MCbackWalkImage);
+
+  player.animations.MCwalkFront.frameDelay = 1;
+  player.animations.MCwalkRight.frameDelay = 1;
+  player.animations.MCwalkBack.frameDelay = 1;
+  player.animations.MCwalkLeft.frameDelay = 1;
 
   electric = new Sprite(200,300,50,50);
   electric.collider = "s";
