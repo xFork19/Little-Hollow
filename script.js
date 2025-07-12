@@ -19,37 +19,6 @@ let pos1 = 0;
 let pos2 = 0;
 let pos3 = 0;
 
-// Keys
-Wkey = new Group();
-Wkey.w = 20;
-Wkey.h = 10;
-Wkey.tile = 'w';
-
-Ekey = new Group();
-Ekey.w = 20;
-Ekey.h = 10;
-Ekey.tile = 'e';
-
-Rkey = new Group();
-Rkey.w = 20;
-Rkey.h = 10;
-Rkey.tile = 'r';
-
-Ukey = new Group();
-Ukey.w = 20;
-Ukey.h = 10;
-Ukey.tile = 'u';
-
-Ikey = new Group();
-Ikey.w = 20;
-Ikey.h = 10;
-Ikey.tile = 'i';
-
-Okey = new Group();
-Okey.w = 20;
-Okey.h = 10;
-Okey.tile = 'o';
-
 //upload images
 function preload() {
   //leftArrow=loadImage("room.jpeg");
@@ -62,8 +31,47 @@ function preload() {
 function setup() {
   noCursor();
   textAlign(CENTER,CENTER);
-  createCanvas(960, 680);
+  createCanvas(950, 700);
   background(0);
+  
+  wall = new Group();
+  wall.w = 50;
+  wall.h = 50;
+  wall.tile = 'x';
+  wall.collider = "s";
+  
+  // Keys
+  Wkey = new Group();
+  Wkey.w = 20;
+  Wkey.h = 10;
+  Wkey.tile = 'w';
+
+  Ekey = new Group();
+  Ekey.w = 20;
+  Ekey.h = 10;
+  Ekey.tile = 'e';
+
+  Rkey = new Group();
+  Rkey.w = 20;
+  Rkey.h = 10;
+  Rkey.tile = 'r';
+
+  Ukey = new Group();
+  Ukey.w = 20;
+  Ukey.h = 10;
+  Ukey.tile = 'u';
+
+  Ikey = new Group();
+  Ikey.w = 20;
+  Ikey.h = 10;
+  Ikey.tile = 'i';
+
+  Okey = new Group();
+  Okey.w = 20;
+  Okey.h = 10;
+  Okey.tile = 'o';
+
+  
 }
 function draw() {
   //TITLE SCREEN
@@ -120,13 +128,30 @@ function draw() {
   if (screen==4){
     background(0);
     text("No? No??? You can't just say no to dea-",width/2,height/2);
-    if (kb.presses("enter")){
-      
-    }
+    if (kb.presses("enter")){screen=5}
   }
-  if (screen==97){
-    
+  if (screen==5){
+    walls = new Tiles(
+      [
+        'xxxxxxxxyyyxxxxxxxx',
+        'x.................x',
+        'x.................x',
+        'x.................x',
+        'x.................x',
+        'x.................x',
+        'y.................x',
+        'y.................x',
+        'x.................x',
+        'x.................x',
+        'x.................x',
+        'x.................x',
+        'x..................',
+        'xxxxxxxxyyyxxxxxx..',
+      ],
   }
+  if (screen==6){}
+  if (screen==7){}
+  if (screen==97){}
   //CREDITS
   if (screen==98){
     background(0);
@@ -167,7 +192,7 @@ function draw() {
         '......'
       ],
       width*(1/5), -2000,
-      width*(1/5), leftG.h + 100
+      width*(1/5), Wkey.h + 100
     );
     Wkey.color = "red";
     Wkey.vel.y = 6.73;
