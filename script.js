@@ -41,19 +41,22 @@ function setup() {
   wall.collider = "s";
   wall.color = "white";
 
+
   door = new Group();
   door.w = 50;
   door.h = 50;
   door.tile = 'y';
   door.collider = "s";
-  wall.color = "white";
+  door.color = "white";
+  door.stroke = null;
 
   wallD = new Group();
   wallD.w = 50;
   wallD.h = 50;
   wallD.tile = 'z';
   wallD.collider = "none";
-  wall.color = "white";
+  wallD.color = "white";
+  wallD.stroke = null;
   
   // Keys
   Wkey = new Group();
