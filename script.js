@@ -10,7 +10,7 @@ let screen2Talk = [
   "Hero, What is your name?",
   "\n\nYou: ...................",
   "Ah, that's right. You can't talk. \nYou probably don't even remember \nanything do you?",
-  "Lets start from the beginning. Hero, your \nname was SHAY. You weren't the best \nperson. Selfish, crude, pessimistic. ",
+  "Lets start from the beginning. Hero, your \nname was SHAY. You weren't the best \nperson. Selfish, crude, pessimistic.",
   "To cut the story short, you were in an\n accident. Speeding actually. Died in an \naccident as uneventful as your life.",
   "So, as a final barrier to death, grant \n me your life. Return to the planet \nto be reborn."
 ];
@@ -31,7 +31,7 @@ function preload() {
 function setup() {
   noCursor();
   textAlign(CENTER,CENTER);
-  createCanvas(950, 700);
+  createCanvas(950, 650);
   background(0);
   
   wall = new Group();
@@ -39,6 +39,21 @@ function setup() {
   wall.h = 50;
   wall.tile = 'x';
   wall.collider = "s";
+  wall.color = "white";
+
+  door = new Group();
+  door.w = 50;
+  door.h = 50;
+  door.tile = 'y';
+  door.collider = "s";
+  wall.color = "white";
+
+  wallD = new Group();
+  wallD.w = 50;
+  wallD.h = 50;
+  wallD.tile = 'z';
+  wallD.collider = "none";
+  wall.color = "white";
   
   // Keys
   Wkey = new Group();
@@ -127,10 +142,12 @@ function draw() {
   //NAH???
   if (screen==4){
     background(0);
+    fill(255);
     text("No? No??? You can't just say no to dea-",width/2,height/2);
     if (kb.presses("enter")){screen=5}
   }
   if (screen==5){
+    background(0);
     walls = new Tiles(
       [
         'xxxxxxxxyyyxxxxxxxx',
@@ -144,10 +161,11 @@ function draw() {
         'x.................x',
         'x.................x',
         'x.................x',
-        'x.................x',
-        'x..................',
-        'xxxxxxxxyyyxxxxxx..',
+        'x.................z',
+        'xxxxxxxxyyyxxxxxxzz',
       ],
+      25,25,50,50
+    );
   }
   if (screen==6){}
   if (screen==7){}
