@@ -124,7 +124,7 @@ function draw() {
     background(0);
     text(screen2Talk[pos2],width/2,height/2);
     if (pos2>=screen2Talk.length){screen=3}
-    if (kb.presses('enter'){pos2+=1}
+    if (kb.presses('enter')){pos2+=1}
   }
   //SELL YOUR SOUL
   if (screen==3){
