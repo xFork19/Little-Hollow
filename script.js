@@ -3,8 +3,6 @@ let Wkey,Ekey,Rkey,Ukey,Ikey,Okey;
 let wall,wallD,door;
 let screen =1;
 let screen1Options = ["PLAY","KEYBINDS","CREDITS"];
-let lastEnterTime =0;
-let enterDelay =200;
 let screen2Talk = [
   "",
   "As you awake in the world, you try to\nget up but your head spins. You try to\nmake sense of what you see, \nbut everything is dark.",
@@ -126,10 +124,7 @@ function draw() {
     background(0);
     text(screen2Talk[pos2],width/2,height/2);
     if (pos2>=screen2Talk.length){screen=3}
-    if (kb.presses('enter')&& millis()-lastEnterTime > enterDelay) {
-      lastEnterTime = millis();
-      pos2+=1;
-    }
+    if (kb.presses('enter'){pos2+=1}
   }
   //SELL YOUR SOUL
   if (screen==3){
@@ -146,8 +141,7 @@ function draw() {
     text("Nah.",width*(3/4),height/2+50);
 
     if (kb.presses("enter")&&pos3==0){screen=97}
-    if (kb.presses("enter")&&pos3==1&& millis()-lastEnterTime>enterDelay)) {
-        lastEnterTime = millis();){screen=4}
+    if (kb.presses("enter")&&pos3==1){screen=4}
   }
   //NAH???
   if (screen==4){
