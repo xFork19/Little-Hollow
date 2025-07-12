@@ -45,10 +45,10 @@ function preload() {
   MCbackImage = loadImage("MCback.png");
   MCleftImage = loadImage("MCleft.png");
   MCrightImage = loadImage("MCright.png");
-  MCfrontWalkImage = loadImage("MCfrontWalk_strip.png");
-  MCbackWalkImage = loadImage("MCbackWalk_strip.png");
-  MCleftWalkImage = loadImage("MCleftWalk_strip.png");
-  MCrightWalkImage = loadImage("MCrightWalk_strip.png");
+  MCfrontWalkImage = loadSpriteSheet("MCfrontWalk_strip.png",1024,1024,6);
+  MCbackWalkImage = loadSpriteSheet("MCbackWalk_strip.png",1024,1024,6);
+  MCleftWalkImage = loadSpriteSheet("MCleftWalk_strip.png",1024,1024,6);
+  MCrightWalkImage = loadSpriteSheet("MCrightWalk_strip.png",1024,1024,6);
 }
 
 function setup() {
@@ -60,7 +60,16 @@ function setup() {
   MCrightImage.resize(128,128);
 
   //ANIMATIONS
-  player.addAni('walkFront', MCfrontWalkSheet, {frames: 6, frameSize: [1024, 1024], delay: 1});
+  let MCwalkFront = loadAnimation(MCfrontWalkImage);
+  MCwalkFront.frameDelay = 1;
+  let MCwalkRight = loadAnimation(MCrightWalkImage);
+  MCwalkFront.frameDelay = 1;
+  let MCwalkLeft = loadAnimation(MCleftWalkImage);
+  MCwalkFront.frameDelay = 1;
+  let MCbackFront = loadAnimation(MCbackWalkImage);
+  MCwalkFront.frameDelay = 1;
+
+  //player.addAni('walkFront', walkFront);
   
   noCursor();
   textAlign(CENTER,CENTER);
