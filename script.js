@@ -1,5 +1,5 @@
 let press = false;
-let ;
+let Wkey,Ekey,Rkey,Ukey,Ikey,Okey;
 let screen =1;
 let screen1Options = ["PLAY","KEYBINDS","CREDITS"];
 let screen2Talk = [
@@ -72,7 +72,7 @@ function draw() {
       textFont('Bitcount Grid Double');
       textSize(36);
       fill(255);
-      text("You wake from a disaster,your ears\n ringing, and seeing a weird \ninterface right in front of you.",width/2,(height/2)-(height/5));
+      text("You wake from a disaster,\nyour ears ringing, and \nseeing a weird interface \n right in front of you.",width*(2/3),height*(2/3));
       //MENU OPTIONS
       if (kb.presses('down')) {
         pos1+=1;
