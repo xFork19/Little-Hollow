@@ -282,7 +282,6 @@ function draw() {
         25,25,50,50
         );
     }
-  }
   if (screen==100){
     background(0);
     if (flag100==true){
@@ -327,5 +326,4 @@ function draw() {
   }
 
   // Sprites draw automatically!
-}
 }
