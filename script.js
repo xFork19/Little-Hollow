@@ -177,8 +177,18 @@ function draw() {
   }
   if (screen==5){
     background(0);
-    if (flag5==true){
-      flag5=false;
+    rectMode(TOP,LEFT);
+    fill(240);
+    noStroke();
+    rect(0,0,950,50);
+    rect(0,50,50,600);
+    rect(50,600,850,50);
+    rect(900,50,50,600);
+  }
+  if (screen==6){}
+  if (screen==7){}
+  if (screen==8){
+    background(0);
     let walls = new Tiles(
       [
         'xxxxxxxxyyyxxxxxxxx',
@@ -192,15 +202,12 @@ function draw() {
         'x.................x',
         'x.................x',
         'x.................x',
-        'x.................z',
-        'xxxxxxxxyyyxxxxxxzz',
+        'x.................x',
+        'xxxxxxxxyyyxxxxxxxx',
       ],
       25,25,50,50
       );
-    }
   }
-  if (screen==6){}
-  if (screen==7){}
   if (screen==97){}
   //CREDITS
   if (screen==98){
@@ -217,7 +224,7 @@ function draw() {
     if (kb.presses("x")) {screen=1}
   }
   if (screen==100){
-    background(0),
+    background(0);
     if (flag100==true){
       flag100=false;
       let song1 = new Tiles(
