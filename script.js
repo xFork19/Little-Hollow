@@ -216,7 +216,7 @@ function draw() {
     if (kb.presses("x")) {screen=1}
   }
   if (screen==100){
-    if (flag100=true){
+    if (flag100==true){
       let song1 = new Tiles(
       [
           '......',
