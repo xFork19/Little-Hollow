@@ -235,7 +235,7 @@ function draw() {
     if (kb.pressing('w')&&kb.pressing('a')){
       player.vel.x=-2.8;
       player.vel.y=-2.8;
-      player.addAni('walkFront', MCfrontWalkSheet, {frames: 6, frameSize: [1024, 1024], delay: 1});
+      player.addAni('walkFront', MCleftWalkImage, {frames: 6, frameSize: [1024, 1024], delay: 1});
     } else if (kb.pressing('w')&&kb.pressing('d')){
       player.vel.x=2.8;
       player.vel.y=-2.8;
