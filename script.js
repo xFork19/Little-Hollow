@@ -48,7 +48,12 @@ function preload() {
   MCleftImage = loadImage("MCleft.png");
   MCrightImage = loadImage("MCright.png");
   MCrightwalk = loadAnimation("MCrightwalk1.png","MCrightwalk2.png","MCrightwalk3.png","MCrightwalk4.png","MCrightwalk5.png","MCrightwalk6.png");
-}
+  MCfrontwalk = loadAnimation("MCfrontwalk1.png","MCfrontwalk2.png","MCfrontwalk3.png","MCfrontwalk4.png","MCfrontwalk5.png","MCfrontwalk6.png");
+  MCbackwalk = loadAnimation("MCbackwalk1.png","MCbackwalk2.png","MCbackwalk3.png","MCbackwalk4.png","MCbackwalk5.png","MCbackwalk6.png");
+  MCleftwalk = loadAnimation("MCleftwalk1.png","MCleftwalk2.png","MCleftwalk3.png","MCleftwalk4.png","MCleftwalk5.png","MCleftwalk6.png");
+  
+  guitar = loadImage("guitar.png");
+  
 
 function setup() {
 
@@ -57,6 +62,7 @@ function setup() {
   MCbackImage.resize(128,128);
   MCleftImage.resize(128,128);
   MCrightImage.resize(128,128);
+  guitar.resize(640,640);
   
   noCursor();
   textAlign(CENTER,CENTER);
@@ -73,8 +79,25 @@ function setup() {
 
   //ANIMATIONS
   player.addAnimation("right",MCrightwalk);
-  player.animations.right.frameDelay = 30;
-  
+  player.animations.right.frameDelay = 8;
+  for(let frame of MCrightwalk) {
+    frame.resize(128, 128);
+  }
+  player.addAnimation("front",MCfrontwalk);
+  player.animations.front.frameDelay = 8;
+  for(let frame of MCfrontwalk) {
+    frame.resize(128, 128);
+  }
+  player.addAnimation("back",MCbackwalk);
+  player.animations.back.frameDelay = 8;
+  for(let frame of MCbackwalk) {
+    frame.resize(128, 128);
+  }
+  player.addAnimation("left",MCleftwalk);
+  player.animations.left.frameDelay = 8;
+  for(let frame of MCleftwalk) {
+    frame.resize(128, 128);
+  }
   
   electric = new Sprite(200,300,50,50);
   electric.collider = "s";
@@ -86,9 +109,9 @@ function setup() {
   bass.color = "orange";
   bass.visible = false;
 
-  guitar = new Sprite(200,300,50,50);
+  guitar = new Sprite(width/2,height/2,50,50);
   guitar.collider = "s";
-  guitar.color = "orange";
+  guitar.addImage(guitar);
   guitar.visible = false;
   
   wall = new Group();
@@ -239,19 +262,25 @@ function draw() {
       player.vel.x=0;
       player.vel.y=0;
       if (kb.pressing('w')){
-      player.addImage(MCbackImage);
+        player.changeAnimation('back');
       lastPressedKey="w";
       player.vel.y=-4;
-    } 
+    } else if (lastPressedKey=="w"){
+      player.addImage(MCfrontImage);
+    }
       if (kb.pressing('a')){
-      player.addImage(MCleftImage);
+        player.changeAnimation('left');
       lastPressedKey="a";
       player.vel.x=-4; 
-    } 
-      if (kb.pressing('s')){
+    } else if (lastPressedKey=="a"){
       player.addImage(MCfrontImage);
+    }
+      if (kb.pressing('s')){
+      player.changeAnimation('front');
       lastPressedKey="s";
       player.vel.y=4;
+    } else if (lastPressedKey=="s"){
+        player.addImage(MCfrontImage);
     }
       if (kb.pressing('d')){
       player.changeAnimation('right');
@@ -260,7 +289,7 @@ function draw() {
     } else if (lastPressedKey=="d"){
       player.addImage(MCrightImage);
     }
-    //MAIN ROOM
+    //FIRST ROOM
     if (screen==5){
       dissapear5-=1
       if (dissapear5<=0){dissapear5=0}
@@ -303,6 +332,12 @@ function draw() {
       rect(0,50,50,600);
       rect(50,600,900,50);
       rect(900,50,50,550);
+      
+      if (player.x>=875){player.x=875}
+      else if (player.x<=75){player.x=75}
+      if (player.y>=525){player.y=525}
+      else if (player.y<=0){player.y=0}
+      
     }
     if (screen==7){}
     if (screen==8){
