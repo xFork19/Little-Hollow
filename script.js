@@ -43,10 +43,22 @@ function preload() {
   switchSound.setVolume(0.05);
 
   //IMAGES
+  
+  background1 = loadImage("background1.jpeg");
+  background2 = loadImage("background2.jpeg");
+  background3 = loadImage("background3.jpeg");
+  background4 = loadImage("background4.jpeg");
+  background5 = loadImage("background5.jpeg");
+  background6 = loadImage("background6.jpeg");
+  background7 = loadImage("background7.jpeg");
+  background8 = loadImage("background8.jpeg");
+  background9 = loadImage("background9.jpeg");
+  
   MCfrontImage = loadImage("MCfront.png");
   MCbackImage = loadImage("MCback.png");
   MCleftImage = loadImage("MCleft.png");
   MCrightImage = loadImage("MCright.png");
+  
   MCrightwalk = loadAnimation("MCrightwalk1.png","MCrightwalk2.png","MCrightwalk3.png","MCrightwalk4.png","MCrightwalk5.png","MCrightwalk6.png");
   MCfrontwalk = loadAnimation("MCfrontwalk1.png","MCfrontwalk2.png","MCfrontwalk3.png","MCfrontwalk4.png","MCfrontwalk5.png","MCfrontwalk6.png");
   MCbackwalk = loadAnimation("MCbackwalk1.png","MCbackwalk2.png","MCbackwalk3.png","MCbackwalk4.png","MCbackwalk5.png","MCbackwalk6.png");
@@ -57,7 +69,7 @@ function preload() {
 }
 
 function setup() {
-
+  backgrounds = [background1, background2, background3, background4, background5, background6, background7, background8, background9,background1]
   //CHARACTER RESIZE
   MCfrontImage.resize(128,128);
   MCbackImage.resize(128,128);
@@ -68,8 +80,7 @@ function setup() {
   noCursor();
   textAlign(CENTER,CENTER);
   createCanvas(950, 650);
-  background(0);
-  background.addImage(backgroundImage);
+  image(backgroundImage,0,0,950,650);
   
   player = new Sprite(width/2,height/2,50,50);
   player.addImage(MCfrontImage);
@@ -175,6 +186,7 @@ function draw() {
   if (screen==1||screen==-1||screen==-2){
     if (screen==1){
       background(0);
+      image(backgroundImage,0,0,950,650);
       textFont('Bitcount Grid Double');
       textSize(36);
       fill(255);
@@ -207,6 +219,7 @@ function draw() {
     //KEYBINDS
     if (screen==-1){
       background(0);
+      image(backgroundImage,0,0,950,650);
       fill(255);
       text("String 1: [w]\n Sring 2: [e]\nString 3: [r]\n String 4: [u]\n String 5: [i]\n String 6: [o]\n",width/4,height/3);
       text("Left: [a]\nRight: [d]\nUp: [w]\nDown: [s]",width/4*3,height/3);
@@ -217,6 +230,7 @@ function draw() {
     //CREDITS
     if (screen==-2){
       background(0);
+      image(backgroundImage,0,0,950,650);
       fill(255);
       text("Credits:\nToby Fox is the creator of all \nmusic, covered by guitarists.\n\n ",width/2,height/2);
       if (kb.presses("x")) {screen=1}
@@ -224,7 +238,7 @@ function draw() {
   }
   //YAP YAP YAP
   if (screen==2){
-    background(0);
+    image(backgrounds[pos2],0,0,950,650);
     text(screen2Talk[pos2],width/2,height/2);
     if (pos2>=screen2Talk.length){screen=3}
     if (kb.presses('enter')){pos2+=1}
@@ -251,6 +265,7 @@ function draw() {
   //NAH???
   if (screen==4){
     background(0);
+    image(backgroundImage,0,0,950,650);
     fill(255);
     text("No? No??? You can't just say no to dea-",width/2,height/2);
     if (kb.presses("enter")){screen=5;flag5=true}
@@ -258,6 +273,7 @@ function draw() {
   //PLAYER MOVEMENT IN THESE ROOMS
   if (screen==5||screen==6||screen==7||screen==8){
       background(0);
+      image(backgroundImage,0,0,950,650);
       player.visible = true;
       player.vel.x=0;
       player.vel.y=0;
@@ -331,6 +347,7 @@ function draw() {
         flag6=false;
       }
       background(0);
+      image(backgroundImage,0,0,950,650);
       fill(240);
       rect(0,0,950,50);
       rect(0,50,50,600);
@@ -346,6 +363,7 @@ function draw() {
     if (screen==7){}
     if (screen==8){
       background(0);
+      image(backgroundImage,0,0,950,650);
       let walls = new Tiles(
         [
           'xxxxxxxxyyyxxxxxxxx',
@@ -369,6 +387,7 @@ function draw() {
   if (screen==97){}
   if (screen==100){
     background(0);
+    image(backgroundImage,0,0,950,650);
     if (flag100==true){
       flag100=false;
       let song1 = new Tiles(
