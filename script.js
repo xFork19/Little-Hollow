@@ -53,7 +53,7 @@ function preload() {
   MCleftwalk = loadAnimation("MCleftwalk1.png","MCleftwalk2.png","MCleftwalk3.png","MCleftwalk4.png","MCleftwalk5.png","MCleftwalk6.png");
   
   guitar = loadImage("guitar.png");
-  
+}
 
 function setup() {
 
@@ -167,8 +167,6 @@ function setup() {
   Okey.w = 20;
   Okey.h = 10;
   Okey.tile = 'o';
-
-  
 }
 function draw() {
   //TITLE SCREEN
