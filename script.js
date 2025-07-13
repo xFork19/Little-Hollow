@@ -52,7 +52,8 @@ function preload() {
   MCbackwalk = loadAnimation("MCbackwalk1.png","MCbackwalk2.png","MCbackwalk3.png","MCbackwalk4.png","MCbackwalk5.png","MCbackwalk6.png");
   MCleftwalk = loadAnimation("MCleftwalk1.png","MCleftwalk2.png","MCleftwalk3.png","MCleftwalk4.png","MCleftwalk5.png","MCleftwalk6.png");
   
-  guitar = loadImage("guitar.png");
+  guitarImage = loadImage("guitar.png");
+  backgroundImage = loadImage("glitch_background.webp");
 }
 
 function setup() {
@@ -62,12 +63,13 @@ function setup() {
   MCbackImage.resize(128,128);
   MCleftImage.resize(128,128);
   MCrightImage.resize(128,128);
-  guitar.resize(640,640);
+  guitarImage.resize(640,640);
   
   noCursor();
   textAlign(CENTER,CENTER);
   createCanvas(950, 650);
   background(0);
+  background.addImage(backgroundImage);
   
   player = new Sprite(width/2,height/2,50,50);
   player.addImage(MCfrontImage);
@@ -111,7 +113,7 @@ function setup() {
 
   guitar = new Sprite(width/2,height/2,50,50);
   guitar.collider = "s";
-  guitar.addImage(guitar);
+  guitar.addImage(guitarImage);
   guitar.visible = false;
   
   wall = new Group();
@@ -287,6 +289,10 @@ function draw() {
     } else if (lastPressedKey=="d"){
       player.addImage(MCrightImage);
     }
+    if (kb.pressing("w")&&kb.pressing("a") || kb.pressing("a")&&kb.pressing("s") || kb.pressing("s")&&kb.pressing("d")||kb.pressing("d")&&kb.pressing("w")){
+      player.vel.x/=1.4;
+      player.vel.y/=1.4;
+    }
     //FIRST ROOM
     if (screen==5){
       dissapear5-=1
@@ -403,29 +409,4 @@ function draw() {
       Okey.vel.y = 6.73;
     }
   }
-
-  // Sprites draw automatically!
 }
-
-
-/* Maybe Later
-
-MOVEMENT DIAGONAL
-
-if (kb.pressing('w')&&kb.pressing('a')){
-  player.vel.x=-2.8;
-  player.vel.y=-2.8;
-  player.addImage(MCleftImage);
-} else if (kb.pressing('w')&&kb.pressing('d')){
-  player.vel.x=2.8;
-  player.vel.y=-2.8;
-  player.addImage(MCrightImage);
-} else if (kb.pressing('s')&&kb.pressing('a')){
-  player.vel.x=-2.8;
-  player.vel.y=2.8;
-  player.addImage(MCleftImage);
-} else if (kb.pressing('s')&&kb.pressing('d')){
-  player.vel.x=2.8;
-  player.vel.y=2.8;
-  player.addImage(MCrightImage);
-  */
