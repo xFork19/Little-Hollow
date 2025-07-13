@@ -362,43 +362,40 @@ function draw() {
   }
 
   if (screen==100){
-    
     background(0);
     if (flag100==true){
+      fallenDownSound.stop();
+      spiderDanceSound.loop();
       
       key = new Group();
       key.w = 20;
       key.h = 10;
       key.tile = 'x';
+      key.collider = "k";
+
+        Finale = new Tiles(
+          [
+            'xxxxxx',
+            'xxxxxx',
+            'xx....',
+            '......',
+            'xxxxx.',
+            'xxxxxx',
+            '....xx',
+            '....xx',
+            'xxxxxx',
+            'xxxxx.'
+          ],
+          36, 40, key.w + 100, key.h + 100);
       
-      key.color = "purple";
-      key.vel.y = 5.8;
-      let Finale = new Tiles(
-      [
-          '......',
-          '......',
-          '......',
-          '......',
-          '......',
-          '......',
-          'x.....',
-          '.x....',
-          '....x.',
-          '...x..',
-          '......',
-          '...x..',
-          '......',
-          '..x...',
-          '......',
-          '....x.',
-          '...x..',
-          '..x...',
-          '......',
-          '..x...'
-        ],
-      100, 100, 100, 100);
       flag100=false;
-      
+
+      for (let sprite of allSprites) {
+        if (sprite.tile == 'x') {
+          sprite.color = "purple";
+          sprite.vel.y = 5.8;
+        }
+      }
     }
   }
 }
