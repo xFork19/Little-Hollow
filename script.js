@@ -364,6 +364,7 @@ function draw() {
   if (screen==100){
     background(0);
     if (flag100==true){
+      flag100=false;
       fallenDownSound.stop();
       spiderDanceSound.loop();
       
@@ -381,8 +382,7 @@ function draw() {
           ],
           width/2, 40, key.d + 50, key.d + 50);
       
-      flag100=false;
-
+      key.vel.y=5.8;
       for (let sprite of allSprites) {
         if (sprite.tile == 'x') {
           sprite.color = "purple";
