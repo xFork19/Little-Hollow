@@ -80,7 +80,6 @@ function setup() {
   noCursor();
   textAlign(CENTER,CENTER);
   createCanvas(950, 650);
-  image(backgroundImage,0,0,950,650);
   
   player = new Sprite(width/2,height/2,50,50);
   player.addImage(MCfrontImage);
