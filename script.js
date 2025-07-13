@@ -1,5 +1,5 @@
 let press = false;
-let Wkey,Ekey,Rkey,Ukey,Ikey,Okey;
+let key;
 let wall,wallD,door;
 let screen =100;
 let player;
@@ -7,7 +7,7 @@ let lastPressedKey
 
 let dissapear5 =0;
 let dissapear6 =0;
-let flag100=false;
+let flag100=true;
 let flag101=false;
 let flag102=false;
 let flag1=true;
@@ -150,35 +150,11 @@ function setup() {
   wallD.stroke = null;
   
   // Keys
-  Wkey = new Group();
-  Wkey.w = 20;
-  Wkey.h = 10;
-  Wkey.tile = 'w';
 
-  Ekey = new Group();
-  Ekey.w = 20;
-  Ekey.h = 10;
-  Ekey.tile = 'e';
-
-  Rkey = new Group();
-  Rkey.w = 20;
-  Rkey.h = 10;
-  Rkey.tile = 'r';
-
-  Ukey = new Group();
-  Ukey.w = 20;
-  Ukey.h = 10;
-  Ukey.tile = 'u';
-
-  Ikey = new Group();
-  Ikey.w = 20;
-  Ikey.h = 10;
-  Ikey.tile = 'i';
-
-  Okey = new Group();
-  Okey.w = 20;
-  Okey.h = 10;
-  Okey.tile = 'o';
+  key = new Group();
+  key.w = 20;
+  key.h = 10;
+  key.tile = 'x';
 }
 function draw() {
   //TITLE SCREEN
@@ -386,9 +362,18 @@ function draw() {
   }
 
   if (screen==100){
+    
     background(0);
     if (flag100==true){
-      let song1 = new Tiles(
+      
+      key = new Group();
+      key.w = 20;
+      key.h = 10;
+      key.tile = 'x';
+      
+      key.color = "purple";
+      key.vel.y = 5.8;
+      let Finale = new Tiles(
       [
           '......',
           '......',
@@ -396,35 +381,24 @@ function draw() {
           '......',
           '......',
           '......',
-          'w.....',
-          '.e....',
-          '....i.',
-          '...u..',
+          'x.....',
+          '.x....',
+          '....x.',
+          '...x..',
           '......',
-          '...u..',
+          '...x..',
           '......',
-          '..r...',
+          '..x...',
           '......',
-          '....i.',
-          '...u..',
-          '..r...',
+          '....x.',
+          '...x..',
+          '..x...',
           '......',
-          '..r...'
+          '..x...'
         ],
-      width*(1/5), -100, 50, 50);
-      Wkey.color = "red";
-      Wkey.vel.y = 5.8;
-      Ekey.color = "orange";
-      Ekey.vel.y = 5.8;
-      Rkey.color = "yellow";
-      Rkey.vel.y = 5.8;
-      Ukey.color = "green";
-      Ukey.vel.y = 5.8;
-      Ikey.color = "blue";
-      Ikey.vel.y = 5.8;
-      Okey.color = "purple";
-      Okey.vel.y = 5.8;
+      100, 100, 100, 100);
       flag100=false;
+      
     }
   }
 }
