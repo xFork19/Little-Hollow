@@ -367,27 +367,27 @@ function draw() {
       flag100=false;
       fallenDownSound.stop();
       spiderDanceSound.loop();
-      
+
       key = new Group();
       key.d = 20;
       key.tile = 'x';
       key.collider = "k";
 
-        Finale = new Tiles(
+        let Finale = new Tiles(
           [
             '......',
             '......',
             '......',
-            '..x...'
+            '..x..x'
           ],
           width/2, 40, key.d + 50, key.d + 50);
-      
-      key.vel.y=5.8;
+
       for (let sprite of allSprites) {
         if (sprite.tile == 'x') {
           sprite.color = "purple";
           sprite.shape = 'circle';
-          sprite.vel.y = 5.8;
+          sprite.vel.y = 1000;
+      
         }
       }
     }
