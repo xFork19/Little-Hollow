@@ -386,9 +386,8 @@ function draw() {
   }
   if (screen==97){}
   if (screen==100){
-    background(0);
     if (flag100==true){
-      flag100=false;
+      background(0);
       let song1 = new Tiles(
       [
           '......',
@@ -425,6 +424,7 @@ function draw() {
       Ikey.vel.y = 5.8;
       Okey.color = "purple";
       Okey.vel.y = 5.8;
+      flag100=false;
     }
   }
 }
