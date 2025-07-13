@@ -1,7 +1,7 @@
 let press = false;
 let Wkey,Ekey,Rkey,Ukey,Ikey,Okey;
 let wall,wallD,door;
-let screen =1;
+let screen =100;
 let player;
 let lastPressedKey
 
@@ -384,10 +384,10 @@ function draw() {
         );
     }
   }
-  if (screen==97){}
+
   if (screen==100){
+    background(0);
     if (flag100==true){
-      background(0);
       let song1 = new Tiles(
       [
           '......',
