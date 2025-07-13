@@ -69,7 +69,7 @@ function preload() {
 }
 
 function setup() {
-  backgrounds = [background1, background2, background3, background4, background5, background6, background7, background8, background9,background1]
+  backgrounds = [background1, background2, background3, background4, background5, background6, background7, background8, background9]
   //CHARACTER RESIZE
   MCfrontImage.resize(128,128);
   MCbackImage.resize(128,128);
@@ -185,7 +185,7 @@ function draw() {
   if (screen==1||screen==-1||screen==-2){
     if (screen==1){
       background(0);
-      image(backgroundImage,0,0,950,650);
+      image(backgrounds[5],0,0,950,650);
       textFont('Bitcount Grid Double');
       textSize(36);
       fill(255);
@@ -237,7 +237,8 @@ function draw() {
   }
   //YAP YAP YAP
   if (screen==2){
-    image(backgrounds[pos2],0,0,950,650);
+    let bgID = pos2%backgrounds.length;
+    image(backgrounds[bgID],0,0,950,650);
     text(screen2Talk[pos2],width/2,height/2);
     if (pos2>=screen2Talk.length){screen=3}
     if (kb.presses('enter')){pos2+=1}
@@ -258,13 +259,13 @@ function draw() {
     if (pos3==1) {fill("yellow")} else {fill("white")}
     text("Nah.",width*(3/4),height/2+50);
 
-    if (kb.presses("enter") && pos3==0){screen=97}
+    if (kb.presses("enter") && pos3==0){screen=100}
     if (kb.presses("enter") && pos3==1){screen=4}
   }
   //NAH???
   if (screen==4){
     background(0);
-    image(backgroundImage,0,0,950,650);
+    image(backgrounds[0],0,0,950,650);
     fill(255);
     text("No? No??? You can't just say no to dea-",width/2,height/2);
     if (kb.presses("enter")){screen=5;flag5=true}
@@ -272,7 +273,7 @@ function draw() {
   //PLAYER MOVEMENT IN THESE ROOMS
   if (screen==5||screen==6||screen==7||screen==8){
       background(0);
-      image(backgroundImage,0,0,950,650);
+      image(backgrounds[1],0,0,950,650);
       player.visible = true;
       player.vel.x=0;
       player.vel.y=0;
@@ -346,7 +347,7 @@ function draw() {
         flag6=false;
       }
       background(0);
-      image(backgroundImage,0,0,950,650);
+      image(backgrounds[2],0,0,950,650);
       fill(240);
       rect(0,0,950,50);
       rect(0,50,50,600);
@@ -362,7 +363,7 @@ function draw() {
     if (screen==7){}
     if (screen==8){
       background(0);
-      image(backgroundImage,0,0,950,650);
+      image(backgrounds[3],0,0,950,650);
       let walls = new Tiles(
         [
           'xxxxxxxxyyyxxxxxxxx',
@@ -386,7 +387,6 @@ function draw() {
   if (screen==97){}
   if (screen==100){
     background(0);
-    image(backgroundImage,0,0,950,650);
     if (flag100==true){
       flag100=false;
       let song1 = new Tiles(
@@ -397,34 +397,34 @@ function draw() {
           '......',
           '......',
           '......',
+          'w.....',
+          '.e....',
+          '....i.',
+          '...u..',
           '......',
-          '......',
-          '......',
-          '......',
-          '......',
-          '......',
-          '......',
-          '......',
-          '......',
-          '......',
+          '...u..',
           '......',
           '..r...',
-          '.e....',
-          'w......'
+          '......',
+          '....i.',
+          '...u..',
+          '..r...',
+          '......',
+          '..r...'
         ],
-      width*(1/5), -2000, 50, 50);
+      width*(1/5), -100, 50, 50);
       Wkey.color = "red";
-      Wkey.vel.y = 6.73;
+      Wkey.vel.y = 5.8;
       Ekey.color = "orange";
-      Ekey.vel.y = 6.73;
+      Ekey.vel.y = 5.8;
       Rkey.color = "yellow";
-      Rkey.vel.y = 6.73;
+      Rkey.vel.y = 5.8;
       Ukey.color = "green";
-      Ukey.vel.y = 6.73;
+      Ukey.vel.y = 5.8;
       Ikey.color = "blue";
-      Ikey.vel.y = 6.73;
+      Ikey.vel.y = 5.8;
       Okey.color = "purple";
-      Okey.vel.y = 6.73;
+      Okey.vel.y = 5.8;
     }
   }
 }
