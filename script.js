@@ -1,7 +1,7 @@
 let press = false;
 let key;
 let wall,wallD,door;
-let screen =1;
+let screen =100;
 let player;
 let lastPressedKey
 let guitarSize=0;
@@ -16,7 +16,7 @@ let flag1=true;
 let flag5=false;
 let flag6=false;
 let flag6_1 = false;
-let flag6_2 = false;
+let flag7 = true;
 let screen1Options = ["PLAY","KEYBINDS","CREDITS"];
 let gameTimer = 0;
 let screen2Talk = [
@@ -329,7 +329,7 @@ function draw() {
         flag6=false;
       }
       background(0);
-      imageMode(LEFT,TOP);
+      imageMode(CORNER);
       image(backgrounds[2],0,0,950,650);
       fill(240);
       rect(0,0,950,50);
@@ -343,7 +343,7 @@ function draw() {
       else if (player.x<=75){player.x=75}
       if (player.y>=525){player.y=525}
       else if (player.y<=0){player.y=0}
-      imageMode(LEFT,TOP);
+      imageMode(CORNER);
       if (guitarSize>=422){
         guitarSize=422;
         fill("blue");
@@ -416,7 +416,7 @@ function draw() {
       }
     }
     if (screen==8){
-      imageMode(LEFT,TOP);
+      imageMode(CORNER);
       image(background3,0,0,950,650);
       fill(240);
       rect(0,0,400,50);
@@ -467,28 +467,43 @@ function draw() {
       flag100=false;
       fallenDownSound.stop();
       spiderDanceSound.loop();
-
-      key = new Group();
-      key.d = 20;
-      key.tile = 'x';
-      key.collider = "k";
       
+      keys = new Group();
+      keys.w = 20;
+      keys.h = 10;
+      keys.tile = '=';
+      keys.physicsType = "k";
+      keys.collider = "k";
 
-        let Finale = new Tiles(
-          [
-            '......',
-            '......',
-            '......',
-            '..x...'
-          ],
-          width/2, 40, key.d + 50, key.d + 50);
+      Finale = new Tiles(
+        [
+          '======',
+          '======',
+          '==....',
+          '==....',
+          '=====.',
+          '======',
+          '....==',
+          '....==',
+          '======',
+          '=====.'
+        ],
+        36, 40,
+        keys.w + 50, keys.h + 200
+      );
 
+      keys.vel=5.8;
       for (let sprite of allSprites) {
-        if (sprite.tile == 'x') {
-          sprite.color = "purple";
+        if (sprite.tile == '=') {
           sprite.shape = 'circle';
           sprite.vel.y = 5.8;
-      
+        }
+      }
+      for (let sprite of allSprites) {
+        if (sprite.tile == '=') {
+          let purp = 50+Math.floor(Math.random(150))
+          sprite.color = color(purp,0,255)
+          console.log(purp)
         }
       }
     }
