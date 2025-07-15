@@ -9,6 +9,7 @@ let gameTime=0;
 
 let dissapear5 =0;
 let dissapear6 =0;
+let flag99=true;
 let flag100=true;
 let flag101=false;
 let flag102=false;
@@ -366,11 +367,11 @@ function draw() {
         if (Math.floor(gameTime/60)>=0){
           fill("white");
           textAlign(CENTER, TOP);
-          text("Ah. I forgot to\nclean up around\n here. Stay still\n and let me just\nput this back.",width*(3/4),height=100);
+          text("Ah. I forgot to\nclean up around\n here. Stay still\n and let me just\nput this back.",width*(3/4),100);
         }
         if (Math.floor(gameTime/60)>=3){
           fill("blue");
-          text("...Nah",width*(1/4),height=250);
+          text("...Nah",width*(1/4),250);
         }
         if (Math.floor(gameTime/60)>=5){
           fill("white");
@@ -388,7 +389,7 @@ function draw() {
     if (screen==7){
       flag6_1=false;
       background(0);
-      imageMode(LEFT,CENTER);
+      imageMode(CORNER);
       image(background3,0,0,950,650);
       guitar.visible = false;
 
@@ -528,11 +529,11 @@ function draw() {
           '.........',
           '.........',
           '.........',
-          '.........',
-          '.........',
-          '.........',
-          '.........',
-          '.........',
+          '........=',
+          '........=',
+          '........=',
+          '........=',
+          '........=',
           '........=',
           '.........',
           '......=..',
@@ -571,7 +572,7 @@ function draw() {
           '......=..',
           '.........',
           '.........',
-          '..=.....',
+          '..=......',
           '.........',
           '......=..',
           '.........',
