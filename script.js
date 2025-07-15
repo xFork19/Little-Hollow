@@ -15,6 +15,8 @@ let flag102=false;
 let flag1=true;
 let flag5=false;
 let flag6=false;
+let flag6_1 = false;
+let flag6_2 = false;
 let screen1Options = ["PLAY","KEYBINDS","CREDITS"];
 let gameTimer = 0;
 let screen2Talk = [
@@ -28,6 +30,10 @@ let screen2Talk = [
   "Lets start from the beginning. Hero, your \nname was SHAY. You weren't the best \nperson. Selfish, crude, pessimistic.",
   "To cut the story short, you were in an\n accident. Speeding actually. Died in an \naccident as uneventful as your life.",
   "So, as a final barrier to death, grant \n me your life. Return to the planet \nto be reborn."
+];
+
+let screenEscapeTalk = [
+  "","","",""
 ];
 
 let pos1 = 0;
@@ -56,17 +62,20 @@ function preload() {
   background8 = loadImage("background8.jpeg");
   background9 = loadImage("background9.jpeg");
   
-  MCfrontImage = loadImage("MCfront.png");
-  MCbackImage = loadImage("MCback.png");
-  MCleftImage = loadImage("MCleft.png");
-  MCrightImage = loadImage("MCright.png");
+  MCfrontImage = loadImage("player/MCfront.png");
+  MCbackImage = loadImage("player/MCback.png");
+  MCleftImage = loadImage("player/MCleft.png");
+  MCrightImage = loadImage("player/MCright.png");
   
-  MCrightwalk = loadAnimation("MCrightwalk1.png","MCrightwalk2.png","MCrightwalk3.png","MCrightwalk4.png","MCrightwalk5.png","MCrightwalk6.png");
-  MCfrontwalk = loadAnimation("MCfrontwalk1.png","MCfrontwalk2.png","MCfrontwalk3.png","MCfrontwalk4.png","MCfrontwalk5.png","MCfrontwalk6.png");
-  MCbackwalk = loadAnimation("MCbackwalk1.png","MCbackwalk2.png","MCbackwalk3.png","MCbackwalk4.png","MCbackwalk5.png","MCbackwalk6.png");
+  MCrightwalk = loadAnimation("player/MCrightwalk1.png","player/MCrightwalk2.png","player/MCrightwalk3.png","player/MCrightwalk4.png","player/MCrightwalk5.png","player/MCrightwalk6.png");
+  MCfrontwalk = loadAnimation("player/MCfrontwalk1.png","player/MCfrontwalk2.png","player/MCfrontwalk3.png","player/MCfrontwalk4.png","player/MCfrontwalk5.png",player/"MCfrontwalk6.png");
+  MCbackwalk = loadAnimation("player/MCbackwalk1.png","player/MCbackwalk2.png","player/MCbackwalk3.png","player/MCbackwalk4.png","player/MCbackwalk5.png","player/MCbackwalk6.png");
   MCleftwalk = loadAnimation("MCleftwalk1.png","MCleftwalk2.png","MCleftwalk3.png","MCleftwalk4.png","MCleftwalk5.png","MCleftwalk6.png");
   
   guitarImage = loadImage("guitar.png");
+  electricGuitarImage = loadImage("electricGuitar.png");
+  bassImage = loadImage("bass.png");
+  shadowImage = loadImage("shadow.png");
   backgroundImage = loadImage("glitch_background.webp");
 }
 
@@ -229,8 +238,11 @@ function draw() {
     background(0);
     image(backgrounds[0],0,0,950,650);
     fill(255);
+    gameTime+=1;
     text("No? No??? You can't just say no to dea-",width/2,height/2);
-    if (kb.presses("enter")){screen=5;flag5=true}
+    if (gameTime/60>=.5){
+      if (kb.presses("enter")){screen=5;flag5=true;gameTime=0}
+    }
   }
   //PLAYER MOVEMENT IN THESE ROOMS
   if (screen==5||screen==6||screen==7||screen==8){
@@ -239,6 +251,7 @@ function draw() {
       player.visible = true;
       player.vel.x=0;
       player.vel.y=0;
+    if (flag6_1==false){
       if (kb.pressing('w')){
         player.changeAnimation('back');
       lastPressedKey="w";
@@ -270,6 +283,7 @@ function draw() {
     if (kb.pressing("w")&&kb.pressing("a") || kb.pressing("a")&&kb.pressing("s") || kb.pressing("s")&&kb.pressing("d")||kb.pressing("d")&&kb.pressing("w")){
       player.vel.x/=1.4;
       player.vel.y/=1.4;
+    }
     }
     //FIRST ROOM
     if (screen==5){
@@ -309,24 +323,26 @@ function draw() {
         flag6=false;
       }
       background(0);
-      image(backgrounds[2],0,0,1000,800);
+      image(backgrounds[2],0,0,2000,1200);
       fill(240);
       rect(0,0,950,50);
       rect(0,50,50,600);
       rect(50,600,900,50);
       rect(900,50,50,550);
       imageMode(CENTER);
-      guitar.visible=true
+      guitar.visible=true;
       guitar.scale = (550-guitarSize)/640;
       if (player.x>=875){player.x=875}
       else if (player.x<=75){player.x=75}
       if (player.y>=525){player.y=525}
       else if (player.y<=0){player.y=0}
-      
+
       if (guitarSize>=422){
         guitarSize=422;
         fill("blue");
+        if (flag6_1==false){
         text("..huh.",width/2,100);
+        }
       } else if (guitarSize<250){
         fill("blue");
         text("wow that's\na huge guitar.",width/2,100);
@@ -335,27 +351,37 @@ function draw() {
       guitar.layer = 100;
       player.layer = 50;
 
-      if (width/2-25<player.x&&width/2+25>player.x&&height/2+25>player.y&&height/2-25<player.y){
-        if (kb.pressed("e")){
-          gameTime+=1;
-          if (Math.floor(gameTime/60)==3){
-            fill("white");
-            text("Ah. I forgot to\nclean up around\n here. Stay still\n and let me just\nput this back.",width*(3/4),height=100);
-          }
-          if (Math.floor(gameTime/60)==6){
-            fill("blue");
-            text("...Nah",width*(1/4),height=100);
-          }
-          if (Math.floor(gameTime/60)==9){
-            fill("white");
-            text("Don't you dare",width*(3/4),height=300);
+      if (width/2-25<player.x&&width/2+25>player.x&&height/2+25>player.y&&height/2-25<player.y&&kb.presses("e")){
+        flag6_1=true;
+      }
+      if (flag6_1==true){
+        gameTime+=1;
+        if (Math.floor(gameTime/60)>=0){
+          fill("white");
+          textAlign(CENTER, TOP);
+          text("Ah. I forgot to\nclean up around\n here. Stay still\n and let me just\nput this back.",width*(3/4),height=100);
         }
-          if (Math.floor(gameTime/60)==12){
-            screen=96;
+        if (Math.floor(gameTime/60)>=3){
+          fill("blue");
+          text("...Nah",width*(1/4),height=250);
+        }
+        if (Math.floor(gameTime/60)>=5){
+          fill("white");
+          text("Don't you dare",width*(3/4),400);
+      }
+        if (Math.floor(gameTime/60)>=7){
+            fill("blue");
+            text(">:D",width*(1/4),450);
+        }
+        if (Math.floor(gameTime/60)>=9){
+          screen=96;
+        }
       }
     }
-  }
-    if (screen==7){}
+    if (screen==7){
+      background(0);
+      
+    }
     if (screen==8){
       background(0);
       image(backgrounds[3],0,0,950,650);
@@ -379,7 +405,13 @@ function draw() {
         );
     }
   }
-
+  if (screen==96){
+    screen=7;
+    rect(0,0,950,50);
+    rect(0,50,50,600);
+    rect(50,600,900,50);
+    rect(900,50,50,600);
+  }
   if (screen==100){
     background(0);
     
