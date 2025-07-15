@@ -1,9 +1,10 @@
 let press = false;
 let key;
 let wall,wallD,door;
-let screen =0;
+let screen =1;
 let player;
 let lastPressedKey
+let guitarSize=0;
 
 let dissapear5 =0;
 let dissapear6 =0;
@@ -132,22 +133,6 @@ function setup() {
   wall.tile = 'x';
   wall.collider = "s";
   wall.color = "white";
-
-  door = new Group();
-  door.w = 50;
-  door.h = 50;
-  door.tile = 'y';
-  door.collider = "s";
-  door.color = "white";
-  door.stroke = null;
-
-  wallD = new Group();
-  wallD.w = 50;
-  wallD.h = 50;
-  wallD.tile = 'z';
-  wallD.collider = "none";
-  wallD.color = "white";
-  wallD.stroke = null;
   
   // Keys
 
@@ -329,11 +314,21 @@ function draw() {
       rect(0,50,50,600);
       rect(50,600,900,50);
       rect(900,50,50,550);
-      
+      imageMode(CENTER);
+      image(guitarImage,width/2,height/2,550-guitarSize,550-guitarSize);
+
       if (player.x>=875){player.x=875}
       else if (player.x<=75){player.x=75}
       if (player.y>=525){player.y=525}
       else if (player.y<=0){player.y=0}
+      
+      if (guitarSize>=422){
+        guitarSize=422;
+        text("..huh.",width/2,100);
+      } else if (guitarSize<100){
+        text("wow that's\na huge guitar.",width/2,100);
+      }
+      guitarSize+=2;
       
     }
     if (screen==7){}
