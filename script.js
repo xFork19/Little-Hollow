@@ -325,10 +325,12 @@ function draw() {
       if (guitarSize>=422){
         guitarSize=422;
         text("..huh.",width/2,100);
-      } else if (guitarSize<100){
+      } else if (guitarSize<250){
         text("wow that's\na huge guitar.",width/2,100);
       }
       guitarSize+=2;
+      player.layer = 5;
+      guitarImage.layer = 10;
       
     }
     if (screen==7){}
