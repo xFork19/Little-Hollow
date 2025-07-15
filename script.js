@@ -5,6 +5,7 @@ let screen =1;
 let player;
 let lastPressedKey
 let guitarSize=0;
+let gameTime=0;
 
 let dissapear5 =0;
 let dissapear6 =0;
@@ -183,7 +184,7 @@ function draw() {
       fill(255);
       text("String 1: [w]\n Sring 2: [e]\nString 3: [r]\n String 4: [u]\n String 5: [i]\n String 6: [o]\n",width/4,height/3);
       text("Left: [a]\nRight: [d]\nUp: [w]\nDown: [s]",width/4*3,height/3);
-      text("Choose options: Arrow keys\n Exit: [x]\n Enter / Next: [enter]\n settings: [q]",width/2,height/3*2);
+      text("Choose options: Arrow keys\n Exit: [x]\n Enter / Next: [enter]\n Interact: [e]\n settings: [q]",width/2,height/3*2);
       
       if (kb.presses("x")) {screen=1}
     }
@@ -297,7 +298,7 @@ function draw() {
       if ((player.x+player.y)/2>675){
         dissapear5+=2;
         if (dissapear5>=50){dissapear5=50}
-        fill("white");
+        fill("blue");
         text("...is that a secret wall?",width/2,height*(3/4));
       }
     }
@@ -308,7 +309,7 @@ function draw() {
         flag6=false;
       }
       background(0);
-      image(backgrounds[2],0,0,950,650);
+      image(backgrounds[2],0,0,1000,800);
       fill(240);
       rect(0,0,950,50);
       rect(0,50,50,600);
@@ -316,7 +317,7 @@ function draw() {
       rect(900,50,50,550);
       imageMode(CENTER);
       guitar.visible=true
-      guitarImage.resize(550-guitarSize,550-guitarSize);
+      guitar.scale = (550-guitarSize)/640;
       if (player.x>=875){player.x=875}
       else if (player.x<=75){player.x=75}
       if (player.y>=525){player.y=525}
@@ -324,14 +325,36 @@ function draw() {
       
       if (guitarSize>=422){
         guitarSize=422;
+        fill("blue");
         text("..huh.",width/2,100);
       } else if (guitarSize<250){
+        fill("blue");
         text("wow that's\na huge guitar.",width/2,100);
       }
       guitarSize+=2;
       guitar.layer = 100;
       player.layer = 50;
+
+      if (width/2-25<player.x&&width/2+25>player.x&&height/2+25>player.y&&height/2-25<player.y){
+        if (kb.pressed("e")){
+          gameTime+=1;
+          if (Math.floor(gameTime/60)==3){
+            fill("white");
+            text("Ah. I forgot to\nclean up around\n here. Stay still\n and let me just\nput this back.",width*(3/4),height=100);
+          }
+          if (Math.floor(gameTime/60)==6){
+            fill("blue");
+            text("...Nah",width*(1/4),height=100);
+          }
+          if (Math.floor(gameTime/60)==9){
+            fill("white");
+            text("Don't you dare",width*(3/4),height=300);
+        }
+          if (Math.floor(gameTime/60)==12){
+            screen=96;
+      }
     }
+  }
     if (screen==7){}
     if (screen==8){
       background(0);
