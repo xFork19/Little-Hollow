@@ -1,7 +1,7 @@
 let press = false;
 let key;
 let wall,wallD,door;
-let screen =100;
+let screen =0;
 let player;
 let lastPressedKey
 
@@ -363,6 +363,7 @@ function draw() {
 
   if (screen==100){
     background(0);
+    
     if (flag100==true){
       flag100=false;
       fallenDownSound.stop();
@@ -372,13 +373,14 @@ function draw() {
       key.d = 20;
       key.tile = 'x';
       key.collider = "k";
+      
 
         let Finale = new Tiles(
           [
             '......',
             '......',
             '......',
-            '..x..x'
+            '..x...'
           ],
           width/2, 40, key.d + 50, key.d + 50);
 
@@ -386,9 +388,12 @@ function draw() {
         if (sprite.tile == 'x') {
           sprite.color = "purple";
           sprite.shape = 'circle';
-          sprite.vel.y = 1000;
+          sprite.vel.y = 5.8;
       
         }
+      }
+      for (let sprite of allSprites) {
+          sprite.y+=sprite.vel.y;
       }
     }
   }
