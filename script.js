@@ -46,7 +46,7 @@ function preload() {
   fallenDownSound=loadSound("FallenDown.mp3");
   fallenDownSound.setVolume(0.4);
   spiderDanceSound =loadSound("SpiderDance.mp3");
-  spiderDanceSound.setVolume(0.2);
+  spiderDanceSound.setVolume(0.05);
   ReunitedSound =loadSound("Reunited.mp3");
   spiderDanceSound.setVolume(0.2);
   switchSound =loadSound("switch.mp3");
@@ -92,6 +92,13 @@ function setup() {
   MCleftImage.resize(128,128);
   MCrightImage.resize(128,128);
   guitarImage.resize(640,640);
+
+  keys = new Group();
+  keys.w = 50;
+  keys.h = 50;
+  keys.tile = '=';
+  keys.physicsType = "k";
+  keys.collider = "k";
   
   noCursor();
   textAlign(CENTER,CENTER);
@@ -457,38 +464,28 @@ function draw() {
         );
     }
   }
-  if (screen==96){
-    screen=7;
-  }
-  if (screen==100){
+  if (screen==99){
     background(0);
-    
-    if (flag100==true){
-      flag100=false;
+
+    if (flag99==true){
+      flag99=false;
       fallenDownSound.stop();
-      spiderDanceSound.loop();
-      
-      keys = new Group();
-      keys.w = 20;
-      keys.h = 10;
-      keys.tile = '=';
-      keys.physicsType = "k";
-      keys.collider = "k";
+      FinaleSound.loop();
 
       Finale = new Tiles(
         [
-          '======',
-          '======',
-          '==....',
-          '==....',
-          '=====.',
-          '======',
-          '....==',
-          '....==',
-          '======',
-          '=====.'
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '===...==.'
         ],
-        36, 40,
+        100, -2000,
         keys.w + 50, keys.h + 200
       );
 
@@ -497,15 +494,68 @@ function draw() {
         if (sprite.tile == '=') {
           sprite.shape = 'circle';
           sprite.vel.y = 5.8;
-        }
-      }
-      for (let sprite of allSprites) {
-        if (sprite.tile == '=') {
-          let purp = 50+Math.floor(Math.random(150))
-          sprite.color = color(purp,0,255)
-          console.log(purp)
+          let purp = 50+Math.floor(Math.random()*150);
+          sprite.color = color(purp,0,255);
         }
       }
     }
+  }
+  if (screen==100){
+    background(0);
+    if (flag100==true){
+      flag100=false;
+      fallenDownSound.stop();
+      spiderDanceSound.loop();
+
+      Spider_Dance = new Tiles(
+        [
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.........',
+          '.=.......',
+          '=........',
+          '..=......',
+          '......=..',
+          '..=......',
+          '......=..',
+          '.........',
+          '..=.....',
+          '.........',
+          '......=..',
+          '.........',
+          '.......=.',
+          '.........',
+          '........='
+        ],
+        100, -11000,
+        keys.w + 25, keys.h + 200
+      );
+
+      for (let sprite of allSprites) {
+        if (sprite.tile == '=') {
+          sprite.shape = 'circle';
+          sprite.vel.y = 32.09877;
+          let purp = 50+Math.floor(Math.random()*150);
+          sprite.color = color(purp,0,255);
+        }
+      }
+    }
+    fill(250);
+    rect(70,0,10,650);
   }
 }
