@@ -315,8 +315,8 @@ function draw() {
       rect(50,600,900,50);
       rect(900,50,50,550);
       imageMode(CENTER);
-      image(guitarImage,width/2,height/2,550-guitarSize,550-guitarSize);
-
+      guitar.visible=true
+      guitarImage.resize(550-guitarSize,550-guitarSize);
       if (player.x>=875){player.x=875}
       else if (player.x<=75){player.x=75}
       if (player.y>=525){player.y=525}
@@ -329,9 +329,8 @@ function draw() {
         text("wow that's\na huge guitar.",width/2,100);
       }
       guitarSize+=2;
-      player.layer = 5;
-      guitarImage.layer = 10;
-      
+      guitar.layer = 100;
+      player.layer = 50;
     }
     if (screen==7){}
     if (screen==8){
