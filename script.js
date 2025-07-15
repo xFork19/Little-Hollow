@@ -46,21 +46,23 @@ function preload() {
   fallenDownSound=loadSound("FallenDown.mp3");
   fallenDownSound.setVolume(0.4);
   spiderDanceSound =loadSound("SpiderDance.mp3");
-  spiderDanceSound.setVolume(0.4);
+  spiderDanceSound.setVolume(0.2);
+  ReunitedSound =loadSound("Reunited.mp3");
+  spiderDanceSound.setVolume(0.2);
   switchSound =loadSound("switch.mp3");
   switchSound.setVolume(0.05);
 
   //IMAGES
   
-  background1 = loadImage("background1.jpeg");
-  background2 = loadImage("background2.jpeg");
-  background3 = loadImage("background3.jpeg");
-  background4 = loadImage("background4.jpeg");
-  background5 = loadImage("background5.jpeg");
-  background6 = loadImage("background6.jpeg");
-  background7 = loadImage("background7.jpeg");
-  background8 = loadImage("background8.jpeg");
-  background9 = loadImage("background9.jpeg");
+  background1 = loadImage("background/background1.jpeg");
+  background2 = loadImage("background/background2.jpeg");
+  background3 = loadImage("background/background3.jpeg");
+  background4 = loadImage("background/background4.jpeg");
+  background5 = loadImage("background/background5.jpeg");
+  background6 = loadImage("background/background6.jpeg");
+  background7 = loadImage("background/background7.jpeg");
+  background8 = loadImage("background/background8.jpeg");
+  background9 = loadImage("background/background9.jpeg");
   
   MCfrontImage = loadImage("player/MCfront.png");
   MCbackImage = loadImage("player/MCback.png");
@@ -68,15 +70,18 @@ function preload() {
   MCrightImage = loadImage("player/MCright.png");
   
   MCrightwalk = loadAnimation("player/MCrightwalk1.png","player/MCrightwalk2.png","player/MCrightwalk3.png","player/MCrightwalk4.png","player/MCrightwalk5.png","player/MCrightwalk6.png");
-  MCfrontwalk = loadAnimation("player/MCfrontwalk1.png","player/MCfrontwalk2.png","player/MCfrontwalk3.png","player/MCfrontwalk4.png","player/MCfrontwalk5.png",player/"MCfrontwalk6.png");
+  MCfrontwalk = loadAnimation("player/MCfrontwalk1.png","player/MCfrontwalk2.png","player/MCfrontwalk3.png","player/MCfrontwalk4.png","player/MCfrontwalk5.png","player/MCfrontwalk6.png");
   MCbackwalk = loadAnimation("player/MCbackwalk1.png","player/MCbackwalk2.png","player/MCbackwalk3.png","player/MCbackwalk4.png","player/MCbackwalk5.png","player/MCbackwalk6.png");
-  MCleftwalk = loadAnimation("MCleftwalk1.png","MCleftwalk2.png","MCleftwalk3.png","MCleftwalk4.png","MCleftwalk5.png","MCleftwalk6.png");
+  MCleftwalk = loadAnimation("player/MCleftwalk1.png","player/MCleftwalk2.png","player/MCleftwalk3.png","player/MCleftwalk4.png","player/MCleftwalk5.png","player/MCleftwalk6.png");
+  notesAni = loadAnimation("notes1.png","notes2.png","notes3.png","notes4.png");
   
   guitarImage = loadImage("guitar.png");
   electricGuitarImage = loadImage("electricGuitar.png");
   bassImage = loadImage("bass.png");
   shadowImage = loadImage("shadow.png");
-  backgroundImage = loadImage("glitch_background.webp");
+  redGlitchImage = loadImage("redGlitch.png");
+  greenGlitchImage = loadImage("greenGlitch.png");
+  blueGlitchImage = loadImage("blueGlitch.png");
 }
 
 function setup() {
@@ -189,7 +194,7 @@ function draw() {
     //KEYBINDS
     if (screen==-1){
       background(0);
-      image(backgroundImage,0,0,950,650);
+      image(background1,0,0,950,650);
       fill(255);
       text("String 1: [w]\n Sring 2: [e]\nString 3: [r]\n String 4: [u]\n String 5: [i]\n String 6: [o]\n",width/4,height/3);
       text("Left: [a]\nRight: [d]\nUp: [w]\nDown: [s]",width/4*3,height/3);
@@ -200,7 +205,7 @@ function draw() {
     //CREDITS
     if (screen==-2){
       background(0);
-      image(backgroundImage,0,0,950,650);
+      image(background2,0,0,950,650);
       fill(255);
       text("Credits:\nToby Fox is the creator of all \nmusic, covered by guitarists.\n\n ",width/2,height/2);
       if (kb.presses("x")) {screen=1}
@@ -245,7 +250,7 @@ function draw() {
     }
   }
   //PLAYER MOVEMENT IN THESE ROOMS
-  if (screen==5||screen==6||screen==7||screen==8){
+  if (screen==5||screen==6||screen==7||screen==8||screen==9||screen==10){
       background(0);
       image(backgrounds[1],0,0,950,650);
       player.visible = true;
@@ -316,6 +321,7 @@ function draw() {
         text("...is that a secret wall?",width/2,height*(3/4));
       }
     }
+    //GUITAR ROOM
     if (screen==6){
       if (flag6==true){
         player.x=100;
@@ -323,7 +329,8 @@ function draw() {
         flag6=false;
       }
       background(0);
-      image(backgrounds[2],0,0,2000,1200);
+      imageMode(LEFT,TOP);
+      image(backgrounds[2],0,0,950,650);
       fill(240);
       rect(0,0,950,50);
       rect(0,50,50,600);
@@ -336,7 +343,7 @@ function draw() {
       else if (player.x<=75){player.x=75}
       if (player.y>=525){player.y=525}
       else if (player.y<=0){player.y=0}
-
+      imageMode(LEFT,TOP);
       if (guitarSize>=422){
         guitarSize=422;
         fill("blue");
@@ -379,10 +386,55 @@ function draw() {
       }
     }
     if (screen==7){
+      flag6_1=false;
       background(0);
+      imageMode(LEFT,CENTER);
+      image(background3,0,0,950,650);
+      guitar.visible = false;
+
+      fill(240);
+      rect(0,0,400,50);
+      rect(550,0,400,50);
+      rect(0,50,50,600);
+      rect(50,600,900,50);
+      rect(900,50,50,600);
+      image(redGlitchImage,300,400,200,100);
+      image(blueGlitchImage,600,100,300,100);
       
+      
+      if (player.x>400&&player.x<550&&player.y<100){}
+      else {
+      if (player.x>=875){player.x=875}
+      else if (player.x<=75){player.x=75}
+      if (player.y>=525){player.y=525}
+      else if (player.y<=0){player.y=0}
+      }
+
+      if (player.y<10){
+        player.y=600;
+        screen=8;
+      }
     }
     if (screen==8){
+      imageMode(LEFT,TOP);
+      image(background3,0,0,950,650);
+      fill(240);
+      rect(0,0,400,50);
+      rect(550,0,400,50);
+      rect(0,50,50,200);
+      rect(0,400,50,650);
+      rect(50,600,350,50);
+      rect(550,600,400,50);
+      rect(900,50,50,600);
+      if(player.x>400&&player.x<550||player.x<100&&player.y>250&&player.y<400){}
+      else{
+        if (player.x>=875){player.x=875}
+        else if (player.x<=75){player.x=75}
+        if (player.y>=525){player.y=525}
+        else if (player.y<=0){player.y=0}
+      }
+    }
+    if (screen==9){
       background(0);
       image(backgrounds[3],0,0,950,650);
       let walls = new Tiles(
@@ -407,10 +459,6 @@ function draw() {
   }
   if (screen==96){
     screen=7;
-    rect(0,0,950,50);
-    rect(0,50,50,600);
-    rect(50,600,900,50);
-    rect(900,50,50,600);
   }
   if (screen==100){
     background(0);
