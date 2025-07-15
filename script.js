@@ -392,9 +392,6 @@ function draw() {
       
         }
       }
-      for (let sprite of allSprites) {
-          sprite.y+=sprite.vel.y;
-      }
     }
   }
 }
