@@ -580,8 +580,8 @@ function draw() {
           '.........',
           '........='
         ],
-        150, -22000,
-        keys.w + 25, keys.h + 200
+        150, -3750,
+        keys.w + 25, 0
       );
 
       for (let sprite of allSprites) {
@@ -592,6 +592,7 @@ function draw() {
           sprite.color = color(purp,0,255);
           console.log(keys.w);
         }
+        keys.cull(25000, 100, 100, 100);
       }
     }
     fill(250);
