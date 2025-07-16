@@ -1,9 +1,9 @@
 let press = false;
 let key;
 let wall,wallD,door;
-let screen =101;
+let screen =100;
 let player;
-let lastPressedKey
+let lastPressedKey;
 let guitarSize=0;
 let gameTime=0;
 
@@ -47,20 +47,30 @@ let pos3 = 0;
 //upload images
 function preload() {
   //SOUNDS
-  fallenDownSound=loadSound("FallenDown.mp3");
+  fallenDownSound=loadSound("sound/FallenDown.mp3");
   fallenDownSound.setVolume(0.2);
-  spiderDanceSound =loadSound("SpiderDance.mp3");
+  spiderDanceSound =loadSound("sound/SpiderDance.mp3");
   spiderDanceSound.setVolume(0.05);
-  BoneTrouselSound =loadSound("Bonetrousel.mp3");
+  BoneTrouselSound =loadSound("sound/Bonetrousel.mp3");
   BoneTrouselSound.setVolume(0.2);
-  FinaleSound =loadSound("Finale.mp3");
+  FinaleSound =loadSound("sound/Finale.mp3");
   FinaleSound.setVolume(0.2);
-  ReunitedSound =loadSound("Reunited.mp3");
+  ReunitedSound =loadSound("sound/Reunited.mp3");
   ReunitedSound.setVolume(0.2);
-  switchSound =loadSound("switch.mp3");
+  switchSound =loadSound("sound/switch.mp3");
   switchSound.setVolume(0.01);
 
   //IMAGES
+  ripBassImage = loadImage("rip/ripBass.png");
+  ripBirbImage = loadImage("rip/ripBirb.png");
+  ripBusterImage = loadImage("rip/ripBuster.png");
+  ripCabbageImage = loadImage("rip/ripCabbage.png");
+  ripElectricGuitarImage = loadImage("rip/ripElectricGuitar.png");
+  ripFMNImage = loadImage("rip/ripFMN.png");
+  ripGraveMakerImage = loadImage("rip/ripGraveMaker.png");
+  ripLavanderImage = loadImage("rip/ripLavander.png");
+  ripRoseImage = loadImage("rip/ripRose.png");
+  ripWhiteFlowerImage = loadImage("rip/ripWhiteFlowers.png");
   
   background1 = loadImage("background/background1.jpeg");
   background2 = loadImage("background/background2.jpeg");
@@ -698,20 +708,26 @@ function draw() {
           '.....=',
           '......',
           '......',
-          '.=....',
+          '....=.',
+          '...=..',
+          '..=...',
           '......',
           '..=...',
           '......',
-          '...=..',
-          '......',
+          '.=....',
           '....=.',
-          '......',
-          '...=..',
-          '......',
-          '....=.',
-          '......',
           '.....=',
+          '....=.',
           '......',
+          '....=.',
+          '......',
+          '..=...',
+          '......',
+          '....=.',
+          '...=..',
+          '..=...',
+          '......',
+          '..=...',
           ],450, -1000,
           keys.w + 1, keys.h
         );
@@ -719,7 +735,7 @@ function draw() {
         for (let sprite of allSprites) {
           if (sprite.tile == '=') {
             sprite.shape = 'circle';
-            sprite.vel.y = 0..52778;
+            sprite.vel.y = 0.52778;
             let red = Math.floor(Math.random()*255);
             sprite.color = color(255,red,0);
           }
