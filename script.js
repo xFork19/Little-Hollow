@@ -580,8 +580,8 @@ function draw() {
           '.........',
           '........='
         ],
-        150, -3750,
-        keys.w + 25, 0
+        150, -22000,
+        keys.w + 25, keys.h + 200
       );
 
       for (let sprite of allSprites) {
