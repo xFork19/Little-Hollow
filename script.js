@@ -133,7 +133,7 @@ function preload() {
   switchSound.setVolume(0.05);
 
   //IMAGES
-  
+
   background1 = loadImage("background/background1.jpeg");
   background2 = loadImage("background/background2.jpeg");
   background3 = loadImage("background/background3.jpeg");
@@ -143,18 +143,18 @@ function preload() {
   background7 = loadImage("background/background7.jpeg");
   background8 = loadImage("background/background8.jpeg");
   background9 = loadImage("background/background9.jpeg");
-  
+
   MCfrontImage = loadImage("player/MCfront.png");
   MCbackImage = loadImage("player/MCback.png");
   MCleftImage = loadImage("player/MCleft.png");
   MCrightImage = loadImage("player/MCright.png");
-  
+
   MCrightwalk = loadAnimation("player/MCrightwalk1.png","player/MCrightwalk2.png","player/MCrightwalk3.png","player/MCrightwalk4.png","player/MCrightwalk5.png","player/MCrightwalk6.png");
   MCfrontwalk = loadAnimation("player/MCfrontwalk1.png","player/MCfrontwalk2.png","player/MCfrontwalk3.png","player/MCfrontwalk4.png","player/MCfrontwalk5.png","player/MCfrontwalk6.png");
   MCbackwalk = loadAnimation("player/MCbackwalk1.png","player/MCbackwalk2.png","player/MCbackwalk3.png","player/MCbackwalk4.png","player/MCbackwalk5.png","player/MCbackwalk6.png");
   MCleftwalk = loadAnimation("player/MCleftwalk1.png","player/MCleftwalk2.png","player/MCleftwalk3.png","player/MCleftwalk4.png","player/MCleftwalk5.png","player/MCleftwalk6.png");
   notesAni = loadAnimation("notes1.png","notes2.png","notes3.png","notes4.png");
-  
+
   guitarImage = loadImage("guitar.png");
   electricGuitarImage = loadImage("electricGuitar.png");
   bassImage = loadImage("bass.png");
@@ -179,11 +179,11 @@ function setup() {
   keys.tile = '=';
   keys.physicsType = "k";
   keys.collider = "k";
-  
+
   noCursor();
   textAlign(CENTER,CENTER);
   createCanvas(950, 650);
-  
+
   player = new Sprite(width/2,height/2,50,50);
   player.addImage(MCfrontImage);
   player.collider = "k";
@@ -213,7 +213,7 @@ function setup() {
   for(let frame of MCleftwalk) {
     frame.resize(128, 128);
   }
-  
+
   electric = new Sprite(200,300,50,50);
   electric.collider = "s";
   electric.color = "orange";
@@ -228,7 +228,7 @@ function setup() {
   guitar.collider = "s";
   guitar.addImage(guitarImage);
   guitar.visible = false;
-  
+
   wall = new Group();
   wall.w = 50;
   wall.h = 50;
@@ -279,7 +279,7 @@ function draw() {
       text("String 1: [w]\n Sring 2: [e]\nString 3: [r]\n String 4: [u]\n String 5: [i]\n String 6: [o]\n",width/4,height/3);
       text("Left: [a]\nRight: [d]\nUp: [w]\nDown: [s]",width/4*3,height/3);
       text("Choose options: Arrow keys\n Exit: [x]\n Enter / Next: [enter]\n Interact: [e]\n settings: [q]",width/2,height/3*2);
-      
+
       if (kb.presses("x")) {screen=1}
     }
     //CREDITS
@@ -480,8 +480,8 @@ function draw() {
       rect(900,50,50,600);
       image(redGlitchImage,300,400,200,100);
       image(blueGlitchImage,600,100,300,100);
-      
-      
+
+
       if (player.x>400&&player.x<550&&player.y<100){}
       else {
       if (player.x>=875){player.x=875}
@@ -579,23 +579,36 @@ function draw() {
       flag100=false;
       fallenDownSound.stop();
       spiderDanceSound.loop();
-
-      Spider_Dance = new Tiles(
-        [],
-        150, -3200,
-        keys.w + 25, 0
-      );
-
-      for (let sprite of allSprites) {
-        if (sprite.tile == '=') {
-          sprite.shape = 'circle';
-          sprite.vel.y = 32.09877;
-          let purp = 50+Math.floor(Math.random()*150);
-          sprite.color = color(purp,0,255);
-        }
-        keys.cull(25000, 100, 100, 100);
-      }
+      gameTimer = 0; // Reset timer for progressive tiles
     }
+
+    // Add one row every 30 frames (0.5 seconds)
+    let currentRow = Math.floor(gameTimer / 30);
+
+    if (currentRow < spiderDanceList.length) {
+      // Create tiles for the current row only when timer hits the interval
+      if (gameTimer % 30 == 0 && currentRow < spiderDanceList.length) {
+        let singleRowTiles = new Tiles(
+          [spiderDanceList[currentRow]], // Only the current row
+          150, -3200 + (currentRow * (keys.h + 200)),
+          keys.w + 25, keys.h + 200
+        );
+
+        // Style the new sprites
+        for (let sprite of allSprites) {
+          if (sprite.tile == '=' && sprite.y >= -3200 + (currentRow * (keys.h + 200)) - 50) {
+            sprite.shape = 'circle';
+            sprite.vel.y = 32.09877;
+            let purp = 50+Math.floor(Math.random()*150);
+            sprite.color = color(purp,0,255);
+          }
+        }
+      }
+
+      keys.cull(25000, 100, 100, 100);
+      gameTimer++;
+    }
+
     fill(250);
     rect(150,0,10,650);
     rect(225,0,10,650);
