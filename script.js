@@ -1,7 +1,7 @@
 let press = false;
 let key;
 let wall,wallD,door;
-let screen =100;
+let screen =101;
 let player;
 let lastPressedKey;
 let guitarSize=0;
@@ -51,8 +51,6 @@ function preload() {
   fallenDownSound.setVolume(0.2);
   spiderDanceSound =loadSound("sound/SpiderDance.mp3");
   spiderDanceSound.setVolume(0.05);
-  BoneTrouselSound =loadSound("sound/Bonetrousel.mp3");
-  BoneTrouselSound.setVolume(0.2);
   FinaleSound =loadSound("sound/Finale.mp3");
   FinaleSound.setVolume(0.2);
   ReunitedSound =loadSound("sound/Reunited.mp3");
@@ -428,7 +426,7 @@ function draw() {
             text(">:D",width*(1/4),450);
         }
         if (Math.floor(gameTime/60)>=9){
-          screen=96;
+          screen=101;
         }
       }
     }
@@ -506,6 +504,8 @@ function draw() {
   }
   if (screen==101){
     background(0);
+    player.visible=0;
+    guitar.visible=0;
     if (flag101==true){
       flag101=false;
       fallenDownSound.stop();
@@ -728,7 +728,7 @@ function draw() {
           '..=...',
           '......',
           '..=...',
-          ],450, -1000,
+          ],450, -740,
           keys.w + 1, keys.h
         );
 
@@ -741,16 +741,16 @@ function draw() {
           }
           keys.cull(25000, 100, 100, 100);
         }
-        fill(250);
-        rect(60,0,10,650);
-        rect(160,0,10,650);
-        rect(260,0,10,650);
-        rect(340,0,10,650);
-        rect(435,0,10,650);
-        rect(530,0,10,650);
-        fill("yellow");
-        rect(0,height-100,1000,100);
-        }
+      }
+    fill(250);
+    rect(60,0,10,650);
+    rect(160,0,10,650);
+    rect(260,0,10,650);
+    rect(340,0,10,650);
+    rect(435,0,10,650);
+    rect(530,0,10,650);
+    fill("yellow");
+    rect(0,height-100,1000,100);
   }
   if (screen==100){
     background(0);
