@@ -700,7 +700,7 @@ function draw() {
       if (screen==-13){
         if (flag13_1==true){
           gameTime=0;
-          flag13_1==false;
+          flag13_1=false;
         }
         gameTime++;
         player.visible=false;
