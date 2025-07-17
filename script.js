@@ -709,6 +709,7 @@ function draw() {
         image(rudeShayImage,width/2,height/2-50,128,128);
         image(MCbackImage,player.x-64,player.y-64,128,128);
         textAlign(LEFT);
+        console.log("GT:"+gameTime);
         if (gameTime/60>1){
           fill("red");
           text("Yo. Whatcha Lookin at?",100,50);
