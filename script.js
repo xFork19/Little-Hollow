@@ -557,12 +557,7 @@ function draw() {
         );
       }
         wall.visible=true;
-      /*for (let sprite of allSprites) {
-        if (sprite.tile == 'x') {
-          if (player.colliding(wall)){
-          }
-        }
-      }*/
+      
       if (player.y>height-10&&player.x<550&&player.x>400){
         player.y=10;
         wall.visible=false;
