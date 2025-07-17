@@ -140,15 +140,12 @@ function setup() {
   textAlign(CENTER,CENTER);
   createCanvas(950, 650);
   
-  player = new Sprite(width/2,height/2,50,50);
+  player = new Sprite(width/2,height/2,30,16);
   player.addImage(MCfrontImage);
   player.collider = "k";
   player.vel.x=0;
   player.vel.y=0;
   player.visible = false;
-
-  player.body.destroyFixture(player.fixture);
-  player.addCollider(0, 64, 64, 16);
 
   coolShay = new Sprite(width/2,height/2,50,50);
   //coolShay.addImage(MCfrontImage);
