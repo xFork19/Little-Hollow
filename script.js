@@ -120,7 +120,10 @@ function setup() {
   keys.physicsType = "k";
   keys.collider = "k";
   
-  noCursor();
+  //noCursor();
+  console.log("x:"+mouse.x);
+  console.log("y:"+mouse.y);
+  
   textAlign(CENTER,CENTER);
   createCanvas(950, 650);
   
@@ -1357,9 +1360,10 @@ function draw() {
     fill("white");
     textSize(48);
     for (let sprite of allSprites) {
-      if (sprite.y>150&&sprite.y<height+50&&sprite.tile == '=') {
+      if (sprite.y>320&&sprite.y<400&&sprite.tile == '=') {
         if (sprite.x>449&&sprite.x<451){
           if (kb.presses("e")){
+            print("hi!");
             sprite.color = color("black");
             combo+=1;
           }
@@ -1398,7 +1402,6 @@ function draw() {
           multiplier=combo/5;
           score+=(multiplier);
         }
-        combo=0;
       }
     }
     text("Combo: "+combo+"\nScore: "+score+"\nMultiplier: "+multiplier,750,200);
