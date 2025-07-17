@@ -1,7 +1,7 @@
 let press = false;
 let key;
 let wall,wallD,door;
-let screen =101;
+let screen =1;
 let player;
 let lastPressedKey;
 let guitarSize=0;
@@ -10,9 +10,13 @@ let gameTime=0;
 let combo=0;
 let score=0;
 let multiplier=0;
+let hCombo=0;
 
 let dissapear5 =0;
 let dissapear6 =0;
+let flagg1=true;
+let flagg2=true;
+let flagg3=true;
 let flag99=true;
 let flag100=true;
 let flag101=true;
@@ -22,6 +26,7 @@ let flag5=false;
 let flag6=false;
 let flag6_1 = false;
 let flag7 = true;
+let flag9= true;
 let screen1Options = ["PLAY","KEYBINDS","CREDITS"];
 let gameTimer = 0;
 let screen2Talk = [
@@ -48,6 +53,14 @@ let pos1 = 0;
 let pos2 = 0;
 let pos3 = 0;
 
+function rMove(){
+  if (player.x>=875){player.x=875}
+  else if (player.x<=75){player.x=75}
+  if (player.y>=525){player.y=525}
+  else if (player.y<=0){player.y=0}
+}
+
+
 //upload images
 function preload() {
   //SOUNDS
@@ -61,6 +74,8 @@ function preload() {
   ReunitedSound.setVolume(0.2);
   switchSound =loadSound("sound/switch.mp3");
   switchSound.setVolume(0.05);
+  //BoneTrousel =loadSound("sound/Bonetrousel.mp3");
+  //BoneTrousel.setVolume(0.2);
 
   //IMAGES
   ripBassImage = loadImage("rip/ripBass.png");
@@ -120,9 +135,7 @@ function setup() {
   keys.physicsType = "k";
   keys.collider = "k";
   
-  //noCursor();
-  console.log("x:"+mouse.x);
-  console.log("y:"+mouse.y);
+  noCursor();
   
   textAlign(CENTER,CENTER);
   createCanvas(950, 650);
@@ -302,7 +315,8 @@ function draw() {
     }
   }
   //PLAYER MOVEMENT IN THESE ROOMS
-  if (screen==5||screen==6||screen==7||screen==8||screen==9||screen==10){
+  if (screen>=5&&screen<=13){
+    camera.zoom =1;
       background(0);
       image(backgrounds[1],0,0,950,650);
       player.visible = true;
@@ -360,10 +374,7 @@ function draw() {
             flag6=true;
           }
         } else {
-        if (player.x>=875){player.x=875}
-        else if (player.x<=75){player.x=75}
-        if (player.y>=525){player.y=525}
-        else if (player.y<=0){player.y=0}
+          rMove();
         }
       }
       if ((player.x+player.y)/2>675){
@@ -376,6 +387,7 @@ function draw() {
     //GUITAR ROOM
     if (screen==6){
       if (flag6==true){
+        gameTime=0;
         player.x=100;
         player.y=100;
         flag6=false;
@@ -391,10 +403,7 @@ function draw() {
       imageMode(CENTER);
       guitar.visible=true;
       guitar.scale = (550-guitarSize)/640;
-      if (player.x>=875){player.x=875}
-      else if (player.x<=75){player.x=75}
-      if (player.y>=525){player.y=525}
-      else if (player.y<=0){player.y=0}
+      rMove();
       imageMode(CORNER);
       if (guitarSize>=422){
         guitarSize=422;
@@ -438,7 +447,12 @@ function draw() {
       }
     }
     if (screen==7){
-      flag6_1=false;
+      if (flag7==true){
+        flag7=false;
+        flag6_1=false;
+        gameTime=0;
+      }
+      gameTime++;
       background(0);
       imageMode(CORNER);
       image(background3,0,0,950,650);
@@ -450,16 +464,25 @@ function draw() {
       rect(0,50,50,600);
       rect(50,600,900,50);
       rect(900,50,50,600);
-      image(redGlitchImage,300,400,200,100);
-      image(blueGlitchImage,600,100,300,100);
-      
+      if (gameTime%60==0){
+      image(redGlitchImage,300+Math.random()*50, 400+Math.random()*50, 200+Math.random()*50, 100+Math.random()*50);
+      image(blueGlitchImage,600+Math.random()*50 ,100+Math.random()*50 ,300+Math.random()*50, 100+Math.random()*50);
+        image(greenGlitchImage,400+Math.random()*50, 300+Math.random()*50, 300+Math.random()*50, 50+Math.random()*50);
+      }
+      fill("blue");
+      if (gameTime/60>1){
+        text("Wow that felt good",100,100);
+      }
+      if (gameTime/60>2){
+        text("...Where'd the white voice go?",100,200);
+      }
+      if (gameTime/60>3){
+        text("And what's up with these glitches?",100,300);
+      }
       
       if (player.x>400&&player.x<550&&player.y<100){}
       else {
-      if (player.x>=875){player.x=875}
-      else if (player.x<=75){player.x=75}
-      if (player.y>=525){player.y=525}
-      else if (player.y<=0){player.y=0}
+        rMove();
       }
 
       if (player.y<10){
@@ -468,6 +491,7 @@ function draw() {
       }
     }
     if (screen==8){
+      flagg1=false;
       imageMode(CORNER);
       image(background3,0,0,950,650);
       fill(240);
@@ -480,10 +504,19 @@ function draw() {
       rect(900,50,50,600);
       if(player.x>400&&player.x<550||player.x<100&&player.y>250&&player.y<400){}
       else{
-        if (player.x>=875){player.x=875}
-        else if (player.x<=75){player.x=75}
-        if (player.y>=525){player.y=525}
-        else if (player.y<=0){player.y=0}
+        rMove();
+      }
+      if (player.y>height-10){
+        player.y=10;
+        screen=7;
+      }
+      if (player.y<10){
+        player.y=10;
+        screen=9;
+      }
+      if (player.x<10){
+        player.x=width-10;
+        screen=10;
       }
     }
     if (screen==9){
@@ -491,23 +524,27 @@ function draw() {
       image(backgrounds[3],0,0,950,650);
       let walls = new Tiles(
         [
-          'xxxxxxxxyyyxxxxxxxx',
+          'xxxxxxxx...xxxxxxxx',
           'x.................x',
-          'x.................x',
-          'x.................x',
-          'x.................x',
-          'x.................x',
-          'y.................x',
-          'y.................x',
-          'x.................x',
-          'x.................x',
-          'x.................x',
-          'x.................x',
-          'xxxxxxxxyyyxxxxxxxx',
+          'x......xxxxxxx....x',
+          'x......x.....x....x',
+          'x......xxxxx.x..x.x',
+          'x..........x.x..x.x',
+          'x..........x.x..x.x',
+          'x...x......x.x..x.x',
+          'x...xxxxxxxx.xx.x.x',
+          'x...x.........x.x.x',
+          'xxxxx..x...xx.xxx.x',
+          'x......x...x......x',
+          'xxxxxxxx...xxxxxxxx',
         ],
         25,25,50,50
         );
     }
+    if (screen==10){}
+    if (screen==11){}
+    if (screen==12){}
+    if (screen==13){}
   }
   if (screen==101){
     background(0);
@@ -516,6 +553,7 @@ function draw() {
     if (flag101==true){
       flag101=false;
       fallenDownSound.stop();
+      gameTime =0;
       setTimeout(() => {
         FinaleSound.play();
       }, 2000);
@@ -1344,7 +1382,7 @@ function draw() {
             let red = Math.floor(Math.random()*255);
             sprite.color = color(255,red,0);
           }
-          keys.cull(10000, 100, 100, 100);
+          keys.cull(10000, 0, 100, 100);
         }
       }
     fill(250);
@@ -1356,55 +1394,65 @@ function draw() {
     rect(560,0,10,650);
     fill("yellow");
     rect(0,height-100,1000,100);
+
+    gameTime++;
     
     fill("white");
     textSize(48);
     for (let sprite of allSprites) {
-      if (sprite.y>320&&sprite.y<400&&sprite.tile == '=') {
-        if (sprite.x>449&&sprite.x<451){
-          if (kb.presses("e")){
+      if (sprite.y>330&&sprite.y<360&&sprite.tile == '=') {
+        if (sprite.y>330&&sprite.x>449&&sprite.x<451){
+          if (kb.pressing("e")){
             print("hi!");
-            sprite.color = color("black");
-            combo+=1;
+            sprite.remove();
+            score++;
+            combo++;
           }
         }
         if (kb.presses("r")){
-          if (sprite.x>455&&sprite.x<457){
-            sprite.color = color("black");
-            combo+=1;
+          if (sprite.y>330&&sprite.x>455&&sprite.x<457){
+            sprite.remove();
+            score++;
+            combo++;
           }
         }
         if (kb.presses("t")){
-          if (sprite.x>461&&sprite.x<463){
-            sprite.color = color("black");
-            combo+=1;
+          if (sprite.y>330&&sprite.x>461&&sprite.x<463){
+            sprite.remove();
+            score++;
+            combo++;
           }
         }
         if (kb.presses("y")){
-          if (sprite.x>468&&sprite.x<470){
-            sprite.color = color("black");
-            combo+=1;
+          if (sprite.y>330&&sprite.x>468&&sprite.x<470){
+            sprite.remove();
+            score++;
+            combo++;
           }
         }
         if (kb.presses("u")){
-          if (sprite.x>474&&sprite.x<476){
-            sprite.color = color("black");
-            combo+=1;
+          if (sprite.y>330&&sprite.x>474&&sprite.x<476){
+            sprite.remove();
+            score++;
+            combo++;
           }
         }
         if (kb.presses("i")){
-          if (sprite.x>480&&sprite.x<482){
-            sprite.color = color("black");
-            combo+=1;
+          if (sprite.y>330&&sprite.x>480&&sprite.x<482){
+            sprite.remove();
+            score++;
+            combo++;
           }
         }
-        if (combo>0){
-          multiplier=combo/5;
-          score+=(multiplier);
-        }
       }
+      if (sprite.y>370&&sprite.y<372){combo=0}
     }
-    text("Combo: "+combo+"\nScore: "+score+"\nMultiplier: "+multiplier,750,200);
+    if (combo>hCombo){hCombo=combo}
+    text("Score: "+score+"\nCombo: "+combo+"\nHighest \nCombo: "+hCombo,750,200);
+
+    if (gameTime/60>135){
+      screen=7;
+    }
   }
   if (screen==100){
     background(0);
