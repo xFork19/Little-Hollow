@@ -484,7 +484,7 @@ function draw() {
         rMove();
       }
 
-      if (player.y<10){
+      if (player.y<10&&player.x>400&&player.x<550){
         player.y=600;
         screen=8;
       }
@@ -501,19 +501,24 @@ function draw() {
       rect(50,600,350,50);
       rect(550,600,400,50);
       rect(900,50,50,600);
+
+      image(ripBusterImage,width/2-100,height/2-50,64,128);
+      image(ripBirbImage,width/2-25,height/2-50,64,128);
+      image(ripGraveMakerImage,50,50,64,128);
+      
       if(player.x>400&&player.x<550||player.x<100&&player.y>250&&player.y<400){}
       else{
         rMove();
       }
-      if (player.y>height-10){
+      if (player.y>height-10&&player.x<550&&player.x>400){
         player.y=10;
         screen=7;
       }
-      if (player.y<10){
+      if (player.y<10&&player.x<550&&player.x>400){
         player.y=height-10;
         screen=9;
       }
-      if (player.x<10){
+      if (player.x<10&&player.y>250&&player.y<400){
         player.x=width-10;
         screen=10;
       }
@@ -558,12 +563,12 @@ function draw() {
           }
         }
       }*/
-      if (player.y>height-10){
+      if (player.y>height-10&&player.x<550&&player.x>400){
         player.y=10;
         wall.visible=false;
         screen=8;
       }
-      if (player.y<10){
+      if (player.y<10&&player.x<550&&player.x>400){
         player.y=height-10;
         wall.visible=false;
         screen=13;
@@ -604,7 +609,7 @@ function draw() {
         player.x=width-10;
         screen=11;
       }
-      if (player.y<10){
+      if (player.y<10&&player.x>400&&player.x<550){
         player.y=height-10;
         screen=12;
       }
