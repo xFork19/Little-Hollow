@@ -300,7 +300,7 @@ function draw() {
     if (pos3==1) {fill("yellow")} else {fill("white")}
     text("Nah.",width*(3/4),height/2+50);
 
-    if (kb.presses("enter") && pos3==0){screen=100}
+    if (kb.presses("enter") && pos3==0){screen=8}
     if (kb.presses("enter") && pos3==1){screen=4}
   }
   //NAH???
@@ -547,10 +547,12 @@ function draw() {
         25,25,50,50
         );
       }
-      for (let sprite of allSprites) {
+      /*for (let sprite of allSprites) {
         if (sprite.tile == 'x') {
+          if (player.colliding(wall)){
+          }
         }
-      }
+      }*/
       if (player.y>height-10){
         player.y=10;
         screen=8;
@@ -561,12 +563,58 @@ function draw() {
       rect(550,0,400,50);
       rect(0,50,50,200);
       rect(0,400,50,650);
-      rect(50,600,350,50);
-      rect(550,600,400,50);
-      rect(900,50,50,600);
+      rect(50,600,900,50);
+      rect(900,50,50,200);
+      rect(900,400,50,400);
+
+      if (player.y>200&&player.y<400||player.x>400&&player.x<550){}
+      else{rMove()}
+
+      if (player.x>width-10){
+        player.x=10;
+        screen=8;
+        }
+      if (player.x<10{
+        player.x=width-10;
+        screen=11;
+      }
+      if (player.y<10{
+        player.y=height-10;
+        screen=12;
+      }
     }
-    if (screen==11){}
-    if (screen==12){}
+    if (screen==11){
+      rect(0,0,950,50);
+      rect(0,50,50,600);
+      rect(50,600,900,50);
+      rect(900,50,50,250);
+      rect(900,400,50,250);
+      
+      if (player.y>200&&player.y<400){}
+      else{rMove()}
+
+      if (player.x>height-10{
+        player.x=10;
+        screen=10;
+      }
+    }
+
+    if (screen==12){
+      rect(0,0,950,50);
+      rect(0,50,50,600);
+      rect(50,600,350,50);
+      rect(500,600,400,50);
+      rect(900,50,50,600);
+
+      if (player.y>200&&player.y<400||player.x>400&&player.x<550){}
+      else{rMove()}
+
+      if (player.y<10{
+        player.y=height-10;
+        screen=10;
+      }
+    }
+    
     if (screen==13){}
   }
   if (screen==101){
