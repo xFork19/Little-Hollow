@@ -583,14 +583,12 @@ function draw() {
         25,25,50,50
         );
       }
-      for (sprite in allSprites){
-        if (player.collides(sprite)){
+        if (player.collides(wall)){
           player.vel.x=0;
           player.vel.y=0;
           player.x=oldX;
           player.y=oldY;
         }
-      }
       
         wall.visible=true;
       if (player.y>height-10&&player.x<550&&player.x>400){
