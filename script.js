@@ -11,6 +11,9 @@ let combo=0;
 let score=0;
 let multiplier=0;
 let hCombo=0;
+let oldX=0;
+let oldY=0;
+
 
 let dissapear5 =0;
 let dissapear6 =0;
@@ -335,6 +338,8 @@ function draw() {
   //PLAYER MOVEMENT IN THESE ROOMS
   if (screen>=5&&screen<=17){
     camera.zoom =1;
+    oldX=player.x;
+    oldY=player.y;
       background(0);
       image(backgrounds[1],0,0,950,650);
       player.visible = true;
@@ -377,7 +382,6 @@ function draw() {
     //FIRST ROOM
     if (screen==5){
       dissapear5-=1
-      console.log(player.y)
       if (dissapear5<=0){dissapear5=0}
       rectMode(TOP,LEFT);
       fill(240);
@@ -579,14 +583,21 @@ function draw() {
         25,25,50,50
         );
       }
+      for (sprite in allSprites){
+        if (player.colliding(wall)){
+          player.vel.x=0;
+          player.vel.y=0;
+          player.x=oldX;
+          player.y=oldY;
+        }
+      }
+      
         wall.visible=true;
-      console.log(player.x+"\n"+player.y);
       if (player.y>height-10&&player.x<550&&player.x>400){
         player.y=10;
         wall.visible=false;
         screen=8;
       }
-      console.log(player.y)
       if (player.x<10&&player.y<150&&player.y>100){
         player.x=width-10;
         wall.visible=false;
