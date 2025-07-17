@@ -1360,38 +1360,38 @@ function draw() {
     for (let sprite of allSprites) {
       if (sprite.y>150&&sprite.y<height+50&&sprite.tile == '=') {
         if (kb.presses("e")){
-          if (sprite.x>30&&sprite.x<90){
+          if (sprite.x>449&&sprite.x<451){
             sprite.color = color("black");
             combo+=1;
             console.log("hi");
           }
         }
         if (kb.presses("r")){
-          if (sprite.x>130&&sprite.x<190){
+          if (sprite.x>455&&sprite.x<457){
             sprite.color = color("black");
             combo+=1;
           }
         }
         if (kb.presses("t")){
-          if (sprite.x>230&&sprite.x<290){
+          if (sprite.x>461&&sprite.x<463){
             sprite.color = color("black");
             combo+=1;
           }
         }
         if (kb.presses("y")){
-          if (sprite.x>330&&sprite.x<390){
+          if (sprite.x>468&&sprite.x<470){
             sprite.color = color("black");
             combo+=1;
           }
         }
         if (kb.presses("u")){
-          if (sprite.x>430&&sprite.x<490){
+          if (sprite.x>474&&sprite.x<476){
             sprite.color = color("black");
             combo+=1;
           }
         }
         if (kb.presses("i")){
-          if (sprite.x>530&&sprite.x<590){
+          if (sprite.x>480&&sprite.x<482){
             sprite.color = color("black");
             combo+=1;
           }
