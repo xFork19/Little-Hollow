@@ -700,6 +700,7 @@ function draw() {
       if (screen==-13){
         if (flag13_1==true){
           gameTime=0;
+          flag13_1==false;
         }
         gameTime++;
         player.visible=false;
@@ -722,7 +723,7 @@ function draw() {
         }
         if (gameTime/60>6){
           fill("red");
-          text("Sup. I'm RUDE. That's COOLSHAY",100,200);
+          text("Sup. I'm RUDESHAY. That's COOLSHAY",100,200);
         }
 
         
