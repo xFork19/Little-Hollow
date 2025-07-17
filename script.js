@@ -584,7 +584,7 @@ function draw() {
         );
       }
       for (sprite in allSprites){
-        if (player.colliding(wall)){
+        if (player.collides(sprite)){
           player.vel.x=0;
           player.vel.y=0;
           player.x=oldX;
