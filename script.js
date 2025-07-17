@@ -140,7 +140,7 @@ function setup() {
   textAlign(CENTER,CENTER);
   createCanvas(950, 650);
   
-  player = new Sprite(width/2,height/2,60,32);
+  player = new Sprite(width/2,height/2,50,50);
   player.addImage(MCfrontImage);
   player.collider = "k";
   player.vel.x=0;
@@ -354,6 +354,7 @@ function draw() {
     //FIRST ROOM
     if (screen==5){
       dissapear5-=1
+      console.log(player.y)
       if (dissapear5<=0){dissapear5=0}
       rectMode(TOP,LEFT);
       fill(240);
@@ -562,6 +563,26 @@ function draw() {
         wall.visible=false;
         screen=8;
       }
+      if (player.y<10){
+        player.y=height-10;
+        wall.visible=false;
+        screen=13;
+      }
+      /*if (player.y>height-10){
+        player.y=10;
+        wall.visible=false;
+        screen=8;
+      }if (player.y>height-10){
+        player.y=10;
+        wall.visible=false;
+        screen=8;
+      }
+      if (player.y>height-10){
+        player.y=10;
+        wall.visible=false;
+        screen=8;
+      }
+      */
     }
     if (screen==10){
       rect(0,0,400,50);
@@ -632,9 +653,9 @@ function draw() {
 
       if (player.y>height-10){
         player.y=10;
-        screen=8;
-      
-    }
+        screen=9;
+        }
+      }
       if (screen==14){
         
       }
