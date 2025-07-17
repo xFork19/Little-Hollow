@@ -1356,14 +1356,12 @@ function draw() {
     
     fill("white");
     textSize(48);
-    text("Combo: "+combo+"\nScore: "+score+"\nMultiplier: "+multiplier,750,200);
     for (let sprite of allSprites) {
       if (sprite.y>150&&sprite.y<height+50&&sprite.tile == '=') {
-        if (kb.presses("e")){
-          if (sprite.x>449&&sprite.x<451){
+        if (sprite.x>449&&sprite.x<451){
+          if (kb.presses("e")){
             sprite.color = color("black");
             combo+=1;
-            console.log("hi");
           }
         }
         if (kb.presses("r")){
@@ -1403,6 +1401,7 @@ function draw() {
         combo=0;
       }
     }
+    text("Combo: "+combo+"\nScore: "+score+"\nMultiplier: "+multiplier,750,200);
   }
   if (screen==100){
     background(0);
