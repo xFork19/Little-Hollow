@@ -545,7 +545,7 @@ function draw() {
           'xxxxxxxx...xxxxxxxx',
         ],
         25,25,50,50
-        );
+        );errrtertetrweryeryte
       }
       if (player.y>height-10){
         player.y=10;
