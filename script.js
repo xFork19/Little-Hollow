@@ -213,13 +213,8 @@ function setup() {
   guitar.collider = "s";
   guitar.addImage(guitarImage);
   guitar.visible = false;
-  
-  wall = new Group();
-  wall.w = 50;
-  wall.h = 50;
-  wall.tile = 'x';
-  wall.collider = "s";
-  wall.color = "white";
+
+  guitar.layer = 100;
 }
 function draw() {
   //TITLE SCREEN
@@ -315,7 +310,7 @@ function draw() {
     }
   }
   //PLAYER MOVEMENT IN THESE ROOMS
-  if (screen>=5&&screen<=13){
+  if (screen>=5&&screen<=17){
     camera.zoom =1;
       background(0);
       image(backgrounds[1],0,0,950,650);
@@ -418,7 +413,6 @@ function draw() {
         text("wow that's\na huge guitar.",width/2,100);
       }
       guitarSize+=2;
-      guitar.layer = 100;
       player.layer = 50;
 
       if (width/2-25<player.x&&width/2+25>player.x&&height/2+25>player.y&&height/2-25<player.y&&kb.presses("e")){
@@ -528,6 +522,15 @@ function draw() {
       image(backgrounds[3],0,0,950,650);
       if (flag9==true){
         flag9=false;
+
+      wall = new Group();
+      wall.w = 50;
+      wall.h = 50;
+      wall.tile = 'x';
+      wall.collider = "s";
+      wall.color = "white";
+      wall.layer=10;
+        
       let walls = new Tiles(
         [
           'xxxxxxxx...xxxxxxxx',
@@ -547,6 +550,7 @@ function draw() {
         25,25,50,50
         );
       }
+        wall.visible=true;
       /*for (let sprite of allSprites) {
         if (sprite.tile == 'x') {
           if (player.colliding(wall)){
@@ -555,6 +559,7 @@ function draw() {
       }*/
       if (player.y>height-10){
         player.y=10;
+        wall.visible=false;
         screen=8;
       }
     }
@@ -567,18 +572,18 @@ function draw() {
       rect(900,50,50,200);
       rect(900,400,50,400);
 
-      if (player.y>200&&player.y<400||player.x>400&&player.x<550){}
+      if (player.y>200&&player.y<350||player.x>400&&player.x<550){}
       else{rMove()}
 
       if (player.x>width-10){
         player.x=10;
         screen=8;
         }
-      if (player.x<10{
+      if (player.x<10){
         player.x=width-10;
         screen=11;
       }
-      if (player.y<10{
+      if (player.y<10){
         player.y=height-10;
         screen=12;
       }
@@ -587,13 +592,13 @@ function draw() {
       rect(0,0,950,50);
       rect(0,50,50,600);
       rect(50,600,900,50);
-      rect(900,50,50,250);
+      rect(900,50,50,200);
       rect(900,400,50,250);
       
       if (player.y>200&&player.y<400){}
       else{rMove()}
 
-      if (player.x>height-10{
+      if (player.x>width-10){
         player.x=10;
         screen=10;
       }
@@ -603,19 +608,45 @@ function draw() {
       rect(0,0,950,50);
       rect(0,50,50,600);
       rect(50,600,350,50);
-      rect(500,600,400,50);
+      rect(550,600,400,50);
       rect(900,50,50,600);
 
       if (player.y>200&&player.y<400||player.x>400&&player.x<550){}
       else{rMove()}
 
-      if (player.y<10{
-        player.y=height-10;
+      if (player.y>height-10){
+        player.y=10;
         screen=10;
       }
     }
     
-    if (screen==13){}
+    if (screen==13){
+      rect(0,0,950,50);
+      rect(0,50,50,600);
+      rect(50,600,350,50);
+      rect(550,600,400,50);
+      rect(900,50,50,600);
+
+      if (player.y>200&&player.y<350||player.x>400&&player.x<550){}
+      else{rMove()}
+
+      if (player.y>height-10){
+        player.y=10;
+        screen=8;
+      
+    }
+      if (screen==14){
+        
+      }
+      if (screen==15){
+
+      }
+      if (screen==16){
+
+      }
+      if (screen==17){
+
+      }
   }
   if (screen==101){
     background(0);
@@ -698,7 +729,7 @@ function draw() {
             '.=....',
             '..=...',
             '......',
-          '....=.',
+            '....=.',
             '..=...',
             '....=.',
             '..=...',
