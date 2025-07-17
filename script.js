@@ -147,6 +147,9 @@ function setup() {
   player.vel.y=0;
   player.visible = false;
 
+  player.body.destroyFixture(player.fixture);
+  player.addCollider(0, 64, 64, 16);
+
   coolShay = new Sprite(width/2,height/2,50,50);
   //coolShay.addImage(MCfrontImage);
   coolShay.collider = "k";
@@ -236,7 +239,7 @@ function draw() {
         pos1+=1;
         switchSound.play();
         if (flag1==true){
-          fallenDownSound.play();
+          fallenDownSound.loop();
           flag1=false;
         }
       }else if (kb.presses('up')) {
@@ -475,13 +478,13 @@ function draw() {
       textAlign(CORNER);
       fill("blue");
       if (gameTime/60>1){
-        text("Wow that felt good",100,100);
+        text("Wow that felt good",400,100);
       }
       if (gameTime/60>2){
-        text("...Where'd the white voice go?",100,200);
+        text("...Where'd the white voice go?",400,200);
       }
       if (gameTime/60>3){
-        text("And what's up with these glitches?",100,300);
+        text("And what's up with these glitches?",400,300);
       }
       
       if (player.x>400&&player.x<550&&player.y<100){}
@@ -515,7 +518,7 @@ function draw() {
         screen=7;
       }
       if (player.y<10){
-        player.y=10;
+        player.y=height-10;
         screen=9;
       }
       if (player.x<10){
@@ -527,6 +530,7 @@ function draw() {
       background(0);
       image(backgrounds[3],0,0,950,650);
       if (flag9==true){
+        flag9=false;
       let walls = new Tiles(
         [
           'xxxxxxxx...xxxxxxxx',
@@ -546,8 +550,20 @@ function draw() {
         25,25,50,50
         );
       }
+      if (player.y>height-10){
+        player.y=10;
+        screen=8;
+      }
     }
-    if (screen==10){}
+    if (screen==10){
+      rect(0,0,400,50);
+      rect(550,0,400,50);
+      rect(0,50,50,200);
+      rect(0,400,50,650);
+      rect(50,600,350,50);
+      rect(550,600,400,50);
+      rect(900,50,50,600);
+    }
     if (screen==11){}
     if (screen==12){}
     if (screen==13){}
