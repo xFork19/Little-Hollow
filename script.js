@@ -1,6 +1,6 @@
 let press = false;
 let key;
-let wall,wallD,door;
+let wall;
 let screen =1;
 let player;
 let lastPressedKey;
@@ -383,6 +383,8 @@ function draw() {
         fill("blue");
         text("...is that a secret wall?",width/2,height*(3/4));
       }
+      fill("blue");
+      text("...What is this place?",width/2,200);
     }
     //GUITAR ROOM
     if (screen==6){
@@ -469,6 +471,8 @@ function draw() {
       image(blueGlitchImage,600+Math.random()*50 ,100+Math.random()*50 ,300+Math.random()*50, 100+Math.random()*50);
         image(greenGlitchImage,400+Math.random()*50, 300+Math.random()*50, 300+Math.random()*50, 50+Math.random()*50);
       }
+      textSize(24);
+      textAlign(CORNER);
       fill("blue");
       if (gameTime/60>1){
         text("Wow that felt good",100,100);
@@ -522,24 +526,26 @@ function draw() {
     if (screen==9){
       background(0);
       image(backgrounds[3],0,0,950,650);
+      if (flag9==true){
       let walls = new Tiles(
         [
           'xxxxxxxx...xxxxxxxx',
-          'x.................x',
-          'x......xxxxxxx....x',
-          'x......x.....x....x',
-          'x......xxxxx.x..x.x',
-          'x..........x.x..x.x',
-          'x..........x.x..x.x',
-          'x...x......x.x..x.x',
-          'x...xxxxxxxx.xx.x.x',
-          'x...x.........x.x.x',
+          'x..................',
+          'xxx.x.xxxxxxxx...xx',
+          '....x..x.....x...xx',
+          'x.xxx..xxxxx.x.x.xx',
+          'x.x........x.x.x..x',
+          'x.x.x......x.x.xx.x',
+          '..x.x......x.x..x.x',
+          'xxx.xxxxxxxx.xx.x.x',
+          '....x.........x.x.x',
           'xxxxx..x...xx.xxx.x',
-          'x......x...x......x',
+          '.......x...x......x',
           'xxxxxxxx...xxxxxxxx',
         ],
         25,25,50,50
         );
+      }
     }
     if (screen==10){}
     if (screen==11){}
