@@ -1358,12 +1358,12 @@ function draw() {
     textSize(48);
     text("Combo: "+combo+"\nScore: "+score+"\nMultiplier: "+multiplier,750,200);
     for (let sprite of allSprites) {
-      if (sprite.y>height-150&&sprite.y<height+50&&sprite.tile == '=') {
-        print("true");
+      if (sprite.y>150&&sprite.y<height+50&&sprite.tile == '=') {
         if (kb.presses("e")){
           if (sprite.x>30&&sprite.x<90){
             sprite.color = color("black");
             combo+=1;
+            console.log("hi");
           }
         }
         if (kb.presses("r")){
