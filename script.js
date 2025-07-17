@@ -708,7 +708,7 @@ function draw() {
         image(coolShayImage,width/2-80,height/2-50,128,128);
         image(rudeShayImage,width/2,height/2-50,128,128);
         image(MCbackImage,player.x-64,player.y-64,128,128);
-        textAlign(CORNER);
+        textAlign(LEFT);
         if (gameTime/60>1){
           fill("red");
           text("Yo. Whatcha Lookin at?",100,50);
