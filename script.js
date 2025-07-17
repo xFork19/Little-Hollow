@@ -140,7 +140,7 @@ function setup() {
   textAlign(CENTER,CENTER);
   createCanvas(950, 650);
   
-  player = new Sprite(width/2,height/2,30,16);
+  player = new Sprite(width/2,height/2,60,32);
   player.addImage(MCfrontImage);
   player.collider = "k";
   player.vel.x=0;
@@ -545,7 +545,11 @@ function draw() {
           'xxxxxxxx...xxxxxxxx',
         ],
         25,25,50,50
-        );errrtertetrweryeryte
+        );
+      }
+      for (let sprite of allSprites) {
+        if (sprite.tile == 'x') {
+        }
       }
       if (player.y>height-10){
         player.y=10;
@@ -579,7 +583,7 @@ function draw() {
       camera.zoom = 16;
       Finale = new Tiles(
         [
-          '....=.',
+            '....=.',
             '..=...',
             '....=.',
             '..=...',
