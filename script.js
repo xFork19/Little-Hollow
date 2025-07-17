@@ -1358,7 +1358,8 @@ function draw() {
     textSize(48);
     text("Combo: "+combo+"\nScore: "+score+"\nMultiplier: "+multiplier,750,200);
     for (let sprite of allSprites) {
-      if (sprite.y>height-200&&sprite.y<height+20&&sprite.tile == '=') {
+      if (sprite.y>height-150&&sprite.y<height+50&&sprite.tile == '=') {
+        print("true");
         if (kb.presses("e")){
           if (sprite.x>30&&sprite.x<90){
             sprite.color = color("black");
