@@ -27,6 +27,7 @@ let flag6=false;
 let flag6_1 = false;
 let flag7 = true;
 let flag9= true;
+let flag13_1 = true;
 let screen1Options = ["PLAY","KEYBINDS","CREDITS"];
 let gameTimer = 0;
 let screen2Talk = [
@@ -77,7 +78,7 @@ function preload() {
   //BoneTrousel =loadSound("sound/Bonetrousel.mp3");
   //BoneTrousel.setVolume(0.2);
 
-  //IMAGES
+  //GRAVES
   ripBassImage = loadImage("rip/ripBass.png");
   ripBirbImage = loadImage("rip/ripBirb.png");
   ripBusterImage = loadImage("rip/ripBuster.png");
@@ -89,6 +90,26 @@ function preload() {
   ripRoseImage = loadImage("rip/ripRose.png");
   ripWhiteFlowerImage = loadImage("rip/ripWhiteFlowers.png");
   
+  //SHAYS AND DECOR
+  coolShayImage = loadImage("shay/coolShay.png");
+  bumShayImage = loadImage("shay/bumShay.png");
+  philosophicalShayImage = loadImage("shay/philisophicalShay.png");
+  rudeShayImage = loadImage("shay/rudeShay.png");
+  apothecaryShayImage = loadImage("shay/apothecaryShay.png");
+
+  rudeRugImage = loadImage("decor/rudeRug.png");
+  bumRugImage = loadImage("decor/bumRug.png");
+  coolRugImage = loadImage("decor/coolRug.png");
+  philosophicalRugImage = loadImage("decor/philosophicalRug.png");
+  apothecaryRugImage =  loadImage("decor/apothecaryRug.png");
+
+  rudeBedImage = loadImage("decor/rudeBed.png");
+  bumBedImage = loadImage("decor/bumBed.png");
+  coolBedImage = loadImage("decor/coolBed.png");
+  philosophicalBedImage = loadImage("decor/philosophicalBed.png");
+  apothecaryBedImage =  loadImage("decor/apothecaryBed.png");
+  
+  //BG's
   background1 = loadImage("background/background1.jpeg");
   background2 = loadImage("background/background2.jpeg");
   background3 = loadImage("background/background3.jpeg");
@@ -104,12 +125,14 @@ function preload() {
   MCleftImage = loadImage("player/MCleft.png");
   MCrightImage = loadImage("player/MCright.png");
   
+  //CHAR ANIMATIONS
   MCrightwalk = loadAnimation("player/MCrightwalk1.png","player/MCrightwalk2.png","player/MCrightwalk3.png","player/MCrightwalk4.png","player/MCrightwalk5.png","player/MCrightwalk6.png");
   MCfrontwalk = loadAnimation("player/MCfrontwalk1.png","player/MCfrontwalk2.png","player/MCfrontwalk3.png","player/MCfrontwalk4.png","player/MCfrontwalk5.png","player/MCfrontwalk6.png");
   MCbackwalk = loadAnimation("player/MCbackwalk1.png","player/MCbackwalk2.png","player/MCbackwalk3.png","player/MCbackwalk4.png","player/MCbackwalk5.png","player/MCbackwalk6.png");
   MCleftwalk = loadAnimation("player/MCleftwalk1.png","player/MCleftwalk2.png","player/MCleftwalk3.png","player/MCleftwalk4.png","player/MCleftwalk5.png","player/MCleftwalk6.png");
   notesAni = loadAnimation("notes1.png","notes2.png","notes3.png","notes4.png");
   
+  //RAND IMAGES
   guitarImage = loadImage("guitar.png");
   electricGuitarImage = loadImage("electricGuitar.png");
   bassImage = loadImage("bass.png");
@@ -323,14 +346,14 @@ function draw() {
       lastPressedKey="w";
       player.vel.y=-4;
     } else if (lastPressedKey=="w"){
-      player.addImage(MCfrontImage);
+      player.addImage(MCbackImage);
     }
       if (kb.pressing('a')){
         player.changeAnimation('left');
       lastPressedKey="a";
       player.vel.x=-4; 
     } else if (lastPressedKey=="a"){
-      player.addImage(MCfrontImage);
+      player.addImage(MCleftImage);
     }
       if (kb.pressing('s')){
       player.changeAnimation('front');
@@ -557,36 +580,38 @@ function draw() {
         );
       }
         wall.visible=true;
-      
-      if (player.colliding(wall)){
-        player.vel.x=0;
-      }
-      
+      console.log(player.x+"\n"+player.y);
       if (player.y>height-10&&player.x<550&&player.x>400){
         player.y=10;
         wall.visible=false;
         screen=8;
+      }
+      console.log(player.y)
+      if (player.x<10&&player.y<150&&player.y>100){
+        player.x=width-10;
+        wall.visible=false;
+        screen=14;
+      }
+      if (player.x<10&&player.y<350&&player.y>300){
+        player.x=width-10;
+        wall.visible=false;
+        screen=15;
+      }
+      if (player.x<10&&player.y>400&&player.y<450){
+        player.x=width-10;
+        wall.visible=false;
+        screen=16;
+      }
+      if (player.x<10&&player.y<550&&player.y>500){
+        player.x=width-10;
+        wall.visible=false;
+        screen=17;
       }
       if (player.y<10&&player.x<550&&player.x>400){
         player.y=height-10;
         wall.visible=false;
         screen=13;
       }
-      /*if (player.y>height-10){
-        player.y=10;
-        wall.visible=false;
-        screen=8;
-      }if (player.y>height-10){
-        player.y=10;
-        wall.visible=false;
-        screen=8;
-      }
-      if (player.y>height-10){
-        player.y=10;
-        wall.visible=false;
-        screen=8;
-      }
-      */
     }
     if (screen==10){
       rect(0,0,400,50);
@@ -646,6 +671,15 @@ function draw() {
     }
     
     if (screen==13){
+      player.visible=true;
+      image(coolRugImage,-200,-200,800,800);
+      image(rudeRugImage,400,-200,800,800);
+      image(coolBedImage,20,50,200,200);
+      image(rudeBedImage,700,50,200,200);
+      image(coolShayImage,width/2-80,height/2-50,128,128);
+      image(rudeShayImage,width/2,height/2-50,128,128);
+
+      
       rect(0,0,950,50);
       rect(0,50,50,600);
       rect(50,600,350,50);
@@ -659,18 +693,98 @@ function draw() {
         player.y=10;
         screen=9;
         }
+      if (kb.presses("e")){
+        screen=-13;
       }
-      if (screen==14){
+    }
+      if (screen==-13){
+        if (flag13_1==true){
+          gameTime=0;
+        }
+        gameTime++;
+        player.visible=false;
+        background(0);
+        image(coolShayImage,width/2-80,height/2-50,128,128);
+        image(rudeShayImage,width/2,height/2-50,128,128);
+        image(MCbackImage,player.x-64,player.y-64,128,128);
+        textAlign(CORNER);
+        if (gameTime/60>1){
+          fill("red");
+          text("Yo. Whatcha Lookin at?",100,50);
+        }
+        if (gameTime/60>2){
+          fill("orange");
+          text("Chill out, COOLSHAY.\n Hey normal Shay.",100,100);
+        }
+        if (gameTime/60>4){
+          fill("blue");
+          text("...What's happening? Who are you??",500,100);
+        }
+        if (gameTime/60>6){
+          fill("red");
+          text("Sup. I'm RUDE. That's COOLSHAY",100,200);
+        }
+
         
       }
+      if (screen==17){
+        rect(0,0,950,50);
+        rect(0,50,50,600);
+        rect(50,600,900,50);
+        rect(900,50,50,500);
+
+        if (player.y>500&&player.y<550){}
+        else{rMove()}
+
+        if (player.x>width-10){
+          player.x=10;
+          screen=9;
+        }
+      }
       if (screen==15){
+        rect(0,0,950,50);
+        rect(0,50,50,600);
+        rect(50,600,900,50);
+        rect(900,50,50,300);
+        rect(900,400,50,500);
+
+        if (player.y>300&&player.y<350){}
+        else{rMove()}
+
+        if (player.x>width-10){
+          player.x=10;
+          screen=9;
+        }
 
       }
       if (screen==16){
+        rect(0,0,950,50);
+        rect(0,50,50,600);
+        rect(50,600,900,50);
+        rect(900,50,50,400);
+        rect(900,500,50,250);
 
+        if (player.y>400&&player.y<450){}
+        else{rMove()}
+
+        if (player.x>width-10){
+          player.x=10;
+          screen=9;
+        }
       }
-      if (screen==17){
+      if (screen==14){
+        rect(0,0,950,50);
+        rect(0,50,50,600);
+        rect(50,600,900,50);
+        rect(900,50,50,100);
+        rect(900,200,50,450);
 
+        if (player.y>100&&player.y<150){}
+        else{rMove()}
+        if (player.x>width-10){
+          player.x=10;
+          screen=9;
+        }
       }
   }
   if (screen==101){
