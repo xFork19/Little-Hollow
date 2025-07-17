@@ -346,35 +346,35 @@ function draw() {
       player.vel.x=0;
       player.vel.y=0;
     if (flag6_1==false){
-      if (kb.pressing('w')){
+      if (kb.pressing('up')){
         player.changeAnimation('back');
-      lastPressedKey="w";
+      lastPressedKey="up";
       player.vel.y=-4;
-    } else if (lastPressedKey=="w"){
+    } else if (lastPressedKey=="up"){
       player.addImage(MCbackImage);
     }
-      if (kb.pressing('a')){
+      if (kb.pressing('left')){
         player.changeAnimation('left');
-      lastPressedKey="a";
+      lastPressedKey="left";
       player.vel.x=-4; 
-    } else if (lastPressedKey=="a"){
+    } else if (lastPressedKey=="left"){
       player.addImage(MCleftImage);
     }
-      if (kb.pressing('s')){
+      if (kb.pressing('down')){
       player.changeAnimation('front');
-      lastPressedKey="s";
+      lastPressedKey="down";
       player.vel.y=4;
-    } else if (lastPressedKey=="s"){
+    } else if (lastPressedKey=="down"){
         player.addImage(MCfrontImage);
     }
-      if (kb.pressing('d')){
+      if (kb.pressing('right')){
       player.changeAnimation('right');
-      lastPressedKey="d";
+      lastPressedKey="right";
       player.vel.x=4;
-    } else if (lastPressedKey=="d"){
+    } else if (lastPressedKey=="right"){
       player.addImage(MCrightImage);
     }
-    if (kb.pressing("w")&&kb.pressing("a") || kb.pressing("a")&&kb.pressing("s") || kb.pressing("s")&&kb.pressing("d")||kb.pressing("d")&&kb.pressing("w")){
+    if (kb.pressing("up")&&kb.pressing("left") || kb.pressing("left")&&kb.pressing("down") || kb.pressing("down")&&kb.pressing("right")||kb.pressing("right") && kb.pressing("up")){
       player.vel.x/=1.4;
       player.vel.y/=1.4;
     }
@@ -532,6 +532,9 @@ function draw() {
       image(ripBusterImage,width/2-100,height/2-50,64,128);
       image(ripBirbImage,width/2-25,height/2-50,64,128);
       image(ripGraveMakerImage,50,50,64,128);
+      textSize(24);
+      fill("blue");
+      text("...Were these my pets?\n I remember...\n I think I was happy when\n Birb died",width/2+150,height/2+150);
       
       if(player.x>400&&player.x<550||player.x<100&&player.y>250&&player.y<400){}
       else{
@@ -706,35 +709,6 @@ function draw() {
         screen=-13;
       }
     }
-      if (screen==-13){
-        if (flag13_1==true){
-          gameTime=0;
-          flag13_1=false;
-        }
-        gameTime++;
-        player.visible=false;
-        background(0);
-        image(coolShayImage,width/2-80,height/2-50,128,128);
-        image(rudeShayImage,width/2,height/2-50,128,128);
-        image(MCbackImage,player.x-64,player.y-64,128,128);
-        textAlign(LEFT);
-        console.log("GT:"+gameTime);
-        if (gameTime/60>1){
-          fill("red");
-          text("Yo. Whatcha Lookin at?",100,50);
-        }
-        if (gameTime/60>2){
-          fill("orange");
-          text("Chill out, COOLSHAY.\n Hey normal Shay.",100,100);
-        }
-        if (gameTime/60>4){
-          fill("blue");
-          text("...What's happening? Who are you??",500,100);
-        }
-        if (gameTime/60>6){
-          fill("red");
-          text("Sup. I'm RUDESHAY. That's COOLSHAY",100,200);
-        }
 
         
       }
@@ -797,7 +771,70 @@ function draw() {
           screen=9;
         }
       }
+  if (screen==-13){
+    if (flag13_1==true){
+      gameTime=0;
+      flag13_1=false;
+    }
+    gameTime++;
+    player.visible=false;
+    background(0);
+    image(coolShayImage,width/2-80,height/2-50,128,128);
+    image(rudeShayImage,width/2,height/2-50,128,128);
+    image(MCbackImage,player.x-64,player.y-64,128,128);
+    textAlign(LEFT);
+    textSize(24);
+    console.log("GT:"+gameTime);
+
+    if (gameTime/60>1){
+      fill("red");
+      text("Yo. Whatcha Lookin at?",50,50);
+    }
+    if (gameTime/60>3){
+      fill("orange");
+      text("Chill out, COOLSHAY.\n Hey normal Shay.",50,100);
+    }
+    if (gameTime/60>5){
+      fill("blue");
+      text("...What's happening?\n Who are you??",600,100);
+    }
+    if (gameTime/60>7){
+      fill("red");
+      text("Sup. I'm RUDESHAY. That's COOLSHAY",50,200);
+    }
+    if (gameTime/60>9){
+      fill("blue");
+      text("..Alright. So question-",600,200);
+    }
+    if (gameTime/60>11){
+      fill("orange");
+      text("Yeah yeah yeah, \nyou want our help right?",50,250);
+    }
+    if (gameTime/60>13){
+      fill("blue");
+      text("Nope. I just \nwanted to know-",600,250);
+    }
+    if (gameTime/60>15){
+      fill("red");
+      text("So you DO need our help.",50,350);
+    }
+    if (gameTime/60>17){
+      fill("blue");
+      text("No I really don't.",600,350);
+    }
+    if (gameTime/60>19){
+      fill("orange");
+      text("Beat us in a guitar battle\n and we'll help!",50,400);
+    }
+    if (gameTime/60>21){
+      fill("blue");
+      text("I'm good-",600,400);
+    }
+    if (gameTime/60>22){
+      screen=100;
+    }
   }
+  
   if (screen==101){
     background(0);
     player.visible=0;
@@ -1655,7 +1692,6 @@ function draw() {
       if (sprite.y>330&&sprite.y<360&&sprite.tile == '=') {
         if (sprite.y>330&&sprite.x>449&&sprite.x<451){
           if (kb.pressing("e")){
-            print("hi!");
             sprite.remove();
             score++;
             combo++;
@@ -1709,6 +1745,7 @@ function draw() {
   if (screen==100){
     background(0);
     if (flag100==true){
+      gameTime=0;
       flag100=false;
       fallenDownSound.stop();
       spiderDanceSound.play();
@@ -2835,5 +2872,64 @@ function draw() {
     rect(530,0,10,650);
     fill("yellow");
     rect(0,height-100,1000,100);
+
+    gameTime++;
+
+    fill("white");
+    textSize(48);
+
+    for (let sprite of allSprites) {
+      if (sprite.y>330&&sprite.y<360&&sprite.tile == '=') {
+        if (sprite.y>330&&sprite.x>449&&sprite.x<451){
+          if (kb.pressing("e")){
+            sprite.remove();
+            score++;
+            combo++;
+          }
+        }
+        if (kb.presses("r")){
+          if (sprite.y>330&&sprite.x>455&&sprite.x<457){
+            sprite.remove();
+            score++;
+            combo++;
+          }
+        }
+        if (kb.presses("t")){
+          if (sprite.y>330&&sprite.x>461&&sprite.x<463){
+            sprite.remove();
+            score++;
+            combo++;
+          }
+        }
+        if (kb.presses("y")){
+          if (sprite.y>330&&sprite.x>468&&sprite.x<470){
+            sprite.remove();
+            score++;
+            combo++;
+          }
+        }
+        if (kb.presses("u")){
+          if (sprite.y>330&&sprite.x>474&&sprite.x<476){
+            sprite.remove();
+            score++;
+            combo++;
+          }
+        }
+        if (kb.presses("i")){
+          if (sprite.y>330&&sprite.x>480&&sprite.x<482){
+            sprite.remove();
+            score++;
+            combo++;
+          }
+        }
+      }
+      if (sprite.y>370&&sprite.y<372){combo=0}
+    }
+    if (combo>hCombo){hCombo=combo}
+    text("Score: "+score+"\nCombo: "+combo+"\nHighest \nCombo: "+hCombo,550,200);
+
+    if (gameTime/60>157){
+      screen=-13.1;
+    }
   }
 }
