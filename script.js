@@ -558,6 +558,10 @@ function draw() {
       }
         wall.visible=true;
       
+      if (player.colliding(wall)){
+        player.vel.x=0;
+      }
+      
       if (player.y>height-10&&player.x<550&&player.x>400){
         player.y=10;
         wall.visible=false;
