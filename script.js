@@ -177,6 +177,8 @@ function preload() {
   dirtImage = loadImage("dirt.png");
   pickAxeImage = loadImage("pickAxe.png");
   brokenWallImage = loadImage("brokenWall.png");
+  SHAYImage = loadImage("SHAY.png");
+  
 }
 
 function setup() {
@@ -334,7 +336,7 @@ function draw() {
     if (pos3==1) {fill("yellow")} else {fill("white")}
     text("Nah.",width*(3/4),height/2+50);
 
-    if (kb.presses("enter") && pos3==0){screen=8}
+    if (kb.presses("enter") && pos3==0){screen=-4}
     if (kb.presses("enter") && pos3==1){screen=4}
   }
   //NAH???
@@ -690,13 +692,21 @@ function draw() {
         screen=12;
       }
 
-      if (!(flag11=true||player.y<290)){
-        if (player.x<290){
-          player.x=290;
+      if (!(flag11==true||player.y>190)){
+        if (player.y<190){
+          player.y=190;
         }
-        image(brokenWallImage,50,300,900,50);
       }
-      
+      if (player.y>180&&flag11==false){
+        imageMode(CORNER);
+        image(brokenWallImage,50,200,850,50);
+        imageMode(CENTER);
+        }
+      else{
+        fill("blue");
+        text("Did just picking up the pickaxe break the wall?",width/2,height-100);
+        fill("white");
+      }
     }
     if (screen==11){
       flag11=true;
@@ -816,16 +826,20 @@ function draw() {
       }
     }
 
-        
       }
       if (screen==17){
         rect(0,0,950,50);
         rect(0,50,50,600);
         rect(50,600,900,50);
         rect(900,50,50,500);
-
+        imageMode(CORNER);
+        image(SHAYImage,0,0,950,650);
         if (player.y>500&&player.y<550){}
         else{rMove()}
+
+        fill("blue");
+        text("Wow. Creepy. Is this my room?",width/2,height-100);
+        fill("blue");
 
         if (player.x>width-10){
           player.x=10;
@@ -1150,7 +1164,7 @@ function draw() {
   }
     if (gameTime/60>10){
       fill("blue");
-      text("..But why rugs??",600,30);
+      text("..But why rugs??",600,300);
   }
     if (gameTime/60>12){
         fill("red");
@@ -1196,7 +1210,8 @@ function draw() {
     if (gameTime/60>6){
       textAlign(LEFT);
       fill("grey");
-      text("If you want my advice,\n always keep HOPE.\n I know a guy who didn't,\n and he's not in a very good\nplace right now.",400,100);
+      text("If you want my advice,\n always keep HOPE.\n I know a guy who didn't,\n and he's not in a very good\nplace right now.",100,400);
+      fill("white");
     }
     if (gameTime/60>10){
       screen=14;
@@ -4045,6 +4060,31 @@ function draw() {
       flag_2=false;
     }
     gameTime++;
+    if (gameTime/60>1){
+      background(0);
+      fill("white");
+      text("Lost in the in between\n of life and death...",width/2,height/2);
+    }
+    if (gameTime/60>3){
+      background(0);
+      fill("white");
+      text("Lost in your thoughts...",width/2,height/2);
+    }
+    if (gameTime/60>5){
+      background(0);
+      fill("white");
+      text("You start to drift into an eternal slumber.",width/2,height/2);
+    }
+    if (gameTime/60>7){
+      background(0);
+      fill("white");
+      text("As you feel your eyes squeeze shut, \nyou have one thought. ",width/2,height/2);
+    }
+    if (gameTime/60>9){
+    background(0);
+    fill("white");
+    text("...I don't want to go... ",width/2,height/2);
+    }
   }
   
 }
