@@ -1,6 +1,7 @@
 let press = false;
 let key;
 let wall;
+let walls
 let screen =1;
 let player;
 let lastPressedKey;
@@ -354,13 +355,6 @@ function draw() {
       player.visible = true;
       player.vel.x=0;
       player.vel.y=0;
-
-    for (let wallSprite of wall) {
-      if (player.overlapping(wallSprite)){
-        player.x=oldX;
-        player.y=oldY;
-      }
-    }
     
     if (flag6_1==false){
       if (kb.pressing('up')){
@@ -585,7 +579,7 @@ function draw() {
       if (flag9==true){
         flag9=false;
         
-      let walls = new Tiles(
+      walls = new Tiles(
         [
           'xxxxxxxx...xxxxxxxx',
           'x..................',
@@ -605,6 +599,11 @@ function draw() {
         );
       }
       wall.visible=true;
+      
+      if (player.colliding(wall)){
+          player.x=oldX;
+          player.y=oldY;
+      }
       
       if (player.y>height-10&&player.x<550&&player.x>400){
         player.y=10;
