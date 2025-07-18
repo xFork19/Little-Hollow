@@ -184,6 +184,14 @@ function setup() {
   MCrightImage.resize(128,128);
   guitarImage.resize(640,640);
 
+  wall = new Group();
+  wall.w = 50;
+  wall.h = 50;
+  wall.tile = 'x';
+  wall.collider = "s";
+  wall.color = "white";
+  wall.layer=10;
+
   keys = new Group();
   keys.w = 5;
   keys.h = 5;
@@ -346,6 +354,14 @@ function draw() {
       player.visible = true;
       player.vel.x=0;
       player.vel.y=0;
+
+    for (let wallSprite of wall) {
+      if (player.overlapping(wallSprite)){
+        player.x=oldX;
+        player.y=oldY;
+      }
+    }
+    
     if (flag6_1==false){
       if (kb.pressing('up')){
         player.changeAnimation('back');
@@ -568,14 +584,6 @@ function draw() {
       image(backgrounds[3],0,0,950,650);
       if (flag9==true){
         flag9=false;
-
-      wall = new Group();
-      wall.w = 50;
-      wall.h = 50;
-      wall.tile = 'x';
-      wall.collider = "s";
-      wall.color = "white";
-      wall.layer=10;
         
       let walls = new Tiles(
         [
@@ -597,12 +605,6 @@ function draw() {
         );
       }
       wall.visible=true;
-    for (let wallSprite of wall) {
-      if (player.overlapping(wallSprite)){
-        player.x=oldX;
-        player.y=oldY;
-      }
-    }
       
       if (player.y>height-10&&player.x<550&&player.x>400){
         player.y=10;
