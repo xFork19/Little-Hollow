@@ -6,6 +6,11 @@ let player;
 let lastPressedKey;
 let guitarSize=0;
 let gameTime=0;
+let key1 = 150;
+
+let combo3=0;
+let score3=0;
+let hCombo3=0;
 
 let combo2=0;
 let score2=0;
@@ -35,12 +40,16 @@ let flag6=false;
 let flag6_1 = false;
 let flag7 = true;
 let flag9= true;
+let flag12 =true;
 let flag13_1 = true;
 let flag13_2 = true;
 let flag14 = true;
 let flag15 = true;
+let flag15_1 = false;
 let flag16 = true;
 let flag17 = true;
+let flag_1 = true;
+let flag_2 = true;
 
 
 let screen1Options = ["PLAY","KEYBINDS","CREDITS"];
@@ -90,8 +99,8 @@ function preload() {
   ReunitedSound.setVolume(0.2);
   switchSound =loadSound("sound/switch.mp3");
   switchSound.setVolume(0.05);
-  //BoneTrousel =loadSound("sound/Bonetrousel.mp3");
-  //BoneTrousel.setVolume(0.2);
+  BoneTrouselSound =loadSound("sound/Bonetrousle.mp3");
+  BoneTrouselSound.setVolume(0.2);
 
   //GRAVES
   ripBassImage = loadImage("rip/ripBass.png");
@@ -126,7 +135,7 @@ function preload() {
 
   //Anxiety Shay
   anxietyShayImage = loadImage("shay/anxietyShay.png");
-  anxiety1Image = loadImage("decor/anxiety2.png");
+  anxiety2Image = loadImage("decor/anxiety2.png");
   anxiety1Image = loadImage("decor/anxiety1.png");
   
   //BG's
@@ -160,6 +169,10 @@ function preload() {
   redGlitchImage = loadImage("redGlitch.png");
   greenGlitchImage = loadImage("greenGlitch.png");
   blueGlitchImage = loadImage("blueGlitch.png");
+  littleHollowImage = loadImage("LittleHollow.png");
+  blueImage = loadImage("blue.png");
+  dirtImage = loadImage("dirt.png");
+  pickAxeImage = loadImage("pickAxe.png");
 }
 
 function setup() {
@@ -190,36 +203,6 @@ function setup() {
   player.vel.y=0;
   player.visible = false;
 
-  coolShay = new Sprite(width/2,height/2,50,50);
-  //coolShay.addImage(MCfrontImage);
-  coolShay.collider = "k";
-  coolShay.visible = false;
-
-  oboeShay = new Sprite(width/2,height/2,50,50);
-  //oboeShay.addImage(MCfrontImage);
-  oboeShay.collider = "k";
-  oboeShay.visible = false;
-
-  sadShay = new Sprite(width/2,height/2,50,50);
-  //sadShay.addImage(MCfrontImage);
-  sadShay.collider = "k";
-  sadShay.visible = false;
-
-  rudeShay = new Sprite(width/2,height/2,50,50);
-  //rudeShay.addImage(MCfrontImage);
-  rudeShay.collider = "k";
-  rudeShay.visible = false;
-
-  bumShay = new Sprite(width/2,height/2,50,50);
-  //bumShay.addImage(MCfrontImage);
-  bumShay.collider = "k";
-  bumShay.visible = false;
-
-  philosophicalShay = new Sprite(width/2,height/2,50,50);
-  //philosophicalShay.addImage(MCfrontImage);
-  philosophicalShay.collider = "k";
-  philosophicalShay.visible = false;
-
   //ANIMATIONS
   player.addAnimation("right",MCrightwalk);
   player.animations.right.frameDelay = 8;
@@ -242,9 +225,9 @@ function setup() {
     frame.resize(128, 128);
   }
   
-  electric = new Sprite(200,300,50,50);
+  electric = new Sprite(width/2,height/2,50,50);
   electric.collider = "s";
-  electric.color = "orange";
+  electric.addImage(electricGuitarImage);
   electric.visible = false;
 
   bass = new Sprite(200,300,50,50);
@@ -265,6 +248,7 @@ function draw() {
     if (screen==1){
       background(0);
       image(backgrounds[5],0,0,950,650);
+      image(littleHollowImage,0,0,950,375);
       textFont('Bitcount Grid Double');
       textSize(36);
       fill(255);
@@ -310,7 +294,7 @@ function draw() {
       background(0);
       image(background2,0,0,950,650);
       fill(255);
-      text("Credits:\nToby Fox is the creator of all \nmusic, covered by guitarists.\n\n Fallen Down\nReunited\nSpider Dance: LennyChaRz\nBone Trousel + Nyeh Heh Heh!: Johan Sous",width/2,height/2);
+      text("Credits:\nToby Fox is the creator of all \nmusic, covered by guitarists.\n\n Fallen Down: Toby Fox\nSpider Dance: LennyChaRz\nBone Trousel + Nyeh Heh Heh!: Johan Sous\n Finale: TabManEasy\n\nGame Creator: Ayushka Talele",width/2,height/2);
       if (kb.presses("x")) {screen=1}
     }
   }
@@ -443,8 +427,8 @@ function draw() {
       rect(50,600,900,50);
       rect(900,50,50,550);
       imageMode(CENTER);
-      guitar.visible=true;
-      guitar.scale = (550-guitarSize)/640;
+      electric.visible=true;
+      electric.scale = (550-guitarSize)/640;
       rMove();
       imageMode(CORNER);
       if (guitarSize>=422){
@@ -483,7 +467,7 @@ function draw() {
             text(">:D",width*(1/4),450);
         }
         if (Math.floor(gameTime/60)>=9){
-          screen=101;
+          screen=102;
         }
       }
     }
@@ -522,6 +506,9 @@ function draw() {
       if (gameTime/60>3){
         text("And what's up with these glitches?",400,300);
       }
+      if (gameTime/60>6){
+        text("...Oh. My guitar broke.",400,350);
+      }
       
       if (player.x>400&&player.x<550&&player.y<100){}
       else {
@@ -545,6 +532,9 @@ function draw() {
       rect(550,600,400,50);
       rect(900,50,50,600);
 
+      imageMode(CENTER);
+      image(dirtImage,width/2,height/2+50,512,256);
+      imageMode(CORNER);
       image(ripBusterImage,width/2-100,height/2-50,64,128);
       image(ripBirbImage,width/2-25,height/2-50,64,128);
       image(ripGraveMakerImage,50,50,64,128);
@@ -606,12 +596,6 @@ function draw() {
         25,25,50,50
         );
       }
-        if (player.collides(wall)){
-          player.vel.x=0;
-          player.vel.y=0;
-          player.x=oldX;
-          player.y=oldY;
-        }
       
         wall.visible=true;
       if (player.y>height-10&&player.x<550&&player.x>400){
@@ -647,7 +631,7 @@ function draw() {
     }
     if (screen==10){
       rect(0,0,400,50);
-      rect(550,0,400,50);
+      rect(550-key1,0,400+key1,50);
       rect(0,50,50,200);
       rect(0,400,50,650);
       rect(50,600,900,50);
@@ -679,7 +663,7 @@ function draw() {
         player.x=width-10;
         screen=11;
       }
-      if (player.y<10&&player.x>400&&player.x<550){
+      if (player.y<10&&player.x>400&&player.x<550&&key1==0){
         player.y=height-10;
         screen=12;
       }
@@ -690,6 +674,12 @@ function draw() {
       rect(50,600,900,50);
       rect(900,50,50,200);
       rect(900,400,50,250);
+
+      imageMode(CENTER);
+      image(blueImage,width/2,height/2,512,512);
+      image(pickAxeImage,width/2,height/2,256,256);
+      imageMode(CORNER);
+      
       gameTime++;
       if (flagg1==true){
         if (gameTime%60==0){
@@ -720,6 +710,16 @@ function draw() {
       rect(50,600,350,50);
       rect(550,600,400,50);
       rect(900,50,50,600);
+
+      imageMode(CENTER);
+      image(anxiety1Image,250,300,512,512);
+      image(anxiety2Image,650,300,512,512);
+      imageMode(CORNER);
+      image(anxietyShayImage,50,300,128,128);
+      if (kb.presses("e")){
+        screen=-12;
+      }
+      
       gameTime++;
       if (flagg1==true){
         if (gameTime%60==0){
@@ -799,7 +799,7 @@ function draw() {
         if (player.x>width-10){
           player.x=10;
           screen=9;
-        }
+          }
       }
       if (screen==15){
         image(apothecaryRugImage,-200,-200,1000,1000);
@@ -821,6 +821,7 @@ function draw() {
         }
 
         if (kb.presses("e")){
+          key1=0;
           screen=-15;
         }
 
@@ -896,6 +897,126 @@ function draw() {
           screen=-14;
         }
       }
+
+
+
+  if (screen==-12){
+    if (flag12==true){
+      gameTime=0;
+      flag12=false;
+    }
+    gameTime++;
+    player.visible=false;
+    background(0);
+    image(anxietyShayImage,50,300,128,128);
+    image(MCleftImage,player.x-64,player.y-64,128,128);
+    textAlign(LEFT);
+    textSize(24);
+
+    if(gameTime/60>1){
+      fill("blue");
+      text("...You're white one.",475,50);
+    }
+    if (gameTime/60>3){
+      fill("white");
+      text("So you found me.",50,50);
+    }
+    if(gameTime/60>5){
+      fill("blue");
+      text("Yeah. please stop breaking \n my instruments. I like them.",475,100);
+    }
+    if (gameTime/60>8){
+      fill("white");
+      text("Nope.",50,100);
+    }
+    if(gameTime/60>9){
+      fill("blue");
+      text("...Why???",475,150);
+    }
+    if (gameTime/60>10){
+      fill("white");
+      text("The mind is MY domain. \nI get to choose what to do.",50,150);
+    }
+    if(gameTime/60>12){
+      fill("blue");
+      text("So that's why you're \nalso not letting me wake up?",475,200);
+    }
+    if (gameTime/60>14){
+      fill("white");
+      text("...",50,200);
+    }
+    if(gameTime/60>15){
+      fill("blue");
+      text("I've learned a few things\n about me. I didn't like my pet \nBirb,loved buster, and play \noverly complex pieces to try \nto impress people.",475,300);
+    }
+    if(gameTime/60>19){//
+      fill("blue");
+      text("This place is my mind, and\nI compartmentalize a lot. And up\nuntil recently, I had\nmy anxiety locked up.",475,450);
+    }
+    if(gameTime/60>23){
+      fill("blue");
+      text("Thanks to you, I also know I'm \nnot dead yet. In a coma from doing \none of the things I love most.",475,550);
+    }
+    if(gameTime/60>27){
+      background(0);
+      image(anxietyShayImage,50,300,128,128);
+      image(MCleftImage,player.x-64,player.y-64,128,128);
+      fill("blue");
+      text("I didn't regret it, and I know\n you don't. So what's stopping\n you from waking up.",475,50);
+    }
+    if (gameTime/60>30){
+      fill("white");
+      text("What if doing one thing we\n loved destroys our ability \nto do the other?",50,50);
+    }
+    if(gameTime/60>32){
+      fill("white");
+      text("What if we can't PLAY anymore",50,100);
+    }
+  if(gameTime/60>34){
+    fill("blue");//
+    text("We don't get to choose what we \ncan do. We can only hope things\n get better. And when that \nbecomes too much, find a new path.\n We can always try. Always hope,\n but you don't know what's going to \nhappen if you don't try.",475,200);
+  }
+    if(gameTime/60>39){
+      fill("white");
+      text("...I'm still scared.",50,150);
+    }
+    if(gameTime/60>41){
+      fill("blue");
+      text("Play a song with me.",475,350);
+    }
+    if(gameTime/60>43){
+      fill("white");
+      text("no.",50,200);
+    }
+    if(gameTime/60>44){
+      fill("blue");
+      text("yes.",475,400);
+    }
+    if(gameTime/60>45){
+      fill("white");
+      text("no.",50,250);
+    }
+    if(gameTime/60>46){
+      fill("blue");
+      text("yes.",475,450);
+    }
+    if(gameTime/60>47){
+      fill("white");
+      text("NO. The mind is supposed \nto be MY domain. MY world.\n MY rules.",50,450);
+    }
+    if(gameTime/60>49){
+      fill("blue");
+      text("Well, I'm here now. So Im \ngoing to play whether you are \nor aren't joining.",475,500);
+    }
+    if(gameTime/60>51){
+      fill("white");
+      text("Suit yourself.",50,500);
+    }
+    if(gameTime/60>55){
+      screen=101;
+    }
+}
+  
   if (screen==-13){
     if (flag13_1==true){
       gameTime=0;
@@ -982,7 +1103,7 @@ function draw() {
     }
     if (gameTime/60>3){
       fill("blue");
-      text("...thanks?",600,50);
+      text("...thanks?",600,100);
     }
     if (gameTime/60>4){
       fill("red");
@@ -990,7 +1111,7 @@ function draw() {
     }
     if (gameTime/60>6){
       fill("blue");
-      text("...what are the rugs so big??",600,200);
+      text("...what are the \nrugs so big??",600,200);
   }
     if (gameTime/60>8){
       fill("orange");
@@ -1010,7 +1131,7 @@ function draw() {
     }
     if (gameTime/60>16){
         fill("red");
-        text("You know I'm red and he's orange...",50,400);
+        text("You know I'm red \nand he's orange...",50,400);
     }
     if (gameTime/60>18){
         fill("orange");
@@ -1041,19 +1162,24 @@ function draw() {
     text("..Alright.",700,100);
     fill("white");
   }
-    if (gameTime/60>5){
+    if (gameTime/60>6){
+      textAlign(LEFT);
+      fill("grey");
+      text("If you want my advice,\n always keep HOPE.\n I know a guy who didn't,\n and he's not in a very good\nplace right now.",400,100);
+    }
+    if (gameTime/60>10){
       screen=14;
     }
   }
   
-  if (screen==-17){
-    if (flag17==true){
+  if (screen==-15){
+    if (flag15==true){
       gameTime=0;
       player.visible=false;
       background(0)
       image(apothecaryShayImage,500,200,128,128);
       image(MCleftImage,player.x,player.y,128,128);
-      flag17=false;
+      flag15=false;
     }
     gameTime++;
     if (gameTime/60>1){
@@ -1061,10 +1187,49 @@ function draw() {
       fill("blue");
       text("...You're white one?",600,100);
     }
-    if (gameTime/60>3){
+    if (gameTime/60>4){
       textAlign(LEFT);
-      fill("light purple");
-      text("No, I'm purple",600,100);
+      fill("purple");
+      text("No, I'm purple. Light purple.\n I even have dark purple accents.",100,50);
+    }
+    if (gameTime/60>7){
+      textAlign(LEFT);
+      fill("blue");
+      text("...",600,200);
+    }
+    if (gameTime/60>10){
+      textAlign(LEFT);
+      fill("purple");
+      text("Fine. Take this old key.\n it's got a picture of \n me, COOLSHAY, and RUDESHAY\n hanging out at the campfire.\n I don't need the key anymore.",100,150);
+    }
+    if (gameTime/60>15){
+      textAlign(LEFT);
+      fill("blue");
+      text("What's the key for?",600,250);
+    }
+    if (gameTime/60>17){
+      textAlign(LEFT);
+      fill("purple");
+      text("It's the key to ANXIETYSHAY,\n the door to the left then top.\n He used to bother us all.\n Break us down. \n But he let up on us.",100,300);
+    }
+    if (gameTime/60>23){
+      textAlign(LEFT);
+      fill("blue");
+      text("...Why?",600,350);
+    }
+    if (gameTime/60>24){
+      textAlign(LEFT);
+      fill("purple");
+      text(".....Because he's got a new target.\n Take the key, you need it \nmore than me anyways.\n",100,450);
+    }
+    if (gameTime/60>27){
+      textAlign(LEFT);
+      fill("purple");
+      text("Oh, and if you were wondering,\n He's the white one.",100,550);
+      fill("white");
+    }
+    if (gameTime/60>30){
+      screen=15;
     }
   }
 
@@ -1094,17 +1259,593 @@ function draw() {
     }
     if (gameTime/60>9){
       fill("blue");
-      text("Nevermind... Why do you\n have the same color as me?",600,200);
+      text("Nevermind... Why do you\n have the same color\n as me?",600,225);
     }
     if (gameTime/60>11){
       fill("blue");
-      text("I dunno. I'm BumSHAY. Are you a bum?",100,250);
+      text("I dunno. I'm BumSHAY.\n Are you a bum?",150,250);
       fill("white");
     }
-    if(gameTime/60>12){
+    if(gameTime/60>14){
       screen=16;
     }
   }
+
+  if (screen==102){
+    background(0);
+    player.visible=false;
+    electric.visible=false;
+    if (flag102==true){
+      flag102=false;
+      fallenDownSound.stop();
+      gameTime =0;
+      setTimeout(() => {
+        BoneTrouselSound.play();
+      }, 2000);
+      camera.zoom = 16;
+      BoneTrousle = new Tiles(
+        [ '......',
+          '.=....',
+          '......',
+          '..=...',
+          '......',
+          '...=..',
+          '......',
+          '..=...',
+          '......',
+          '.=....',
+          '......',
+          '..=...',
+          '......',
+          '...=..',
+          '......',
+          '..=...',
+          '......',
+          '.=....',
+          '......',
+          '..=...',
+          '......',
+          '...=..',
+          '......',
+          '..=...',
+          '......',
+          '.=....',
+          '......',
+          '..=...',
+          '......',
+          '...=..',
+          '......',
+          '..=...',
+          '......',
+         '......',
+            '......',
+            '...=..',
+            '......',
+            '....=.',
+            '...=..',
+            '..=...',
+            '......',
+            '...=..',
+            '......',
+            '....=.',
+            '...=..',
+            '..=...',
+            '......',
+            '..=...',
+            '.=....',
+            '..=...',
+            '......',
+            '.=....',
+            '......',
+            '..=...',
+            '...=..',
+            '....=.',
+            '......',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '..=...', 
+            '.=....',
+            '......',
+            '......',
+            '......',
+            '.=....',
+            '..=...',
+            '.=....',
+            '......',
+            '.=....',
+            '..=...',
+            '...=..',
+            '......',
+            '....=.',
+            '......',
+            '...=..',
+            '......',
+            '...=..',
+            '..=...',
+            '.=....',
+            '......',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '....=.',
+            '......',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '..=...',
+            '.=....',
+            '..=...',
+            '.=....',
+            '..=...',
+            '...=..',
+            '....=.',
+            '.....=',
+            '....=.',
+            '......',
+            '...=..',
+            '......',
+            '..=...',
+            '......',
+            '..=...',
+            '.=....',
+            '=.....',
+            '......',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '....=.',
+            '......',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '..=...',
+            '.=....',
+            '......',
+            '......',
+            '......',
+            '.=....',
+            '..=...',
+            '.=....',
+            '......',
+            '.=....',
+            '..=...',
+            '...=..',
+            '......',
+            '....=.',
+            '......',
+            '...=..',
+            '......',
+            '...=..',
+            '..=...',
+            '.=....',
+            '......',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '....=.',
+            '......',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '..=...',
+            '.=....',
+            '......',
+            '......',
+            '......',
+            '..=...',
+            '......',
+            '.=....',
+            '=.....',
+            '.=....',
+            '......',
+            '..=...',
+            '...=..',
+            '....=.',
+            '.....=',
+            //'......',
+            '..=...',
+            '.=....',
+            '=.....',
+            //'......',
+            '.=....',
+            '..=...',
+            '...=..',
+            '....=.',
+            '......',
+            '.....=',
+            '....=.',
+            '...=..',
+            '......',
+            '....=.',
+            '......',
+            '...=..',
+            '..=...',
+            '.=....',
+            '=.....',
+            '......',
+            '......',
+            '......',
+            '..=...',
+            '......',
+            '.=....',
+            '=.....',
+            '.=....',
+            '......',
+            '..=...',
+            '...=..',
+            '....=.',
+            '.....=',
+            //'......',
+            '..=...',
+            '.=....',
+            '=.....',
+            //'......',
+            '.=....',
+            '..=...',
+            '...=..',
+            '....=.',
+            '......',
+            '.....=',
+            '......',
+            '...=..',
+            '......',
+            '....=.',
+            '......',
+            '...=..',
+            '..=...',
+            '.=....',
+            '=.....',
+            '......',
+            '......',
+            '......',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '....=.',
+            '......',
+            '..=...',
+            '...=..',
+            '....=.',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '..=...',
+            '......',
+            '..=...',
+            '...=..',
+            '....=.',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '....=.',
+            '......',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '.=....',
+            '=.....',
+            '......',
+            '......',
+            '......',
+            '...=..',
+            '......',
+            '....=.',
+            '...=..',
+            '..=...',
+            '......',
+            '.=....',
+            '..=...',
+            '...=..',
+            '....=.',
+            '......',
+            '...=..',
+            '..=...',
+            '.=....',
+            '......',
+            '..=...',
+            '...=..',
+            '....=.',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '..=...',
+            '......',
+            '....=.',
+            '......',
+            '.....=',
+            '....=.',
+            '...=..',
+            '..=...',
+            '......',
+            '.=....',
+            '......',
+            '..=...',
+            '......',
+            '...=..',
+            '......',
+            '..=...',
+            '......',
+            '.=....',
+            '......',
+            '..=...',
+            '......',
+            '...=..',
+            '......',
+            '..=...',
+            '......',
+            '.=....',
+            '......',
+            '..=...',
+            '......',
+            '...=..',
+            '......',
+            '..=...',
+            '......',
+            '.=....',
+            '......',
+            '..=...',
+            '......',
+            '...=..',
+            '......',
+            '..=...',
+            '......',
+            '......',
+            '......',
+            '..=...',
+            '.=....',
+            '..=...',
+            '...=..',
+            '....=.',
+            '.....=',
+            '....=.',
+            '......',
+            '....=.',
+            '......',
+            '...=..',
+            '......',
+            '...=..',
+            '..=...',
+            '.=....',
+            '......',
+            '..=...',
+            '......',
+            '...=..',
+            '..=...',
+            '.=....',
+            '......',
+            '..=...',
+            '......',
+            '...=..',
+            '..=...',
+            '.=....',
+            '=.....',
+            '......',
+            '......',
+            '......',
+            '...=..',
+            '......',
+            '....=.',
+            '...=..',
+            '..=...',
+            '...=..',
+            '....=.',
+            '......',
+            '.....=',
+            '......',
+            '....=.',
+            '......',
+            '...=..',
+            '..=...',
+            '.=....',
+            '......',
+            '..=...',
+            '......',
+            '...=..',
+            '..=...',
+            '.=....',
+            '......',
+            '..=...',
+            '......',
+            '...=..',
+            '..=...',
+            '.=....',
+            '=.....',
+            '......',
+            '......',
+            '......',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '....=.',
+            '......',
+            '..=...',
+            '...=..',
+            '....=.',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '..=...',
+            '......',
+            '..=...',
+            '...=..',
+            '....=.',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '....=.',
+            '......',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '.=....',
+            '=.....',
+            '......',
+            '......',
+            '......',
+            '...=..',
+            '......',
+            '....=.',
+            '...=..',
+            '..=...',
+            '......',
+            '.=....',
+            '..=...',
+            '...=..',
+            '....=.',
+            '......',
+            '...=..',
+            '..=...',
+            '.=....',
+            '......',
+            '..=...',
+            '...=..',
+            '....=.',
+            '.....=',
+            '......',
+            '....=.',
+            '...=..',
+            '..=...',
+            '......',
+            '....=.',
+            '......',
+            '.....=',
+            '....=.',
+            '...=..',
+            '..=...',
+            '......',
+            '.=....',
+            '......',
+            '..=...',
+            '......',
+            '...=..',
+            '......',
+            '..=...',
+            '......',
+            '.=....',
+            '......',
+            '..=...',
+            '......',
+            '...=..',
+            '......',
+            '..=...',
+            '......',
+            '.=....',
+            '......',
+            '..=...',
+            '......',
+            '...=..',
+            '......',
+            '..=...',
+            '......',
+            '.=....',
+            '......',
+            '..=...',
+            '......',
+            '...=..',
+            '......',
+            '..=...',
+            ],450, -2070,
+            keys.w + 1.25, keys.h
+          );
+
+          for (let sprite of allSprites) {
+            if (sprite.tile == '=') {
+              sprite.shape = 'circle';
+              sprite.vel.y = 0.41667;
+              let green = Math.floor(Math.random()*255);
+              sprite.color = color(0,255,green);
+            }
+            keys.cull(5000, 0, 100, 100);
+          }
+        }
+      fill(250);
+      rect(60,0,10,650);
+      rect(160,0,10,650);
+      rect(260,0,10,650);
+      rect(360,0,10,650);
+      rect(460,0,10,650);
+      rect(560,0,10,650);
+      fill("yellow");
+      rect(0,height-100,1000,100);
+
+      gameTime++;
+
+      fill("white");
+      textSize(48);
+      for (let sprite of allSprites) {
+        if (sprite.y>330&&sprite.y<360&&sprite.tile == '=') {
+          if (sprite.y>330&&sprite.x>449&&sprite.x<451){
+            if (kb.pressing("e")){
+              sprite.remove();
+              score3++;
+              combo3++;
+            }
+          }
+          if (kb.presses("r")){
+            if (sprite.y>330&&sprite.x>455&&sprite.x<457){
+              sprite.remove();
+              score3++;
+              combo3++;
+            }
+          }
+          if (kb.presses("t")){
+            if (sprite.y>330&&sprite.x>461&&sprite.x<463){
+              sprite.remove();
+              score3++;
+              combo3++;
+            }
+          }
+          if (kb.presses("y")){
+            if (sprite.y>330&&sprite.x>468&&sprite.x<470){
+              sprite.remove();
+              score3++;
+              combo3++;
+            }
+          }
+          if (kb.presses("u")){
+            if (sprite.y>330&&sprite.x>474&&sprite.x<476){
+              sprite.remove();
+              score3++;
+              combo3++;
+            }
+          }
+          if (kb.presses("i")){
+            if (sprite.y>330&&sprite.x>480&&sprite.x<482){
+              sprite.remove();
+              score3++;
+              combo3++;
+            }
+          }
+        }
+        if (sprite.y>370&&sprite.y<372){combo3=0}
+      }
+      if (combo3>hCombo3){hCombo3=combo3}
+      text("Score: "+score3+"\nCombo: "+combo3+"\nHighest \nCombo: "+ hCombo3,750,200);
+      if (gameTime/60>100){
+        fallenDownSound.Loop;
+        gameTime=0;
+        flagg1=true;
+        screen=7;
+      }
+    }
+  
   if (screen==101){
     background(0);
     player.visible=0;
@@ -1977,8 +2718,8 @@ function draw() {
         if (kb.presses("t")){
           if (sprite.y>330&&sprite.x>461&&sprite.x<463){
             sprite.remove();
-            score++;
-            combo++;
+            score1++;
+            combo1++;
           }
         }
         if (kb.presses("y")){
@@ -2008,8 +2749,10 @@ function draw() {
     if (combo1>hCombo1){hCombo1=combo1}
     text("Score: "+score1+"\nCombo: "+combo1+"\nHighest \nCombo: "+ hCombo1,750,200);
     if (gameTime/60>135){
-      flagg1=true;
-      screen=7;
+      fallenDownSound.Loop;
+      gameTime=0;
+      flagg3=true;
+      screen=-3;
     }
   }
   if (screen==100){
@@ -3193,15 +3936,83 @@ function draw() {
           }
         }
       }
-      if (sprite.y>370&&sprite.y<372){combo=0}
+      if (sprite.y>370&&sprite.y<372){combo2=0}
     }
     console.log(gameTime);
     if (combo2>hCombo2){hCombo2=combo2}
     text("Score: "+score2+"\nCombo: "+combo2+"\nHighest \nCombo: "+hCombo2,650,200);
 
     if (gameTime/60>154){
+      fallenDownSound.Loop;
+      gameTime=0;
       flagg2=true
       screen=-13.1;
     }
   }
+
+  if (screen==-3){
+    if (flag_1==true){
+      gameTime=0;
+      fallenDownSound.play();
+      flag_1=false;
+      textSize(48);
+      textAlign(CENTER);
+      print(gameTime);
+    }
+    gameTime++;
+    if (gameTime/60>1){
+      background(0);
+      fill("white");
+      text("you know, I head you play \nyour first two songs.",width/2,height/2);
+    }
+    if (gameTime/60>3){
+      background(0);
+      fill("white");
+      text("The second one kind of sucked.",width/2,height/2);
+    }
+    if (gameTime/60>5){
+      background(0);
+      fill("blue");
+      text("hey-",width/2,height/2);
+    }
+    if (gameTime/60>6){
+      background(0);
+      fill("white");
+      text("But you got better this time. chose a more\n simple song. played it better.",width/2,height/2);
+    }
+    if (gameTime/60>9){
+      background(0);
+      fill("white");
+      text("We can still play.",width/2,height/2);
+    }
+    if (gameTime/60>11){
+      background(0);
+      fill("blue");
+      text("does this mean you're \nready to wake up now?",width/2,height/2);
+    }
+    if (gameTime/60>13){
+      background(0);
+      fill("white");
+      text("No. Far from ready.",width/2,height/2);
+    }
+    if (gameTime/60>15){
+      background(0);
+      fill("white");
+      text("But I'm willing to try.",width/2,height/2);
+    }
+    if (gameTime/60>20){
+      background(255);
+      fill("black")
+      text("Song1: Bonetrousle. \nHighest Combo: "+hCombo3+" \nScore: "+score3+"\n Song2: Spider Dance. \nHighest Combo: "+hCombo1+" \nScore: "+score1+"\n Song3: Finale. \nHighest Combo:"+hCombo2+"\n Score: "+score2,width/2,50);
+    }
+    
+  }
+  if (screen==-4){
+    if (flag_2==true){
+      gameTime=0;
+      flag_2=false;
+    }
+    gameTime++;
+  }
+  
 }
