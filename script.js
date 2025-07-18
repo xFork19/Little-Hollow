@@ -593,14 +593,14 @@ function draw() {
           '....x.........x.x.x',
           'xxxxx..x...xx.xxx.x',
           '.......x...x......x',
-          'xxxxxxxx...xxxxxxxx',
+          'xxxxxxxx...xxxxxxxx'
         ],
         25,25,50,50
         );
       }
-      walls.visible=true;
+      wall.visible=true;
       
-      if (player.colliding(walls)){
+      if (player.colliding(wall)){
           player.x=oldX;
           player.y=oldY;
       }
