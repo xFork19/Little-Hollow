@@ -598,7 +598,7 @@ function draw() {
       }
       wall.visible=true;
     for (let wallSprite of wall) {
-      if (wallSprite && player.overlapping(wall)){
+      if (player.overlapping(wallSprite)){
         player.x=oldX;
         player.y=oldY;
       }
