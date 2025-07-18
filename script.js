@@ -596,13 +596,13 @@ function draw() {
         25,25,50,50
         );
       }
-
+      wall.visible=true;
+      
       if (wall && player.collides(wall)){
         player.x=oldX;
         player.y=oldY;
       }
       
-        wall.visible=true;
       if (player.y>height-10&&player.x<550&&player.x>400){
         player.y=10;
         wall.visible=false;
