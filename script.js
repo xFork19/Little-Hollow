@@ -7,19 +7,24 @@ let lastPressedKey;
 let guitarSize=0;
 let gameTime=0;
 
-let combo=0;
-let score=0;
-let multiplier=0;
-let hCombo=0;
+let combo2=0;
+let score2=0;
+let hCombo2=0;
+
+let combo1=0;
+let score1=0;
+let hCombo1=0;
+
+
 let oldX=0;
 let oldY=0;
 
 
 let dissapear5 =0;
 let dissapear6 =0;
-let flagg1=true;
-let flagg2=true;
-let flagg3=true;
+let flagg1=false;
+let flagg2=false;
+let flagg3=false;
 let flag99=true;
 let flag100=true;
 let flag101=true;
@@ -31,6 +36,13 @@ let flag6_1 = false;
 let flag7 = true;
 let flag9= true;
 let flag13_1 = true;
+let flag13_2 = true;
+let flag14 = true;
+let flag15 = true;
+let flag16 = true;
+let flag17 = true;
+
+
 let screen1Options = ["PLAY","KEYBINDS","CREDITS"];
 let gameTimer = 0;
 let screen2Talk = [
@@ -111,6 +123,11 @@ function preload() {
   coolBedImage = loadImage("decor/coolBed.png");
   philosophicalBedImage = loadImage("decor/philosophicalBed.png");
   apothecaryBedImage =  loadImage("decor/apothecaryBed.png");
+
+  //Anxiety Shay
+  anxietyShayImage = loadImage("shay/anxietyShay.png");
+  anxiety1Image = loadImage("decor/anxiety2.png");
+  anxiety1Image = loadImage("decor/anxiety1.png");
   
   //BG's
   background1 = loadImage("background/background1.jpeg");
@@ -517,7 +534,6 @@ function draw() {
       }
     }
     if (screen==8){
-      flagg1=false;
       imageMode(CORNER);
       image(background3,0,0,950,650);
       fill(240);
@@ -535,6 +551,7 @@ function draw() {
       textSize(24);
       fill("blue");
       text("...Were these my pets?\n I remember...\n I think I was happy when\n Birb died",width/2+150,height/2+150);
+      fill("white");
       
       if(player.x>400&&player.x<550||player.x<100&&player.y>250&&player.y<400){}
       else{
@@ -633,6 +650,20 @@ function draw() {
       rect(50,600,900,50);
       rect(900,50,50,200);
       rect(900,400,50,400);
+      gameTime++;
+      if (flagg1==true){
+        if (gameTime%60==0){
+          image(redGlitchImage,300+Math.random()*50, 200+Math.random()*50, 200+Math.random()*50, Math.random()*50);
+          image(blueGlitchImage,600+Math.random()*50 ,100+Math.random()*50 ,300+Math.random()*50, 120+Math.random()*50);
+            image(greenGlitchImage,400+Math.random()*50, 350+Math.random()*50, 300+Math.random()*50, 50+Math.random()*50);
+          if (flagg2==true){
+            image(redGlitchImage,100+Math.random()*75, 100+Math.random()*75, 400+Math.random()*80, Math.random()*100);
+            image(blueGlitchImage,100+Math.random()*50 ,200+Math.random()*50 ,500+Math.random()*50, 10+Math.random()*50);
+              image(greenGlitchImage,600+Math.random()*50, 450+Math.random()*100, 500+Math.random()*50, 100+Math.random()*50);
+            
+          }
+        }
+      }
 
       if (player.y>200&&player.y<350||player.x>400&&player.x<550){}
       else{rMove()}
@@ -656,6 +687,20 @@ function draw() {
       rect(50,600,900,50);
       rect(900,50,50,200);
       rect(900,400,50,250);
+      gameTime++;
+      if (flagg1==true){
+        if (gameTime%60==0){
+          image(redGlitchImage,300+Math.random()*50, 400+Math.random()*50, 200+Math.random()*50, 100+Math.random()*50);
+          image(blueGlitchImage,600+Math.random()*50 ,100+Math.random()*50 ,300+Math.random()*50, 100+Math.random()*50);
+            image(greenGlitchImage,400+Math.random()*50, 300+Math.random()*50, 300+Math.random()*50, 50+Math.random()*50);
+          if (flagg2==true){
+            image(redGlitchImage,100+Math.random()*75, 100+Math.random()*75, 400+Math.random()*80, Math.random()*100);
+            image(blueGlitchImage,100+Math.random()*50 ,200+Math.random()*50 ,500+Math.random()*50, 10+Math.random()*50);
+              image(greenGlitchImage,600+Math.random()*50, 450+Math.random()*100, 500+Math.random()*50, 100+Math.random()*50);
+
+          }
+        }
+      }
       
       if (player.y>200&&player.y<400){}
       else{rMove()}
@@ -672,6 +717,20 @@ function draw() {
       rect(50,600,350,50);
       rect(550,600,400,50);
       rect(900,50,50,600);
+      gameTime++;
+      if (flagg1==true){
+        if (gameTime%60==0){
+          image(redGlitchImage,300+Math.random()*50, 400+Math.random()*50, 200+Math.random()*50, 100+Math.random()*50);
+          image(blueGlitchImage,600+Math.random()*50 ,100+Math.random()*50 ,300+Math.random()*50, 100+Math.random()*50);
+            image(greenGlitchImage,400+Math.random()*50, 300+Math.random()*50, 300+Math.random()*50, 50+Math.random()*50);
+          if (flagg2==true){
+            image(redGlitchImage,100+Math.random()*75, 100+Math.random()*75, 400+Math.random()*80, Math.random()*100);
+            image(blueGlitchImage,100+Math.random()*50 ,200+Math.random()*50 ,500+Math.random()*50, 10+Math.random()*50);
+              image(greenGlitchImage,600+Math.random()*50, 450+Math.random()*100, 500+Math.random()*50, 100+Math.random()*50);
+
+          }
+        }
+      }
 
       if (player.y>200&&player.y<400||player.x>400&&player.x<550){}
       else{rMove()}
@@ -690,7 +749,20 @@ function draw() {
       image(rudeBedImage,700,50,200,200);
       image(coolShayImage,width/2-80,height/2-50,128,128);
       image(rudeShayImage,width/2,height/2-50,128,128);
+      gameTime++;
+      if (flagg1==true){
+        if (gameTime%60==0){
+          image(redGlitchImage,300+Math.random()*50, 400+Math.random()*50, 200+Math.random()*50, 100+Math.random()*50);
+          image(blueGlitchImage,600+Math.random()*50 ,100+Math.random()*50 ,300+Math.random()*50, 100+Math.random()*50);
+            image(greenGlitchImage,400+Math.random()*50, 300+Math.random()*50, 300+Math.random()*50, 50+Math.random()*50);
+          if (flagg2==true){
+            image(redGlitchImage,100+Math.random()*75, 100+Math.random()*75, 400+Math.random()*80, Math.random()*100);
+            image(blueGlitchImage,100+Math.random()*50 ,200+Math.random()*50 ,500+Math.random()*50, 10+Math.random()*50);
+              image(greenGlitchImage,600+Math.random()*50, 450+Math.random()*100, 500+Math.random()*50, 100+Math.random()*50);
 
+          }
+        }
+      }
       
       rect(0,0,950,50);
       rect(0,50,50,600);
@@ -727,12 +799,16 @@ function draw() {
         }
       }
       if (screen==15){
+        image(apothecaryRugImage,-200,-200,1000,1000);
+        image(apothecaryBedImage,100,100,400,400);
+        image(apothecaryShayImage,500,200,128,128);
+        
         rect(0,0,950,50);
         rect(0,50,50,600);
         rect(50,600,900,50);
         rect(900,50,50,300);
         rect(900,400,50,500);
-
+        
         if (player.y>300&&player.y<350){}
         else{rMove()}
 
@@ -743,6 +819,14 @@ function draw() {
 
       }
       if (screen==16){
+        if (flag16==true){
+          gameTime=0;
+          flag16=false;
+        }
+        image(bumRugImage,-200,-200,1000,1000);
+        image(bumBedImage,100,100,400,400);
+        image(bumShayImage,500,200,128,128);
+        
         rect(0,0,950,50);
         rect(0,50,50,600);
         rect(50,600,900,50);
@@ -756,8 +840,65 @@ function draw() {
           player.x=10;
           screen=9;
         }
+        if (flagg1==true){
+          if (gameTime%60==0){
+            image(redGlitchImage,300+Math.random()*50, 400+Math.random()*50, 200+Math.random()*50, 100+Math.random()*50);
+            image(blueGlitchImage,600+Math.random()*50 ,100+Math.random()*50 ,300+Math.random()*50, 100+Math.random()*50);
+              image(greenGlitchImage,400+Math.random()*50, 300+Math.random()*50, 300+Math.random()*50, 50+Math.random()*50);
+            if (flagg2==true){
+              image(redGlitchImage,100+Math.random()*75, 100+Math.random()*75, 400+Math.random()*80, Math.random()*100);
+              image(blueGlitchImage,100+Math.random()*50 ,200+Math.random()*50 ,500+Math.random()*50, 10+Math.random()*50);
+                image(greenGlitchImage,600+Math.random()*50, 450+Math.random()*100, 500+Math.random()*50, 100+Math.random()*50);
+
+            }
+          }
+        }
+        if (kb.presses("e")){
+          if (gameTime/60>1){
+            fill("blue")
+            text("Your pants...",600,50);
+          }
+          if (gameTime/60>3){
+            fill("blue")
+            text("You like my pants?",100,50);
+          }
+          if (gameTime/60>5){
+            fill("blue")
+            text("No...",600,100);
+          }
+          if (gameTime/60>5){
+            fill("blue")
+            text("What's wrong with my pants?...",100,100);
+          }
+          if (gameTime/60>7){
+            fill("blue")
+            text("Nevermind... Why do you\n have the same color as me?",600,150);
+          }
+          if (gameTime/60>9){
+            fill("blue")
+            text("I dunno. Are you a bum?",100,200);
+          }
+        }
       }
       if (screen==14){
+        image(philosophicalRugImage,-200,-200,1000,1000);
+        image(philosophicalBedImage,100,100,400,400);
+        image(philosophicalShayImage,500,200,128,128);
+        gameTime++;
+        if (flagg1==true){
+          if (gameTime%60==0){
+            image(redGlitchImage,300+Math.random()*50, 400+Math.random()*50, 200+Math.random()*50, 100+Math.random()*50);
+            image(blueGlitchImage,600+Math.random()*50 ,100+Math.random()*50 ,300+Math.random()*50, 100+Math.random()*50);
+              image(greenGlitchImage,400+Math.random()*50, 300+Math.random()*50, 300+Math.random()*50, 50+Math.random()*50);
+            if (flagg2==true){
+              image(redGlitchImage,100+Math.random()*75, 100+Math.random()*75, 400+Math.random()*80, Math.random()*100);
+              image(blueGlitchImage,100+Math.random()*50 ,200+Math.random()*50 ,500+Math.random()*50, 10+Math.random()*50);
+                image(greenGlitchImage,600+Math.random()*50, 450+Math.random()*100, 500+Math.random()*50, 100+Math.random()*50);
+
+            }
+          }
+        }
+        
         rect(0,0,950,50);
         rect(0,50,50,600);
         rect(50,600,900,50);
@@ -769,7 +910,11 @@ function draw() {
         if (player.x>width-10){
           player.x=10;
           screen=9;
-        }
+
+        if (kb.presses("e")){
+            screen=-14;
+          }
+        }   
       }
   if (screen==-13){
     if (flag13_1==true){
@@ -784,7 +929,6 @@ function draw() {
     image(MCbackImage,player.x-64,player.y-64,128,128);
     textAlign(LEFT);
     textSize(24);
-    console.log("GT:"+gameTime);
 
     if (gameTime/60>1){
       fill("red");
@@ -834,7 +978,90 @@ function draw() {
       screen=100;
     }
   }
-  
+  if (screen==-13.1){
+    if (flag13_2==true){
+      gameTime=0;
+      flag13_2=false;
+    }
+    background(0);
+    image(coolShayImage,width/2-80,height/2-50,128,128);
+    image(rudeShayImage,width/2,height/2-50,128,128);
+    image(MCbackImage,player.x-64,player.y-64,128,128);
+    textAlign(LEFT);
+    textSize(24);
+    gameTime++;
+    if (gameTime/60>1){
+      fill("red");
+      text("You kinda suck",50,50);
+    }
+    if (gameTime/60>2){
+      fill("blue");
+      text("ouch",600,50);
+      fill("orange");
+      text("You did better than\n I thought, though.",50,100);
+    }
+    if (gameTime/60>3){
+      fill("blue");
+      text("...thanks?",600,50);
+    }
+    if (gameTime/60>4){
+      fill("red");
+      text("Anyways, What did you\n want to ask us?",50,150);
+    }
+    if (gameTime/60>6){
+      fill("blue");
+      text("...what are the rugs so big??",600,200);
+  }
+    if (gameTime/60>8){
+      fill("orange");
+      text("Cause Rugs are the best.",50,250);
+  }
+    if (gameTime/60>10){
+      fill("blue");
+      text("..But why rugs??",600,30);
+  }
+    if (gameTime/60>12){
+        fill("red");
+        text("cause...",50,300);
+    }
+    if (gameTime/60>14){
+        fill("orange");
+        text("ANYWAYS, we do have advice.",50,350);
+    }
+    if (gameTime/60>16){
+        fill("red");
+        text("You know I'm red and he's orange...",50,400);
+    }
+    if (gameTime/60>18){
+        fill("orange");
+        text("But beware white.",50,450);
+    }
+    if (gameTime/60>20){
+      fill("red");
+      text("Adios!",50,500);
+      fill("white");
+    }
+    if (gameTime/60>21){
+     screen=13;
+  }
+}
+  if (screen==-14){
+    flag14{
+      gameTime=0;
+    }
+    gameTime++;
+  if (gameTime/60>2){
+    fill("grey");
+    text("hey. I'm PHILOSOPHICAL-SHAY.\nNot Emo. Philosophical.",100,100);
+  }
+  if (gameTime/60>4){
+    fill("blue");
+    text("..Alright.",500,100);
+  }
+    if (gameTime/60>5){
+      screen=14;
+    }
+}
   if (screen==101){
     background(0);
     player.visible=0;
@@ -1693,15 +1920,15 @@ function draw() {
         if (sprite.y>330&&sprite.x>449&&sprite.x<451){
           if (kb.pressing("e")){
             sprite.remove();
-            score++;
-            combo++;
+            score1++;
+            combo1++;
           }
         }
         if (kb.presses("r")){
           if (sprite.y>330&&sprite.x>455&&sprite.x<457){
             sprite.remove();
-            score++;
-            combo++;
+            score1++;
+            combo1++;
           }
         }
         if (kb.presses("t")){
@@ -1714,31 +1941,31 @@ function draw() {
         if (kb.presses("y")){
           if (sprite.y>330&&sprite.x>468&&sprite.x<470){
             sprite.remove();
-            score++;
-            combo++;
+            score1++;
+            combo1++;
           }
         }
         if (kb.presses("u")){
           if (sprite.y>330&&sprite.x>474&&sprite.x<476){
             sprite.remove();
-            score++;
-            combo++;
+            score1++;
+            combo1++;
           }
         }
         if (kb.presses("i")){
           if (sprite.y>330&&sprite.x>480&&sprite.x<482){
             sprite.remove();
-            score++;
-            combo++;
+            score1++;
+            combo1++;
           }
         }
       }
-      if (sprite.y>370&&sprite.y<372){combo=0}
+      if (sprite.y>370&&sprite.y<372){combo1=0}
     }
-    if (combo>hCombo){hCombo=combo}
-    text("Score: "+score+"\nCombo: "+combo+"\nHighest \nCombo: "+hCombo,750,200);
-
+    if (combo1>hCombo1){hCombo1=combo1}
+    text("Score: "+score1+"\nCombo: "+combo1+"\nHighest \nCombo: "+ hCombo1,750,200);
     if (gameTime/60>135){
+      flagg1=true;
       screen=7;
     }
   }
@@ -2850,7 +3077,7 @@ function draw() {
           '.....='
         ],
         450, -5160,
-        keys.w + 1, keys.h
+        keys.w + 1.25, keys.h
       );
 
       for (let sprite of allSprites) {
@@ -2867,9 +3094,9 @@ function draw() {
     rect(60,0,10,650);
     rect(160,0,10,650);
     rect(260,0,10,650);
-    rect(340,0,10,650);
-    rect(435,0,10,650);
-    rect(530,0,10,650);
+    rect(360,0,10,650);
+    rect(460,0,10,650);
+    rect(560,0,10,650);
     fill("yellow");
     rect(0,height-100,1000,100);
 
@@ -2883,52 +3110,54 @@ function draw() {
         if (sprite.y>330&&sprite.x>449&&sprite.x<451){
           if (kb.pressing("e")){
             sprite.remove();
-            score++;
-            combo++;
+            score2++;
+            combo2++;
           }
         }
         if (kb.presses("r")){
           if (sprite.y>330&&sprite.x>455&&sprite.x<457){
             sprite.remove();
-            score++;
-            combo++;
+            score2++;
+            combo2++;
           }
         }
         if (kb.presses("t")){
           if (sprite.y>330&&sprite.x>461&&sprite.x<463){
             sprite.remove();
-            score++;
-            combo++;
+            score2++;
+            combo2++;
           }
         }
         if (kb.presses("y")){
           if (sprite.y>330&&sprite.x>468&&sprite.x<470){
             sprite.remove();
-            score++;
-            combo++;
+            score2++;
+            combo2++;
           }
         }
         if (kb.presses("u")){
           if (sprite.y>330&&sprite.x>474&&sprite.x<476){
             sprite.remove();
-            score++;
-            combo++;
+            score2++;
+            combo2++;
           }
         }
         if (kb.presses("i")){
           if (sprite.y>330&&sprite.x>480&&sprite.x<482){
             sprite.remove();
-            score++;
-            combo++;
+            score2++;
+            combo2++;
           }
         }
       }
       if (sprite.y>370&&sprite.y<372){combo=0}
     }
-    if (combo>hCombo){hCombo=combo}
-    text("Score: "+score+"\nCombo: "+combo+"\nHighest \nCombo: "+hCombo,550,200);
+    console.log(gameTime);
+    if (combo2>hCombo2){hCombo2=combo2}
+    text("Score: "+score2+"\nCombo: "+combo2+"\nHighest \nCombo: "+hCombo2,650,200);
 
-    if (gameTime/60>157){
+    if (gameTime/60>154){
+      flagg2=true
       screen=-13.1;
     }
   }
