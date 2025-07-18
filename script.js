@@ -595,7 +595,7 @@ function draw() {
         ],
         25,25,50,50
         );
-        if (player.colliding(wall)){
+        if (player.collides(wall)){
           player.x=oldX
           player.y=oldY
         }
