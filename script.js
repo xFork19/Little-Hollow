@@ -820,6 +820,10 @@ function draw() {
           screen=9;
         }
 
+        if (kb.presses("e")){
+          screen=-15;
+        }
+
       }
       if (screen==16){
         image(bumRugImage,-200,-200,1000,1000);
@@ -1028,8 +1032,9 @@ function draw() {
     }
     gameTime++;
   if (gameTime/60>2){
+    textAlign(LEFT);
     fill("grey");
-    text("hey. I'm PHILOSOPHICAL-SHAY.\nNot Emo. Philosophical.",300,100);
+    text("hey. I'm PHILOSOPHICAL-SHAY.\nNot Emo. Philosophical.",200,100);
   }
   if (gameTime/60>4){
     fill("blue");
@@ -1039,6 +1044,29 @@ function draw() {
     if (gameTime/60>5){
       screen=14;
     }
+  }
+  
+  if (screen==-17){
+    if (flag17==true){
+      gameTime=0;
+      player.visible=false;
+      background(0)
+      image(apothecaryShayImage,500,200,128,128);
+      image(MCleftImage,player.x,player.y,128,128);
+      flag17=false;
+    }
+    gameTime++;
+    if (gameTime/60>1){
+      textAlign(LEFT);
+      fill("blue");
+      text("...You're white one?",600,100);
+    }
+    if (gameTime/60>3){
+      textAlign(LEFT);
+      fill("light purple");
+      text("No, I'm purple",600,100);
+    }
+  }
 
     
   if (screen==-16){
@@ -1048,35 +1076,35 @@ function draw() {
     }
     gameTime++;
     if (gameTime/60>1){
+      textAlign(LEFT);
       fill("blue");
-      text("Your pants...",700,50);
+      text("Your pants...",600,100);
     }
     if (gameTime/60>3){
       fill("blue");
-      text("You like my pants?",100,50);
+      text("You like my pants?",100,100);
     }
     if (gameTime/60>5){
       fill("blue");
-      text("No...",700,100);
+      text("No...",600,150);
     }
     if (gameTime/60>7){
       fill("blue");
-      text("What's wrong with my pants?...",100,100);
+      text("What's wrong with my pants?...",100,150);
     }
     if (gameTime/60>9){
       fill("blue");
-      text("Nevermind... Why do you\n have the same color as me?",700,150);
+      text("Nevermind... Why do you\n have the same color as me?",600,200);
     }
     if (gameTime/60>11){
       fill("blue");
-      text("I dunno. Are you a bum?",100,200);
+      text("I dunno. I'm BumSHAY. Are you a bum?",100,250);
       fill("white");
     }
     if(gameTime/60>12){
       screen=16;
     }
   }
-}
   if (screen==101){
     background(0);
     player.visible=0;
