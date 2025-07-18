@@ -598,9 +598,9 @@ function draw() {
         25,25,50,50
         );
       }
-      wall.visible=true;
+      walls.visible=true;
       
-      if (player.colliding(wall)){
+      if (player.colliding(walls)){
           player.x=oldX;
           player.y=oldY;
       }
