@@ -40,7 +40,9 @@ let flag5=false;
 let flag6=false;
 let flag6_1 = false;
 let flag7 = true;
+let flag8_1 = false;
 let flag9= true;
+let flag11 = false;
 let flag12 =true;
 let flag13_1 = true;
 let flag13_2 = true;
@@ -531,6 +533,7 @@ function draw() {
       }
     }
     if (screen==8){
+      textAlign(CENTER);
       imageMode(CORNER);
       image(background3,0,0,950,650);
       fill(240);
@@ -569,6 +572,14 @@ function draw() {
         player.x=width-10;
         screen=10;
       }
+
+      if (kb.pressed("e")&&player.x<100&&player.y<300){
+        flag8_1=true;
+      }
+      if (flag8_1==true){
+        image(ripElectricGuitarImage,width/2+50,height/2-50,64,128);
+      }
+      
     }
     if (screen==9){
       flag14=true;
@@ -598,9 +609,11 @@ function draw() {
         25,25,50,50
         );
       }
+      wall.layer=1;
+      player.layer=100;
       wall.visible=true;
       
-      if (player.colliding(wall)){
+      if (player.overlapping(wall)){
           player.x=oldX;
           player.y=oldY;
       }
@@ -642,6 +655,7 @@ function draw() {
       rect(0,50,50,200);
       rect(0,400,50,650);
       rect(50,600,900,50);
+      
       rect(900,50,50,200);
       rect(900,400,50,400);
       gameTime++;
@@ -674,8 +688,17 @@ function draw() {
         player.y=height-10;
         screen=12;
       }
+
+      if (!(flag11=true||player.y<290)){
+        if (player.x<290){
+          player.x=290;
+        }
+        image(brokenWallImage,50,300,900,50);
+      }
+      
     }
     if (screen==11){
+      flag11=true;
       rect(0,0,950,50);
       rect(0,50,50,600);
       rect(50,600,900,50);
@@ -2754,6 +2777,7 @@ function draw() {
       if (sprite.y>370&&sprite.y<372){combo1=0}
     }
     if (combo1>hCombo1){hCombo1=combo1}
+    textAlign(CENTER);
     text("Score: "+score1+"\nCombo: "+combo1+"\nHighest \nCombo: "+ hCombo1,750,200);
     if (gameTime/60>135){
       fallenDownSound.Loop;
