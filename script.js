@@ -1046,8 +1046,9 @@ function draw() {
   }
 }
   if (screen==-14){
-    flag14{
+    if (flag14==true){
       gameTime=0;
+      flag14=false;
     }
     gameTime++;
   if (gameTime/60>2){
