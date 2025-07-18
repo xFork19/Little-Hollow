@@ -597,11 +597,12 @@ function draw() {
         );
       }
       wall.visible=true;
-      
-      if (wall && player.collides(wall)){
+    for (let wallSprite of wall) {
+      if (wallSprite && player.overlapping(wall)){
         player.x=oldX;
         player.y=oldY;
       }
+    }
       
       if (player.y>height-10&&player.x<550&&player.x>400){
         player.y=10;
