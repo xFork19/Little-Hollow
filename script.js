@@ -176,6 +176,7 @@ function preload() {
   blueImage = loadImage("blue.png");
   dirtImage = loadImage("dirt.png");
   pickAxeImage = loadImage("pickAxe.png");
+  brokenWallImage = loadImage("brokenWall.png");
 }
 
 function setup() {
