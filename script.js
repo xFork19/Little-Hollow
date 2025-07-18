@@ -822,10 +822,6 @@ function draw() {
 
       }
       if (screen==16){
-        if (flag16==true){
-          gameTime=0;
-          flag16=false;
-        }
         image(bumRugImage,-200,-200,1000,1000);
         image(bumBedImage,100,100,400,400);
         image(bumShayImage,500,200,128,128);
@@ -1051,35 +1047,33 @@ function draw() {
       flag16=false;
     }
     gameTime++;
-    if (kb.presses("e")){
-      if (gameTime/60>1){
-        fill("blue")
-        text("Your pants...",700,50);
-      }
-      if (gameTime/60>3){
-        fill("blue")
-        text("You like my pants?",100,50);
-      }
-      if (gameTime/60>5){
-        fill("blue")
-        text("No...",700,100);
-      }
-      if (gameTime/60>5){
-        fill("blue")
-        text("What's wrong with my pants?...",100,100);
-      }
-      if (gameTime/60>7){
-        fill("blue")
-        text("Nevermind... Why do you\n have the same color as me?",700,150);
-      }
-      if (gameTime/60>9){
-        fill("blue")
-        text("I dunno. Are you a bum?",100,200);
-        fill("white")
-      }
-      if(gameTime/60>10){
-        screen=16;
-      }
+    if (gameTime/60>1){
+      fill("blue");
+      text("Your pants...",700,50);
+    }
+    if (gameTime/60>3){
+      fill("blue");
+      text("You like my pants?",100,50);
+    }
+    if (gameTime/60>5){
+      fill("blue");
+      text("No...",700,100);
+    }
+    if (gameTime/60>7){
+      fill("blue");
+      text("What's wrong with my pants?...",100,100);
+    }
+    if (gameTime/60>9){
+      fill("blue");
+      text("Nevermind... Why do you\n have the same color as me?",700,150);
+    }
+    if (gameTime/60>11){
+      fill("blue");
+      text("I dunno. Are you a bum?",100,200);
+      fill("white");
+    }
+    if(gameTime/60>12){
+      screen=16;
     }
   }
 }
