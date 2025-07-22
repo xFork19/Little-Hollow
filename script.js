@@ -956,14 +956,17 @@ function draw() {
       flag12=false;
       
     }
-    gameTime++;
+    
     if (kb.presses("enter")){
       gameTime=0;
       pos12+=1;
     }
 
+    gameTime++;
+
     if (gameTime%60==0){
       console.log(gameTime/60);
+      console.log(pos12);
     }
     
     player.visible=false;
