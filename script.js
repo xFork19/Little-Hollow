@@ -81,7 +81,7 @@ let screenGiveUpTalk = [
 let pos1 = 0;
 let pos2 = 0;
 let pos3 = 0;
-let pos12 == 0;
+let pos12 = 0;
 
 function rMove(){
   if (player.x>=875){player.x=875}
@@ -561,7 +561,7 @@ function draw() {
       text("...Were these my pets?\n I remember...\n I think I was happy when\n Birb died",width/2+150,height/2+150);
       fill("white");
       
-      if(player.x>400&&player.x<550||player.x<100&&player.y>250&&player.y<400){}
+      if(player.x>400&&player.x<550||player.x<100&&player.y>200&&player.y<350){}
       else{
         rMove();
       }
@@ -953,9 +953,14 @@ function draw() {
       flag12=false;
     }
     if (kb.presses("enter")){
-      gametime=0;
+      gameTime=0;
       pos12+=1;
     }
+
+    if (gameTime%60==0){
+      console.log(gameTime);
+    }
+    
     gameTime++;
     player.visible=false;
     background(0);
@@ -1006,7 +1011,7 @@ function draw() {
     }
     if(gameTime/60>23){
       fill("blue");
-      text("Thanks to you, I also know I'm \nnot dead yet. In a coma from\ndoing one of the things I love most.",475,550);
+      text("Thanks to you, I also know I'm \nnot dead yet. In a coma from\ndoing one of the things I love.",475,550);
     }
     if(gameTime/60>3&&pos12==1){
       background(0);
@@ -1891,7 +1896,7 @@ function draw() {
       if (combo3>hCombo3){hCombo3=combo3}
       text("Score: "+score3+"\nCombo: "+combo3+"\nHighest \nCombo: "+ hCombo3,750,200);
       if (gameTime/60>100){
-        fallenDownSound.Loop;
+        fallenDownSound.loop();
         gameTime=0;
         flagg1=true;
         screen=7;
@@ -2802,7 +2807,7 @@ function draw() {
     textAlign(CENTER);
     text("Score: "+score1+"\nCombo: "+combo1+"\nHighest \nCombo: "+ hCombo1,750,200);
     if (gameTime/60>135){
-      fallenDownSound.Loop;
+      fallenDownSound.loop();
       gameTime=0;
       flagg3=true;
       screen=-3;
@@ -3996,7 +4001,7 @@ function draw() {
     text("Score: "+score2+"\nCombo: "+combo2+"\nHighest \nCombo: "+hCombo2,650,200);
 
     if (gameTime/60>154){
-      fallenDownSound.Loop;
+      fallenDownSound.loop();
       gameTime=0;
       flagg2=true
       screen=-13.1;
