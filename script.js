@@ -399,6 +399,9 @@ function draw() {
     }
     //FIRST ROOM
     if (screen==5){
+      if (kb.presses("x")){
+        screen=7;
+      }
       dissapear5-=1
       if (dissapear5<=0){dissapear5=0}
       rectMode(TOP,LEFT);
@@ -951,17 +954,18 @@ function draw() {
     if (flag12==true){
       gameTime=0;
       flag12=false;
+      
     }
+    gameTime++;
     if (kb.presses("enter")){
       gameTime=0;
       pos12+=1;
     }
 
     if (gameTime%60==0){
-      console.log(gameTime);
+      console.log(gameTime/60);
     }
     
-    gameTime++;
     player.visible=false;
     background(0);
     image(anxietyShayImage,50,300,128,128);
@@ -1235,7 +1239,7 @@ function draw() {
       player.visible=false;
       background(0)
       image(apothecaryShayImage,500,200,128,128);
-      image(MCleftImage,player.x,player.y,128,128);
+      image(MCleftImage,player.x-64,player.y-64,128,128);
       flag15=false;
     }
     gameTime++;
@@ -1340,6 +1344,7 @@ function draw() {
         BoneTrouselSound.play();
       }, 2000);
       camera.zoom = 16;
+      
       BoneTrousle = new Tiles(
         [ '......',
           '.=....',
