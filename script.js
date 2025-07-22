@@ -9,6 +9,9 @@ let guitarSize=0;
 let gameTime=0;
 let key1 = 150;
 
+let sMult=1;
+let fxMult=1;
+
 let combo3=0;
 let score3=0;
 let hCombo3=0;
@@ -21,10 +24,8 @@ let combo1=0;
 let score1=0;
 let hCombo1=0;
 
-
 let oldX=0;
 let oldY=0;
-
 
 let dissapear5 =0;
 let dissapear6 =0;
@@ -80,6 +81,7 @@ let screenGiveUpTalk = [
 let pos1 = 0;
 let pos2 = 0;
 let pos3 = 0;
+let pos12 == 0;
 
 function rMove(){
   if (player.x>=875){player.x=875}
@@ -93,17 +95,17 @@ function rMove(){
 function preload() {
   //SOUNDS
   fallenDownSound=loadSound("sound/FallenDown.mp3");
-  fallenDownSound.setVolume(0.2);
+  fallenDownSound.setVolume(0.2*sMult);
   spiderDanceSound =loadSound("sound/SpiderDance.mp3");
-  spiderDanceSound.setVolume(0.05);
+  spiderDanceSound.setVolume(0.05*sMult);
   FinaleSound =loadSound("sound/Finale.mp3");
-  FinaleSound.setVolume(0.2);
+  FinaleSound.setVolume(0.2*sMult);
   ReunitedSound =loadSound("sound/Reunited.mp3");
-  ReunitedSound.setVolume(0.2);
+  ReunitedSound.setVolume(0.2*sMult);
   switchSound =loadSound("sound/switch.mp3");
-  switchSound.setVolume(0.05);
+  switchSound.setVolume(0.05*sMult);
   BoneTrouselSound =loadSound("sound/Bonetrousle.mp3");
-  BoneTrouselSound.setVolume(0.2);
+  BoneTrouselSound.setVolume(0.2*fxMult);
 
   //GRAVES
   ripBassImage = loadImage("rip/ripBass.png");
@@ -839,7 +841,7 @@ function draw() {
 
         fill("blue");
         text("Wow. Creepy. Is this my room?",width/2,height-100);
-        fill("blue");
+        fill("white");
 
         if (player.x>width-10){
           player.x=10;
@@ -950,6 +952,10 @@ function draw() {
       gameTime=0;
       flag12=false;
     }
+    if (kb.presses("enter")){
+      gametime=0;
+      pos12+=1;
+    }
     gameTime++;
     player.visible=false;
     background(0);
@@ -992,72 +998,72 @@ function draw() {
     }
     if(gameTime/60>15){
       fill("blue");
-      text("I've learned a few things\n about me. I didn't like my pet \nBirb,loved buster, and play \noverly complex pieces to try \nto impress people.",475,300);
+      text("I've learned a few things\n about me. I didn't like my pet \nBirb,loved buster, and play \noverly complex pieces to try \nto impress people.",475,275);
     }
     if(gameTime/60>19){//
       fill("blue");
-      text("This place is my mind, and\nI compartmentalize a lot. And up\nuntil recently, I had\nmy anxiety locked up.",475,450);
+      text("This place is my mind, and\nI compartmentalize a lot. And up\nuntil recently, I had\nmy anxiety locked up.",475,425);
     }
     if(gameTime/60>23){
       fill("blue");
-      text("Thanks to you, I also know I'm \nnot dead yet. In a coma from doing \none of the things I love most.",475,550);
+      text("Thanks to you, I also know I'm \nnot dead yet. In a coma from\ndoing one of the things I love most.",475,550);
     }
-    if(gameTime/60>27){
+    if(gameTime/60>3&&pos12==1){
       background(0);
       image(anxietyShayImage,50,300,128,128);
       image(MCleftImage,player.x-64,player.y-64,128,128);
       fill("blue");
       text("I didn't regret it, and I know\n you don't. So what's stopping\n you from waking up.",475,50);
     }
-    if (gameTime/60>30){
+    if (gameTime/60>6&&pos12==1){
       fill("white");
       text("What if doing one thing we\n loved destroys our ability \nto do the other?",50,50);
     }
-    if(gameTime/60>32){
+    if(gameTime/60>8&&pos12==1){
       fill("white");
-      text("What if we can't PLAY anymore",50,100);
+      text("What if we can't PLAY anymore",50,150);
     }
-  if(gameTime/60>34){
+  if(gameTime/60>10&&pos12==1){
     fill("blue");//
     text("We don't get to choose what we \ncan do. We can only hope things\n get better. And when that \nbecomes too much, find a new path.\n We can always try. Always hope,\n but you don't know what's going to \nhappen if you don't try.",475,200);
   }
-    if(gameTime/60>39){
+    if(gameTime/60>15&&pos12==1){
       fill("white");
-      text("...I'm still scared.",50,150);
+      text("...I'm still scared.",50,200);
     }
-    if(gameTime/60>41){
+    if(gameTime/60>17&&pos12==1){
       fill("blue");
-      text("Play a song with me.",475,350);
+      text("Play a song with me.",475,400);
     }
-    if(gameTime/60>43){
+    if(gameTime/60>19&&pos12==1){
       fill("white");
-      text("no.",50,200);
+      text("no.",50,225);
     }
-    if(gameTime/60>44){
+    if(gameTime/60>20&&pos12==1){
       fill("blue");
-      text("yes.",475,400);
+      text("yes.",475,425);
     }
-    if(gameTime/60>45){
+    if(gameTime/60>21&&pos12==1){
       fill("white");
       text("no.",50,250);
     }
-    if(gameTime/60>46){
+    if(gameTime/60>22&&pos12==1){
       fill("blue");
       text("yes.",475,450);
     }
-    if(gameTime/60>47){
+    if(gameTime/60>23&&pos12==1){
       fill("white");
       text("NO. The mind is supposed \nto be MY domain. MY world.\n MY rules.",50,450);
     }
-    if(gameTime/60>49){
+    if(gameTime/60>25&&pos12==1){
       fill("blue");
       text("Well, I'm here now. So Im \ngoing to play whether you are \nor aren't joining.",475,500);
     }
-    if(gameTime/60>51){
+    if(gameTime/60>27&&pos12==1){
       fill("white");
-      text("Suit yourself.",50,500);
+      text("Suit yourself.",50,550);
     }
-    if(gameTime/60>55){
+    if(gameTime/29>55&&pos12==2){
       screen=101;
     }
 }
@@ -1187,7 +1193,7 @@ function draw() {
       text("Adios!",50,500);
       fill("white");
     }
-    if (gameTime/60>21){
+    if (gameTime/60>21&&kb.presses("enter")){
      screen=13;
   }
 }
@@ -1210,10 +1216,10 @@ function draw() {
     if (gameTime/60>6){
       textAlign(LEFT);
       fill("grey");
-      text("If you want my advice,\n always keep HOPE.\n I know a guy who didn't,\n and he's not in a very good\nplace right now.",100,400);
+      text("If you want my advice,\n always keep HOPE.\n I know a guy who didn't,\n and he's not in a very good\nplace right now.",200,250);
       fill("white");
     }
-    if (gameTime/60>10){
+    if (gameTime/60>10&&kb.presses("enter")){
       screen=14;
     }
   }
@@ -1274,7 +1280,7 @@ function draw() {
       text("Oh, and if you were wondering,\n He's the white one.",100,550);
       fill("white");
     }
-    if (gameTime/60>30){
+    if (gameTime/60>30&&kb.presses("enter")){
       screen=15;
     }
   }
@@ -1312,7 +1318,7 @@ function draw() {
       text("I dunno. I'm BumSHAY.\n Are you a bum?",150,250);
       fill("white");
     }
-    if(gameTime/60>14){
+    if(gameTime/60>14&&kb.presses("enter")){
       screen=16;
     }
   }
@@ -4048,9 +4054,9 @@ function draw() {
       text("But I'm willing to try.",width/2,height/2);
     }
     if (gameTime/60>20){
-      background(255);
-      fill("black")
-      text("Song1: Bonetrousle. \nHighest Combo: "+hCombo3+" \nScore: "+score3+"\n Song2: Spider Dance. \nHighest Combo: "+hCombo1+" \nScore: "+score1+"\n Song3: Finale. \nHighest Combo:"+hCombo2+"\n Score: "+score2,width/2,50);
+      background(0);
+      fill("white")
+      text("Song1: Bonetrousle. \nHighest Combo: "+hCombo3+" \nScore: "+score3+"\n Song2: Spider Dance. \nHighest Combo: "+hCombo2+" \nScore: "+score2+"\n Song3: Finale. \nHighest Combo:"+hCombo1+"\n Score: "+score1,width/2,50);
     }
     
   }
